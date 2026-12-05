@@ -10,6 +10,10 @@ void main() {
   runApp(const WatermarkerExampleApp());
 }
 
+enum _WatermarkMode { text, image }
+
+enum _PositionMode { preset, custom }
+
 /// Root widget for the Watermarker example application.
 class WatermarkerExampleApp extends StatelessWidget {
   /// Creates the [WatermarkerExampleApp].
@@ -61,15 +65,29 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
   );
 
   Uint8List? _originalBytes;
+  Uint8List? _watermarkImageBytes;
   Uint8List? _watermarkedBytes;
   String? _selectedFileName;
+  String? _watermarkFileName;
   String? _errorMessage;
   bool _isProcessing = false;
 
+  _WatermarkMode _watermarkMode = _WatermarkMode.text;
+  _PositionMode _positionMode = _PositionMode.preset;
+
   WatermarkPosition _position = WatermarkPosition.bottomRight;
+  double _marginX = 24;
+  double _marginY = 24;
+  double _customX = 0.5;
+  double _customY = 0.5;
+
   double _fontSize = 36;
   Color _selectedColor = Colors.white;
   bool _bold = false;
+
+  double _widthFraction = 0.25;
+  double _opacity = 1.0;
+
   WatermarkOutputFormat _outputFormat = WatermarkOutputFormat.jpeg;
   double _quality = 90;
 
@@ -77,6 +95,16 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
   void dispose() {
     _textController.dispose();
     super.dispose();
+  }
+
+  Future<Uint8List> _readPlatformFileBytes(PlatformFile file) async {
+    try {
+      return await file.readAsBytes();
+    } catch (_) {
+      final String? path = file.path;
+      if (path == null) rethrow;
+      return File(path).readAsBytes();
+    }
   }
 
   Future<void> _pickFromCamera() async {
@@ -107,14 +135,7 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
       if (files.isEmpty) return;
 
       final PlatformFile file = files.first;
-      Uint8List bytes;
-      try {
-        bytes = await file.readAsBytes();
-      } catch (_) {
-        final String? path = file.path;
-        if (path == null) rethrow;
-        bytes = await File(path).readAsBytes();
-      }
+      final Uint8List bytes = await _readPlatformFileBytes(file);
 
       if (!mounted) return;
       setState(() {
@@ -127,10 +148,44 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
     }
   }
 
+  Future<void> _pickWatermarkImage() async {
+    setState(() => _errorMessage = null);
+    try {
+      final List<PlatformFile> files = await FilePicker.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: const ['png', 'webp'],
+      );
+      if (files.isEmpty) return;
+
+      final PlatformFile file = files.first;
+      final Uint8List bytes = await _readPlatformFileBytes(file);
+
+      if (detectWatermarkImageFormat(bytes) == null) {
+        _showError('Please choose a valid PNG or WebP watermark image.');
+        return;
+      }
+
+      if (!mounted) return;
+      setState(() {
+        _watermarkImageBytes = bytes;
+        _watermarkFileName = file.name;
+        _watermarkedBytes = null;
+      });
+    } catch (error) {
+      _showError('Watermark picker error: $error');
+    }
+  }
+
   Future<void> _applyWatermark() async {
     final Uint8List? sourceBytes = _originalBytes;
     if (sourceBytes == null) {
       _showError('Please capture or pick an image first.');
+      return;
+    }
+
+    if (_watermarkMode == _WatermarkMode.image &&
+        _watermarkImageBytes == null) {
+      _showError('Please pick a PNG or WebP watermark image first.');
       return;
     }
 
@@ -140,20 +195,42 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
     });
 
     try {
-      final options = TextWatermarkOptions(
-        fontSize: _fontSize,
-        color: _selectedColor,
-        position: _position,
-        bold: _bold,
-        outputFormat: _outputFormat,
-        quality: _quality.round(),
-      );
+      final WatermarkCustomPosition? customPosition =
+          _positionMode == _PositionMode.custom
+          ? WatermarkCustomPosition.normalized(x: _customX, y: _customY)
+          : null;
 
-      final Uint8List result = await _watermarker.addTextWatermark(
-        imageBytes: sourceBytes,
-        text: _textController.text,
-        options: options,
-      );
+      final Uint8List result = switch (_watermarkMode) {
+        _WatermarkMode.text => await _watermarker.addTextWatermark(
+          imageBytes: sourceBytes,
+          text: _textController.text,
+          options: TextWatermarkOptions(
+            fontSize: _fontSize,
+            color: _selectedColor,
+            position: _position,
+            customPosition: customPosition,
+            marginX: _marginX,
+            marginY: _marginY,
+            bold: _bold,
+            outputFormat: _outputFormat,
+            quality: _quality.round(),
+          ),
+        ),
+        _WatermarkMode.image => await _watermarker.addImageWatermark(
+          imageBytes: sourceBytes,
+          watermarkBytes: _watermarkImageBytes!,
+          options: ImageWatermarkOptions(
+            position: _position,
+            customPosition: customPosition,
+            marginX: _marginX,
+            marginY: _marginY,
+            opacity: _opacity,
+            widthFraction: _widthFraction,
+            outputFormat: _outputFormat,
+            quality: _quality.round(),
+          ),
+        ),
+      };
 
       if (!mounted) return;
       setState(() {
@@ -273,110 +350,319 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
                 ),
               ],
               const SizedBox(height: 16),
-              TextField(
-                controller: _textController,
-                decoration: const InputDecoration(
-                  labelText: 'Watermark text',
-                  border: OutlineInputBorder(),
-                ),
-              ),
-              const SizedBox(height: 16),
-              DropdownButtonFormField<WatermarkPosition>(
-                initialValue: _position,
-                decoration: const InputDecoration(
-                  labelText: 'Watermark position',
-                  border: OutlineInputBorder(),
-                ),
-                items: WatermarkPosition.values
-                    .map(
-                      (position) => DropdownMenuItem<WatermarkPosition>(
-                        value: position,
-                        child: Text(_formatPositionLabel(position)),
-                      ),
-                    )
-                    .toList(),
-                onChanged: _isProcessing
-                    ? null
-                    : (value) {
-                        if (value != null) {
-                          setState(() => _position = value);
-                        }
-                      },
-              ),
-              const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Font size',
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                  Text('${_fontSize.round()} px'),
-                ],
-              ),
-              Slider(
-                value: _fontSize,
-                min: 12,
-                max: 96,
-                divisions: 84,
-                label: '${_fontSize.round()}',
-                onChanged: _isProcessing
-                    ? null
-                    : (value) => setState(() => _fontSize = value),
-              ),
-              const SizedBox(height: 8),
               Text(
-                'Text color',
+                'Watermark type',
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               const SizedBox(height: 8),
-              Wrap(
-                spacing: 12,
-                runSpacing: 8,
-                children: _colorSwatches.map((swatch) {
-                  final bool isSelected = _selectedColor == swatch.color;
-                  final bool isLight = swatch.color.computeLuminance() > 0.5;
-                  return Tooltip(
-                    message: swatch.label,
-                    child: InkWell(
-                      onTap: _isProcessing
-                          ? null
-                          : () => setState(() => _selectedColor = swatch.color),
-                      customBorder: const CircleBorder(),
-                      child: Container(
-                        width: 36,
-                        height: 36,
-                        decoration: BoxDecoration(
-                          color: swatch.color,
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: isSelected
-                                ? colorScheme.primary
-                                : colorScheme.outline,
-                            width: isSelected ? 3 : 1,
-                          ),
-                        ),
-                        child: isSelected
-                            ? Icon(
-                                Icons.check,
-                                size: 18,
-                                color: isLight ? Colors.black : Colors.white,
-                              )
-                            : null,
-                      ),
+              SegmentedButton<_WatermarkMode>(
+                segments: const [
+                  ButtonSegment<_WatermarkMode>(
+                    value: _WatermarkMode.text,
+                    label: Text('Text'),
+                    icon: Icon(Icons.text_fields),
+                  ),
+                  ButtonSegment<_WatermarkMode>(
+                    value: _WatermarkMode.image,
+                    label: Text('Image (PNG/WebP)'),
+                    icon: Icon(Icons.image_outlined),
+                  ),
+                ],
+                selected: {_watermarkMode},
+                onSelectionChanged: _isProcessing
+                    ? null
+                    : (selection) {
+                        setState(() => _watermarkMode = selection.first);
+                      },
+              ),
+              const SizedBox(height: 16),
+              if (_watermarkMode == _WatermarkMode.text) ...[
+                TextField(
+                  controller: _textController,
+                  decoration: const InputDecoration(
+                    labelText: 'Watermark text',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Font size',
+                      style: Theme.of(context).textTheme.titleSmall,
                     ),
-                  );
-                }).toList(),
+                    Text('${_fontSize.round()} px'),
+                  ],
+                ),
+                Slider(
+                  value: _fontSize,
+                  min: 12,
+                  max: 96,
+                  divisions: 84,
+                  label: '${_fontSize.round()}',
+                  onChanged: _isProcessing
+                      ? null
+                      : (value) => setState(() => _fontSize = value),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Text color',
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 8,
+                  children: _colorSwatches.map((swatch) {
+                    final bool isSelected = _selectedColor == swatch.color;
+                    final bool isLight = swatch.color.computeLuminance() > 0.5;
+                    return Tooltip(
+                      message: swatch.label,
+                      child: InkWell(
+                        onTap: _isProcessing
+                            ? null
+                            : () =>
+                                  setState(() => _selectedColor = swatch.color),
+                        customBorder: const CircleBorder(),
+                        child: Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            color: swatch.color,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: isSelected
+                                  ? colorScheme.primary
+                                  : colorScheme.outline,
+                              width: isSelected ? 3 : 1,
+                            ),
+                          ),
+                          child: isSelected
+                              ? Icon(
+                                  Icons.check,
+                                  size: 18,
+                                  color: isLight ? Colors.black : Colors.white,
+                                )
+                              : null,
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 8),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('Bold'),
+                  value: _bold,
+                  onChanged: _isProcessing
+                      ? null
+                      : (value) => setState(() => _bold = value),
+                ),
+              ] else ...[
+                FilledButton.tonalIcon(
+                  onPressed: _isProcessing ? null : _pickWatermarkImage,
+                  icon: const Icon(Icons.layers_outlined),
+                  label: const Text('Pick Watermark (PNG / WebP)'),
+                ),
+                if (_watermarkFileName != null &&
+                    _watermarkImageBytes != null) ...[
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.memory(
+                          _watermarkImageBytes!,
+                          width: 48,
+                          height: 48,
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          '$_watermarkFileName '
+                          '(${_formatBytes(_watermarkImageBytes!.length)})',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: 16),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Watermark width',
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                    Text('${(_widthFraction * 100).round()}%'),
+                  ],
+                ),
+                Slider(
+                  value: _widthFraction,
+                  min: 0.05,
+                  max: 0.80,
+                  divisions: 75,
+                  label: '${(_widthFraction * 100).round()}%',
+                  onChanged: _isProcessing
+                      ? null
+                      : (value) => setState(() => _widthFraction = value),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Opacity',
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                    Text('${(_opacity * 100).round()}%'),
+                  ],
+                ),
+                Slider(
+                  value: _opacity,
+                  min: 0.1,
+                  max: 1.0,
+                  divisions: 90,
+                  label: '${(_opacity * 100).round()}%',
+                  onChanged: _isProcessing
+                      ? null
+                      : (value) => setState(() => _opacity = value),
+                ),
+              ],
+              const SizedBox(height: 12),
+              Text(
+                'Position mode',
+                style: Theme.of(context).textTheme.titleSmall,
               ),
               const SizedBox(height: 8),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Bold'),
-                value: _bold,
-                onChanged: _isProcessing
+              SegmentedButton<_PositionMode>(
+                segments: const [
+                  ButtonSegment<_PositionMode>(
+                    value: _PositionMode.preset,
+                    label: Text('Preset'),
+                  ),
+                  ButtonSegment<_PositionMode>(
+                    value: _PositionMode.custom,
+                    label: Text('Custom'),
+                  ),
+                ],
+                selected: {_positionMode},
+                onSelectionChanged: _isProcessing
                     ? null
-                    : (value) => setState(() => _bold = value),
+                    : (selection) {
+                        setState(() => _positionMode = selection.first);
+                      },
               ),
+              const SizedBox(height: 16),
+              if (_positionMode == _PositionMode.preset) ...[
+                DropdownButtonFormField<WatermarkPosition>(
+                  initialValue: _position,
+                  decoration: const InputDecoration(
+                    labelText: 'Watermark position',
+                    border: OutlineInputBorder(),
+                  ),
+                  items: WatermarkPosition.values
+                      .map(
+                        (position) => DropdownMenuItem<WatermarkPosition>(
+                          value: position,
+                          child: Text(_formatPositionLabel(position)),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: _isProcessing
+                      ? null
+                      : (value) {
+                          if (value != null) {
+                            setState(() => _position = value);
+                          }
+                        },
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Margin X',
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                    Text('${_marginX.round()} px'),
+                  ],
+                ),
+                Slider(
+                  value: _marginX,
+                  min: 0,
+                  max: 120,
+                  divisions: 120,
+                  label: '${_marginX.round()} px',
+                  onChanged: _isProcessing
+                      ? null
+                      : (value) => setState(() => _marginX = value),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Margin Y',
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                    Text('${_marginY.round()} px'),
+                  ],
+                ),
+                Slider(
+                  value: _marginY,
+                  min: 0,
+                  max: 120,
+                  divisions: 120,
+                  label: '${_marginY.round()} px',
+                  onChanged: _isProcessing
+                      ? null
+                      : (value) => setState(() => _marginY = value),
+                ),
+              ] else ...[
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Custom X',
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                    Text('${(_customX * 100).round()}%'),
+                  ],
+                ),
+                Slider(
+                  value: _customX,
+                  min: 0.0,
+                  max: 1.0,
+                  divisions: 100,
+                  label: '${(_customX * 100).round()}%',
+                  onChanged: _isProcessing
+                      ? null
+                      : (value) => setState(() => _customX = value),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Custom Y',
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                    Text('${(_customY * 100).round()}%'),
+                  ],
+                ),
+                Slider(
+                  value: _customY,
+                  min: 0.0,
+                  max: 1.0,
+                  divisions: 100,
+                  label: '${(_customY * 100).round()}%',
+                  onChanged: _isProcessing
+                      ? null
+                      : (value) => setState(() => _customY = value),
+                ),
+              ],
               const SizedBox(height: 8),
               Text(
                 'Output format',
@@ -448,7 +734,8 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
                 title: 'Watermarked Image',
                 bytes: _watermarkedBytes,
                 byteFormatter: _formatBytes,
-                emptyMessage: 'Tap "Add Watermark" to render the watermarked image.',
+                emptyMessage:
+                    'Tap "Add Watermark" to render the watermarked image.',
               ),
             ],
           ),

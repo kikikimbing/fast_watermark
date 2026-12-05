@@ -11,4 +11,12 @@ abstract interface class WatermarkerEngine {
     required String text,
     required TextWatermarkOptions options,
   });
+
+  /// Composites a PNG or WebP [watermarkBytes] image onto [imageBytes] using
+  /// [options] and returns the encoded output image bytes.
+  Future<Uint8List> addImageWatermark({
+    required Uint8List imageBytes,
+    required Uint8List watermarkBytes,
+    required ImageWatermarkOptions options,
+  });
 }

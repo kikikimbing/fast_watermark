@@ -4,14 +4,66 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:watermarker/watermarker.dart';
 
+final Uint8List _samplePngBytes = Uint8List.fromList(<int>[
+  0x89,
+  0x50,
+  0x4E,
+  0x47,
+  0x0D,
+  0x0A,
+  0x1A,
+  0x0A,
+  0x00,
+  0x00,
+  0x00,
+  0x0D,
+]);
+
+final Uint8List _sampleWebpBytes = Uint8List.fromList(<int>[
+  0x52,
+  0x49,
+  0x46,
+  0x46,
+  0x24,
+  0x00,
+  0x00,
+  0x00,
+  0x57,
+  0x45,
+  0x42,
+  0x50,
+  0x56,
+  0x50,
+  0x38,
+  0x20,
+]);
+
+final Uint8List _sampleJpegBytes = Uint8List.fromList(<int>[
+  0xFF,
+  0xD8,
+  0xFF,
+  0xE0,
+  0x00,
+  0x10,
+  0x4A,
+  0x46,
+  0x49,
+  0x46,
+  0x00,
+  0x01,
+]);
+
 class _FakeWatermarkerEngine implements WatermarkerEngine {
   _FakeWatermarkerEngine(this.resultBytes);
 
   final Uint8List resultBytes;
   Uint8List? lastImageBytes;
   String? lastText;
-  TextWatermarkOptions? lastOptions;
-  int callCount = 0;
+  TextWatermarkOptions? lastTextOptions;
+  Uint8List? lastWatermarkBytes;
+  ImageWatermarkOptions? lastImageOptions;
+  int textCallCount = 0;
+  int imageCallCount = 0;
 
   @override
   Future<Uint8List> addTextWatermark({
@@ -19,15 +71,70 @@ class _FakeWatermarkerEngine implements WatermarkerEngine {
     required String text,
     required TextWatermarkOptions options,
   }) async {
-    callCount++;
+    textCallCount++;
     lastImageBytes = imageBytes;
     lastText = text;
-    lastOptions = options;
+    lastTextOptions = options;
+    return resultBytes;
+  }
+
+  @override
+  Future<Uint8List> addImageWatermark({
+    required Uint8List imageBytes,
+    required Uint8List watermarkBytes,
+    required ImageWatermarkOptions options,
+  }) async {
+    imageCallCount++;
+    lastImageBytes = imageBytes;
+    lastWatermarkBytes = watermarkBytes;
+    lastImageOptions = options;
     return resultBytes;
   }
 }
 
 void main() {
+  group('detectWatermarkImageFormat', () {
+    test('detects PNG and WebP magic bytes', () {
+      expect(
+        detectWatermarkImageFormat(_samplePngBytes),
+        WatermarkImageFormat.png,
+      );
+      expect(
+        detectWatermarkImageFormat(_sampleWebpBytes),
+        WatermarkImageFormat.webp,
+      );
+    });
+
+    test('returns null for JPEG, short, empty, and non-WebP RIFF bytes', () {
+      expect(detectWatermarkImageFormat(Uint8List(0)), isNull);
+      expect(
+        detectWatermarkImageFormat(Uint8List.fromList([0x89, 0x50, 0x4E])),
+        isNull,
+      );
+      expect(detectWatermarkImageFormat(_sampleJpegBytes), isNull);
+      // RIFF....WAVE (not WEBP)
+      expect(
+        detectWatermarkImageFormat(
+          Uint8List.fromList([
+            0x52,
+            0x49,
+            0x46,
+            0x46,
+            0x00,
+            0x00,
+            0x00,
+            0x00,
+            0x57,
+            0x41,
+            0x56,
+            0x45,
+          ]),
+        ),
+        isNull,
+      );
+    });
+  });
+
   group('TextWatermarkOptions', () {
     test('has expected default values', () {
       const options = TextWatermarkOptions();
@@ -35,6 +142,7 @@ void main() {
       expect(options.fontSize, 36.0);
       expect(options.color, const Color(0xCCFFFFFF));
       expect(options.position, WatermarkPosition.bottomRight);
+      expect(options.customPosition, isNull);
       expect(options.marginX, 24.0);
       expect(options.marginY, 24.0);
       expect(options.bold, isFalse);
@@ -43,10 +151,12 @@ void main() {
     });
 
     test('supports value equality and hashCode', () {
+      const custom = WatermarkCustomPosition.normalized(x: 0.25, y: 0.75);
       const a = TextWatermarkOptions(
         fontSize: 42.0,
         color: Color(0xFFFF0000),
         position: WatermarkPosition.topCenter,
+        customPosition: custom,
         marginX: 12.0,
         marginY: 16.0,
         bold: true,
@@ -57,6 +167,7 @@ void main() {
         fontSize: 42.0,
         color: Color(0xFFFF0000),
         position: WatermarkPosition.topCenter,
+        customPosition: custom,
         marginX: 12.0,
         marginY: 16.0,
         bold: true,
@@ -69,14 +180,17 @@ void main() {
       expect(a.hashCode, equals(b.hashCode));
       expect(a, isNot(equals(c)));
       expect(a.toString(), contains('fontSize: 42.0'));
+      expect(a.toString(), contains('customPosition: WatermarkCustomPosition'));
     });
 
-    test('copyWith overrides only specified fields', () {
+    test('copyWith overrides and clears customPosition', () {
       const base = TextWatermarkOptions();
+      const custom = WatermarkCustomPosition.pixels(x: 10, y: 20);
       final updated = base.copyWith(
         fontSize: 48.0,
         color: const Color(0xFF00FFFF),
         position: WatermarkPosition.center,
+        customPosition: custom,
         marginX: 8.0,
         marginY: 10.0,
         bold: true,
@@ -87,12 +201,14 @@ void main() {
       expect(updated.fontSize, 48.0);
       expect(updated.color, const Color(0xFF00FFFF));
       expect(updated.position, WatermarkPosition.center);
+      expect(updated.customPosition, custom);
       expect(updated.marginX, 8.0);
       expect(updated.marginY, 10.0);
       expect(updated.bold, isTrue);
       expect(updated.outputFormat, WatermarkOutputFormat.png);
       expect(updated.quality, 75);
 
+      expect(updated.copyWith(clearCustomPosition: true).customPosition, isNull);
       expect(base.copyWith(), equals(base));
     });
 
@@ -103,7 +219,10 @@ void main() {
         marginY: 0.0,
         quality: 0,
       );
-      const maxQuality = TextWatermarkOptions(quality: 100);
+      const maxQuality = TextWatermarkOptions(
+        quality: 100,
+        customPosition: WatermarkCustomPosition.normalized(x: 0.0, y: 1.0),
+      );
 
       expect(minQuality.validate, returnsNormally);
       expect(maxQuality.validate, returnsNormally);
@@ -150,6 +269,113 @@ void main() {
         () => const TextWatermarkOptions(quality: 101).validate(),
         throwsArgumentError,
       );
+      expect(
+        () => const TextWatermarkOptions(
+          customPosition: WatermarkCustomPosition.normalized(x: 1.5, y: 0.5),
+        ).validate(),
+        throwsArgumentError,
+      );
+    });
+  });
+
+  group('ImageWatermarkOptions', () {
+    test('has expected default values', () {
+      const options = ImageWatermarkOptions();
+
+      expect(options.position, WatermarkPosition.bottomRight);
+      expect(options.customPosition, isNull);
+      expect(options.marginX, 24.0);
+      expect(options.marginY, 24.0);
+      expect(options.opacity, 1.0);
+      expect(options.widthFraction, 0.25);
+      expect(options.width, isNull);
+      expect(options.height, isNull);
+      expect(options.outputFormat, WatermarkOutputFormat.jpeg);
+      expect(options.quality, 90);
+    });
+
+    test('supports equality, hashCode, and copyWith', () {
+      const custom = WatermarkCustomPosition.normalized(x: 0.5, y: 0.5);
+      const a = ImageWatermarkOptions(
+        position: WatermarkPosition.topLeft,
+        customPosition: custom,
+        marginX: 10.0,
+        marginY: 12.0,
+        opacity: 0.6,
+        widthFraction: 0.3,
+        width: 120.0,
+        height: 60.0,
+        outputFormat: WatermarkOutputFormat.png,
+        quality: 85,
+      );
+      final b = const ImageWatermarkOptions().copyWith(
+        position: WatermarkPosition.topLeft,
+        customPosition: custom,
+        marginX: 10.0,
+        marginY: 12.0,
+        opacity: 0.6,
+        widthFraction: 0.3,
+        width: 120.0,
+        height: 60.0,
+        outputFormat: WatermarkOutputFormat.png,
+        quality: 85,
+      );
+
+      expect(a, equals(b));
+      expect(a.hashCode, equals(b.hashCode));
+      expect(a.toString(), contains('opacity: 0.6'));
+
+      final cleared = a.copyWith(
+        clearCustomPosition: true,
+        clearWidthFraction: true,
+        clearWidth: true,
+        clearHeight: true,
+      );
+      expect(cleared.customPosition, isNull);
+      expect(cleared.widthFraction, isNull);
+      expect(cleared.width, isNull);
+      expect(cleared.height, isNull);
+    });
+
+    test('validate throws ArgumentError for invalid values', () {
+      expect(
+        () => const ImageWatermarkOptions(opacity: -0.1).validate(),
+        throwsArgumentError,
+      );
+      expect(
+        () => const ImageWatermarkOptions(opacity: 1.1).validate(),
+        throwsArgumentError,
+      );
+      expect(
+        () => const ImageWatermarkOptions(opacity: double.nan).validate(),
+        throwsArgumentError,
+      );
+      expect(
+        () => const ImageWatermarkOptions(widthFraction: 0.0).validate(),
+        throwsArgumentError,
+      );
+      expect(
+        () => const ImageWatermarkOptions(widthFraction: 1.2).validate(),
+        throwsArgumentError,
+      );
+      expect(
+        () => const ImageWatermarkOptions(width: 0.0).validate(),
+        throwsArgumentError,
+      );
+      expect(
+        () => const ImageWatermarkOptions(height: -5.0).validate(),
+        throwsArgumentError,
+      );
+      expect(
+        () => const ImageWatermarkOptions(quality: 101).validate(),
+        throwsArgumentError,
+      );
+      expect(
+        () => const ImageWatermarkOptions(
+          customPosition: WatermarkCustomPosition.pixels(x: -1, y: 0),
+        ).validate(),
+        throwsArgumentError,
+      );
     });
   });
 
@@ -166,7 +392,7 @@ void main() {
     });
   });
 
-  group('Watermarker', () {
+  group('Watermarker text', () {
     test('rejects empty imageBytes', () async {
       final engine = _FakeWatermarkerEngine(Uint8List.fromList([1, 2, 3]));
       final watermarker = Watermarker(engine: engine);
@@ -178,7 +404,7 @@ void main() {
         ),
         throwsArgumentError,
       );
-      expect(engine.callCount, 0);
+      expect(engine.textCallCount, 0);
     });
 
     test('rejects empty and whitespace-only text', () async {
@@ -194,7 +420,7 @@ void main() {
         watermarker.addTextWatermark(imageBytes: input, text: '   \n\t '),
         throwsArgumentError,
       );
-      expect(engine.callCount, 0);
+      expect(engine.textCallCount, 0);
     });
 
     test('validates options before delegating to engine', () async {
@@ -209,7 +435,7 @@ void main() {
         ),
         throwsArgumentError,
       );
-      expect(engine.callCount, 0);
+      expect(engine.textCallCount, 0);
     });
 
     test('delegates addTextWatermark to injected engine', () async {
@@ -220,6 +446,7 @@ void main() {
       const options = TextWatermarkOptions(
         fontSize: 44.0,
         position: WatermarkPosition.topLeft,
+        customPosition: WatermarkCustomPosition.normalized(x: 0.2, y: 0.8),
         bold: true,
         outputFormat: WatermarkOutputFormat.png,
       );
@@ -231,10 +458,10 @@ void main() {
       );
 
       expect(result, expectedOutput);
-      expect(engine.callCount, 1);
+      expect(engine.textCallCount, 1);
       expect(engine.lastImageBytes, input);
       expect(engine.lastText, '© Watermarker');
-      expect(engine.lastOptions, options);
+      expect(engine.lastTextOptions, options);
     });
 
     test('addTextWatermarkFromFile reads input file and delegates', () async {
@@ -255,7 +482,7 @@ void main() {
       );
 
       expect(result, expectedOutput);
-      expect(engine.callCount, 1);
+      expect(engine.textCallCount, 1);
       expect(engine.lastImageBytes, inputBytes);
       expect(engine.lastText, 'Sample');
     });
@@ -302,6 +529,133 @@ void main() {
       expect(await outputFile.exists(), isTrue);
       expect(await outputFile.readAsBytes(), expectedOutput);
     });
+  });
+
+  group('Watermarker image (PNG & WebP)', () {
+    test('rejects empty imageBytes, empty watermarkBytes, and non-PNG/WebP watermark', () async {
+      final engine = _FakeWatermarkerEngine(Uint8List.fromList([1, 2, 3]));
+      final watermarker = Watermarker(engine: engine);
+
+      await expectLater(
+        watermarker.addImageWatermark(
+          imageBytes: Uint8List(0),
+          watermarkBytes: _samplePngBytes,
+        ),
+        throwsArgumentError,
+      );
+      await expectLater(
+        watermarker.addImageWatermark(
+          imageBytes: _sampleJpegBytes,
+          watermarkBytes: Uint8List(0),
+        ),
+        throwsArgumentError,
+      );
+      await expectLater(
+        watermarker.addImageWatermark(
+          imageBytes: _sampleJpegBytes,
+          watermarkBytes: _sampleJpegBytes,
+        ),
+        throwsArgumentError,
+      );
+      expect(engine.imageCallCount, 0);
+    });
+
+    test('validates ImageWatermarkOptions before delegating', () async {
+      final engine = _FakeWatermarkerEngine(Uint8List.fromList([1, 2, 3]));
+      final watermarker = Watermarker(engine: engine);
+
+      await expectLater(
+        watermarker.addImageWatermark(
+          imageBytes: _sampleJpegBytes,
+          watermarkBytes: _samplePngBytes,
+          options: const ImageWatermarkOptions(opacity: 1.5),
+        ),
+        throwsArgumentError,
+      );
+      expect(engine.imageCallCount, 0);
+    });
+
+    test('delegates PNG and WebP watermarks to injected engine', () async {
+      final expectedOutput = Uint8List.fromList([9, 8, 7, 6]);
+      final engine = _FakeWatermarkerEngine(expectedOutput);
+      final watermarker = Watermarker(engine: engine);
+      const options = ImageWatermarkOptions(
+        opacity: 0.75,
+        widthFraction: 0.3,
+        customPosition: WatermarkCustomPosition.normalized(x: 0.5, y: 0.5),
+      );
+
+      final pngResult = await watermarker.addImageWatermark(
+        imageBytes: _sampleJpegBytes,
+        watermarkBytes: _samplePngBytes,
+        options: options,
+      );
+      expect(pngResult, expectedOutput);
+      expect(engine.imageCallCount, 1);
+      expect(engine.lastWatermarkBytes, _samplePngBytes);
+      expect(engine.lastImageOptions, options);
+
+      final webpResult = await watermarker.addImageWatermark(
+        imageBytes: _sampleJpegBytes,
+        watermarkBytes: _sampleWebpBytes,
+        options: options,
+      );
+      expect(webpResult, expectedOutput);
+      expect(engine.imageCallCount, 2);
+      expect(engine.lastWatermarkBytes, _sampleWebpBytes);
+    });
+
+    test('addImageWatermarkFromFile and addImageWatermarkToFile read and write files', () async {
+      final tempDir = await Directory.systemTemp.createTemp('watermarker_img_');
+      addTearDown(() => tempDir.delete(recursive: true));
+
+      final inputFile = File('${tempDir.path}/photo.jpg');
+      final watermarkFile = File('${tempDir.path}/logo.webp');
+      await inputFile.writeAsBytes(_sampleJpegBytes);
+      await watermarkFile.writeAsBytes(_sampleWebpBytes);
+
+      final expectedOutput = Uint8List.fromList([42, 43, 44]);
+      final engine = _FakeWatermarkerEngine(expectedOutput);
+      final watermarker = Watermarker(engine: engine);
+
+      final bytes = await watermarker.addImageWatermarkFromFile(
+        filePath: inputFile.path,
+        watermarkFilePath: watermarkFile.path,
+      );
+      expect(bytes, expectedOutput);
+
+      final outputPath = '${tempDir.path}/out/watermarked.png';
+      final outFile = await watermarker.addImageWatermarkToFile(
+        inputPath: inputFile.path,
+        watermarkFilePath: watermarkFile.path,
+        outputPath: outputPath,
+        options: const ImageWatermarkOptions(
+          outputFormat: WatermarkOutputFormat.png,
+        ),
+      );
+      expect(await outFile.exists(), isTrue);
+      expect(await outFile.readAsBytes(), expectedOutput);
+    });
+
+    test('addImageWatermarkFromFile throws FileSystemException if watermark file is missing', () async {
+      final tempDir = await Directory.systemTemp.createTemp('watermarker_img_');
+      addTearDown(() => tempDir.delete(recursive: true));
+
+      final inputFile = File('${tempDir.path}/photo.jpg');
+      await inputFile.writeAsBytes(_sampleJpegBytes);
+
+      final watermarker = Watermarker(
+        engine: _FakeWatermarkerEngine(Uint8List.fromList([1])),
+      );
+
+      await expectLater(
+        watermarker.addImageWatermarkFromFile(
+          filePath: inputFile.path,
+          watermarkFilePath: '${tempDir.path}/missing.png',
+        ),
+        throwsA(isA<FileSystemException>()),
+      );
+    });
 
     test(
       'throws UnsupportedError on non-Android/iOS host without custom engine',
@@ -312,6 +666,13 @@ void main() {
           watermarker.addTextWatermark(
             imageBytes: Uint8List.fromList([1, 2, 3]),
             text: '© Test',
+          ),
+          throwsUnsupportedError,
+        );
+        await expectLater(
+          watermarker.addImageWatermark(
+            imageBytes: _sampleJpegBytes,
+            watermarkBytes: _samplePngBytes,
           ),
           throwsUnsupportedError,
         );

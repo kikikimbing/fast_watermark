@@ -79,7 +79,13 @@ Future<void> main() async {
 
   const includedInterfaces = {'UIImage', 'UIColor', 'UIFont'};
   const includedInterfaceMethods = <String, Set<String>>{
-    'UIImage': {'imageWithData:', 'size', 'scale', 'drawInRect:'},
+    'UIImage': {
+      'imageWithData:',
+      'size',
+      'scale',
+      'drawInRect:',
+      'drawInRect:blendMode:alpha:',
+    },
     'UIColor': {'colorWithRed:green:blue:alpha:'},
     'UIFont': {'systemFontOfSize:', 'boldSystemFontOfSize:'},
   };

@@ -133,6 +133,72 @@ objc.NSData? UIImagePNGRepresentation(UIImage image) {
         );
 }
 
+enum CGBlendMode {
+  kCGBlendModeNormal(0),
+  kCGBlendModeMultiply(1),
+  kCGBlendModeScreen(2),
+  kCGBlendModeOverlay(3),
+  kCGBlendModeDarken(4),
+  kCGBlendModeLighten(5),
+  kCGBlendModeColorDodge(6),
+  kCGBlendModeColorBurn(7),
+  kCGBlendModeSoftLight(8),
+  kCGBlendModeHardLight(9),
+  kCGBlendModeDifference(10),
+  kCGBlendModeExclusion(11),
+  kCGBlendModeHue(12),
+  kCGBlendModeSaturation(13),
+  kCGBlendModeColor(14),
+  kCGBlendModeLuminosity(15),
+  kCGBlendModeClear(16),
+  kCGBlendModeCopy(17),
+  kCGBlendModeSourceIn(18),
+  kCGBlendModeSourceOut(19),
+  kCGBlendModeSourceAtop(20),
+  kCGBlendModeDestinationOver(21),
+  kCGBlendModeDestinationIn(22),
+  kCGBlendModeDestinationOut(23),
+  kCGBlendModeDestinationAtop(24),
+  kCGBlendModeXOR(25),
+  kCGBlendModePlusDarker(26),
+  kCGBlendModePlusLighter(27);
+
+  final int value;
+  const CGBlendMode(this.value);
+
+  static CGBlendMode fromValue(int value) => switch (value) {
+    0 => kCGBlendModeNormal,
+    1 => kCGBlendModeMultiply,
+    2 => kCGBlendModeScreen,
+    3 => kCGBlendModeOverlay,
+    4 => kCGBlendModeDarken,
+    5 => kCGBlendModeLighten,
+    6 => kCGBlendModeColorDodge,
+    7 => kCGBlendModeColorBurn,
+    8 => kCGBlendModeSoftLight,
+    9 => kCGBlendModeHardLight,
+    10 => kCGBlendModeDifference,
+    11 => kCGBlendModeExclusion,
+    12 => kCGBlendModeHue,
+    13 => kCGBlendModeSaturation,
+    14 => kCGBlendModeColor,
+    15 => kCGBlendModeLuminosity,
+    16 => kCGBlendModeClear,
+    17 => kCGBlendModeCopy,
+    18 => kCGBlendModeSourceIn,
+    19 => kCGBlendModeSourceOut,
+    20 => kCGBlendModeSourceAtop,
+    21 => kCGBlendModeDestinationOver,
+    22 => kCGBlendModeDestinationIn,
+    23 => kCGBlendModeDestinationOut,
+    24 => kCGBlendModeDestinationAtop,
+    25 => kCGBlendModeXOR,
+    26 => kCGBlendModePlusDarker,
+    27 => kCGBlendModePlusLighter,
+    _ => throw ArgumentError('Unknown value for CGBlendMode: $value'),
+  };
+}
+
 /// NSStringDrawing
 extension NSStringDrawing on objc.NSString {
   /// drawAtPoint:withAttributes:
@@ -360,6 +426,26 @@ extension UIImage$Methods on UIImage {
     _objc_msgSend_1okkq16(_$$ref.pointer, _sel_drawInRect_, rect);
   }
 
+  /// drawInRect:blendMode:alpha:
+  void drawInRect$1(
+    objc.CGRect rect, {
+    required CGBlendMode blendMode,
+    required double alpha,
+  }) {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'UIImage.drawInRect:blendMode:alpha:',
+      iOS: (false, (2, 0, 0)),
+    );
+    _objc_msgSend_1ggt4c3(
+      _$$ref.pointer,
+      _sel_drawInRect_blendMode_alpha_,
+      rect,
+      blendMode.value,
+      alpha,
+    );
+  }
+
   /// scale
   double get scale {
     final _$$ref = object$.ref;
@@ -441,6 +527,27 @@ final _objc_msgSend_19nvye5 = objc.msgSendPointer
         ffi.Pointer<objc.ObjCObjectImpl>,
         ffi.Pointer<objc.ObjCSelector>,
         ffi.Pointer<objc.ObjCObjectImpl>,
+      )
+    >();
+final _objc_msgSend_1ggt4c3 = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          objc.CGRect,
+          ffi.Int32,
+          ffi.Double,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        objc.CGRect,
+        int,
+        double,
       )
     >();
 final _objc_msgSend_1okkq16 = objc.msgSendPointer
@@ -610,6 +717,9 @@ late final _sel_drawAtPoint_withAttributes_ = objc.registerName(
   "drawAtPoint:withAttributes:",
 );
 late final _sel_drawInRect_ = objc.registerName("drawInRect:");
+late final _sel_drawInRect_blendMode_alpha_ = objc.registerName(
+  "drawInRect:blendMode:alpha:",
+);
 late final _sel_drawInRect_withAttributes_ = objc.registerName(
   "drawInRect:withAttributes:",
 );
