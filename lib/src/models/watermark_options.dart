@@ -1,23 +1,46 @@
+import 'dart:typed_data';
 import 'dart:ui' show Color;
 
 import 'package:flutter/foundation.dart' show immutable;
 
+import 'watermark_compose.dart';
+
 /// Anchor position for placing a watermark on an image.
 enum WatermarkPosition {
+  /// Top-left corner inset by horizontal and vertical margins.
   topLeft,
+
+  /// Horizontally centered near the top edge.
   topCenter,
+
+  /// Top-right corner inset by horizontal and vertical margins.
   topRight,
+
+  /// Vertically centered near the left edge.
   centerLeft,
+
+  /// Centered both horizontally and vertically.
   center,
+
+  /// Vertically centered near the right edge.
   centerRight,
+
+  /// Bottom-left corner inset by horizontal and vertical margins.
   bottomLeft,
+
+  /// Horizontally centered near the bottom edge.
   bottomCenter,
+
+  /// Bottom-right corner inset by horizontal and vertical margins.
   bottomRight,
 }
 
 /// Output image encoding format after applying a watermark.
 enum WatermarkOutputFormat {
+  /// Lossy JPEG encoding configured by quality (`0` to `100`).
   jpeg,
+
+  /// Lossless PNG encoding.
   png,
 }
 
@@ -34,12 +57,10 @@ enum WatermarkCoordinateUnit {
 @immutable
 class WatermarkCustomPosition {
   /// Places the watermark's top-left corner at exact pixel coordinates ([x], [y]).
-  const WatermarkCustomPosition.pixels({
-    required this.x,
-    required this.y,
-  }) : unit = WatermarkCoordinateUnit.pixels,
-       anchorX = 0.0,
-       anchorY = 0.0;
+  const WatermarkCustomPosition.pixels({required this.x, required this.y})
+    : unit = WatermarkCoordinateUnit.pixels,
+      anchorX = 0.0,
+      anchorY = 0.0;
 
   /// Places the watermark at normalized coordinates ([x], [y]) in `0.0..1.0`,
   /// aligned by ([anchorX], [anchorY]) within the watermark bounds (`0.5, 0.5`
@@ -143,8 +164,11 @@ class WatermarkCustomPosition {
 void _validateSharedPlacementAndEncoding({
   required double marginX,
   required double marginY,
+  required double rotationDegrees,
   required int quality,
+  required int? maxDimension,
   required WatermarkCustomPosition? customPosition,
+  required WatermarkBackgroundStyle? background,
 }) {
   if (!marginX.isFinite || marginX < 0) {
     throw ArgumentError.value(
@@ -160,6 +184,13 @@ void _validateSharedPlacementAndEncoding({
       'Must be a finite non-negative number.',
     );
   }
+  if (!rotationDegrees.isFinite) {
+    throw ArgumentError.value(
+      rotationDegrees,
+      'rotationDegrees',
+      'Must be a finite number.',
+    );
+  }
   if (quality < 0 || quality > 100) {
     throw ArgumentError.value(
       quality,
@@ -167,7 +198,15 @@ void _validateSharedPlacementAndEncoding({
       'Must be between 0 and 100 inclusive.',
     );
   }
+  if (maxDimension != null && maxDimension <= 0) {
+    throw ArgumentError.value(
+      maxDimension,
+      'maxDimension',
+      'Must be a positive integer when provided.',
+    );
+  }
   customPosition?.validate();
+  background?.validate();
 }
 
 /// Configuration options for rendering a text watermark onto an image.
@@ -176,18 +215,31 @@ class TextWatermarkOptions {
   /// Creates text watermark configuration options.
   const TextWatermarkOptions({
     this.fontSize = 36.0,
+    this.fontSizeFraction,
     this.color = const Color(0xCCFFFFFF),
     this.position = WatermarkPosition.bottomRight,
     this.customPosition,
     this.marginX = 24.0,
     this.marginY = 24.0,
     this.bold = false,
+    this.textAlign = WatermarkTextAlign.left,
+    this.maxWidthFraction,
+    this.rotationDegrees = 0.0,
+    this.background,
+    this.shadow,
+    this.stroke,
     this.outputFormat = WatermarkOutputFormat.jpeg,
     this.quality = 90,
+    this.maxDimension,
+    this.exifPolicy = ExifPolicy.preserve,
+    this.runInIsolate = true,
   });
 
-  /// Font size in pixels.
+  /// Font size in pixels when [fontSizeFraction] is `null`.
   final double fontSize;
+
+  /// Optional font size as a fraction (`0.0..0.5`) of target image width.
+  final double? fontSizeFraction;
 
   /// Foreground text color including alpha.
   final Color color;
@@ -207,11 +259,70 @@ class TextWatermarkOptions {
   /// Whether to draw the watermark text in bold weight.
   final bool bold;
 
+  /// Horizontal text alignment for multi-line watermarks.
+  final WatermarkTextAlign textAlign;
+
+  /// Optional maximum text block width as a fraction (`0.0..1.0`) of image width.
+  final double? maxWidthFraction;
+
+  /// Clockwise rotation angle in degrees around the text box center.
+  final double rotationDegrees;
+
+  /// Optional rounded translucent backdrop pill behind the text.
+  final WatermarkBackgroundStyle? background;
+
+  /// Optional drop shadow behind the text.
+  final WatermarkShadow? shadow;
+
+  /// Optional outline stroke around the text glyphs.
+  final WatermarkStroke? stroke;
+
   /// Encoded output format.
   final WatermarkOutputFormat outputFormat;
 
   /// JPEG compression quality (`0` to `100`). Ignored for PNG output.
   final int quality;
+
+  /// Optional maximum width or height in pixels during native decode.
+  final int? maxDimension;
+
+  /// Policy controlling EXIF/GPS metadata preservation or stripping.
+  final ExifPolicy exifPolicy;
+
+  /// Whether native processing should run in a background isolate.
+  final bool runInIsolate;
+
+  /// Converts these options and [text] into a [TextWatermarkLayer].
+  TextWatermarkLayer toLayer(String text) {
+    return TextWatermarkLayer(
+      text: text,
+      fontSize: fontSize,
+      fontSizeFraction: fontSizeFraction,
+      color: color,
+      bold: bold,
+      textAlign: textAlign,
+      maxWidthFraction: maxWidthFraction,
+      position: position,
+      customPosition: customPosition,
+      marginX: marginX,
+      marginY: marginY,
+      rotationDegrees: rotationDegrees,
+      background: background,
+      shadow: shadow,
+      stroke: stroke,
+    );
+  }
+
+  /// Converts encoding, resize, and metadata fields into [WatermarkComposeOptions].
+  WatermarkComposeOptions toComposeOptions() {
+    return WatermarkComposeOptions(
+      outputFormat: outputFormat,
+      quality: quality,
+      maxDimension: maxDimension,
+      exifPolicy: exifPolicy,
+      runInIsolate: runInIsolate,
+    );
+  }
 
   /// Validates all numeric bounds and throws [ArgumentError] on invalid values.
   void validate() {
@@ -222,17 +333,44 @@ class TextWatermarkOptions {
         'Must be a finite positive number.',
       );
     }
+    if (fontSizeFraction != null &&
+        (!fontSizeFraction!.isFinite ||
+            fontSizeFraction! <= 0.0 ||
+            fontSizeFraction! > 0.5)) {
+      throw ArgumentError.value(
+        fontSizeFraction,
+        'fontSizeFraction',
+        'Must be a finite number greater than 0.0 and at most 0.5.',
+      );
+    }
+    if (maxWidthFraction != null &&
+        (!maxWidthFraction!.isFinite ||
+            maxWidthFraction! <= 0.0 ||
+            maxWidthFraction! > 1.0)) {
+      throw ArgumentError.value(
+        maxWidthFraction,
+        'maxWidthFraction',
+        'Must be a finite number greater than 0.0 and at most 1.0.',
+      );
+    }
     _validateSharedPlacementAndEncoding(
       marginX: marginX,
       marginY: marginY,
+      rotationDegrees: rotationDegrees,
       quality: quality,
+      maxDimension: maxDimension,
       customPosition: customPosition,
+      background: background,
     );
+    shadow?.validate();
+    stroke?.validate();
   }
 
   /// Returns a copy of these options with the specified fields overridden.
   TextWatermarkOptions copyWith({
     double? fontSize,
+    double? fontSizeFraction,
+    bool clearFontSizeFraction = false,
     Color? color,
     WatermarkPosition? position,
     WatermarkCustomPosition? customPosition,
@@ -240,11 +378,28 @@ class TextWatermarkOptions {
     double? marginX,
     double? marginY,
     bool? bold,
+    WatermarkTextAlign? textAlign,
+    double? maxWidthFraction,
+    bool clearMaxWidthFraction = false,
+    double? rotationDegrees,
+    WatermarkBackgroundStyle? background,
+    bool clearBackground = false,
+    WatermarkShadow? shadow,
+    bool clearShadow = false,
+    WatermarkStroke? stroke,
+    bool clearStroke = false,
     WatermarkOutputFormat? outputFormat,
     int? quality,
+    int? maxDimension,
+    bool clearMaxDimension = false,
+    ExifPolicy? exifPolicy,
+    bool? runInIsolate,
   }) {
     return TextWatermarkOptions(
       fontSize: fontSize ?? this.fontSize,
+      fontSizeFraction: clearFontSizeFraction
+          ? null
+          : (fontSizeFraction ?? this.fontSizeFraction),
       color: color ?? this.color,
       position: position ?? this.position,
       customPosition: clearCustomPosition
@@ -253,8 +408,21 @@ class TextWatermarkOptions {
       marginX: marginX ?? this.marginX,
       marginY: marginY ?? this.marginY,
       bold: bold ?? this.bold,
+      textAlign: textAlign ?? this.textAlign,
+      maxWidthFraction: clearMaxWidthFraction
+          ? null
+          : (maxWidthFraction ?? this.maxWidthFraction),
+      rotationDegrees: rotationDegrees ?? this.rotationDegrees,
+      background: clearBackground ? null : (background ?? this.background),
+      shadow: clearShadow ? null : (shadow ?? this.shadow),
+      stroke: clearStroke ? null : (stroke ?? this.stroke),
       outputFormat: outputFormat ?? this.outputFormat,
       quality: quality ?? this.quality,
+      maxDimension: clearMaxDimension
+          ? null
+          : (maxDimension ?? this.maxDimension),
+      exifPolicy: exifPolicy ?? this.exifPolicy,
+      runInIsolate: runInIsolate ?? this.runInIsolate,
     );
   }
 
@@ -263,41 +431,71 @@ class TextWatermarkOptions {
     if (identical(this, other)) return true;
     return other is TextWatermarkOptions &&
         other.fontSize == fontSize &&
+        other.fontSizeFraction == fontSizeFraction &&
         other.color == color &&
         other.position == position &&
         other.customPosition == customPosition &&
         other.marginX == marginX &&
         other.marginY == marginY &&
         other.bold == bold &&
+        other.textAlign == textAlign &&
+        other.maxWidthFraction == maxWidthFraction &&
+        other.rotationDegrees == rotationDegrees &&
+        other.background == background &&
+        other.shadow == shadow &&
+        other.stroke == stroke &&
         other.outputFormat == outputFormat &&
-        other.quality == quality;
+        other.quality == quality &&
+        other.maxDimension == maxDimension &&
+        other.exifPolicy == exifPolicy &&
+        other.runInIsolate == runInIsolate;
   }
 
   @override
   int get hashCode => Object.hash(
     fontSize,
+    fontSizeFraction,
     color,
     position,
     customPosition,
     marginX,
     marginY,
     bold,
+    textAlign,
+    maxWidthFraction,
+    rotationDegrees,
+    background,
+    shadow,
+    stroke,
     outputFormat,
     quality,
+    maxDimension,
+    exifPolicy,
+    runInIsolate,
   );
 
   @override
   String toString() {
     return 'TextWatermarkOptions('
         'fontSize: $fontSize, '
+        'fontSizeFraction: $fontSizeFraction, '
         'color: $color, '
         'position: $position, '
         'customPosition: $customPosition, '
         'marginX: $marginX, '
         'marginY: $marginY, '
         'bold: $bold, '
+        'textAlign: $textAlign, '
+        'maxWidthFraction: $maxWidthFraction, '
+        'rotationDegrees: $rotationDegrees, '
+        'background: $background, '
+        'shadow: $shadow, '
+        'stroke: $stroke, '
         'outputFormat: $outputFormat, '
-        'quality: $quality'
+        'quality: $quality, '
+        'maxDimension: $maxDimension, '
+        'exifPolicy: $exifPolicy, '
+        'runInIsolate: $runInIsolate'
         ')';
   }
 }
@@ -315,8 +513,13 @@ class ImageWatermarkOptions {
     this.widthFraction = 0.25,
     this.width,
     this.height,
+    this.rotationDegrees = 0.0,
+    this.background,
     this.outputFormat = WatermarkOutputFormat.jpeg,
     this.quality = 90,
+    this.maxDimension,
+    this.exifPolicy = ExifPolicy.preserve,
+    this.runInIsolate = true,
   });
 
   /// Anchor position on the target image (used when [customPosition] is `null`).
@@ -344,11 +547,54 @@ class ImageWatermarkOptions {
   /// Explicit watermark height in pixels. Preserves aspect ratio if [width] is `null`.
   final double? height;
 
+  /// Clockwise rotation angle in degrees around the watermark box center.
+  final double rotationDegrees;
+
+  /// Optional rounded translucent backdrop pill behind the watermark image.
+  final WatermarkBackgroundStyle? background;
+
   /// Encoded output format.
   final WatermarkOutputFormat outputFormat;
 
   /// JPEG compression quality (`0` to `100`). Ignored for PNG output.
   final int quality;
+
+  /// Optional maximum width or height in pixels during native decode.
+  final int? maxDimension;
+
+  /// Policy controlling EXIF/GPS metadata preservation or stripping.
+  final ExifPolicy exifPolicy;
+
+  /// Whether native processing should run in a background isolate.
+  final bool runInIsolate;
+
+  /// Converts these options and [watermarkBytes] into an [ImageWatermarkLayer].
+  ImageWatermarkLayer toLayer(Uint8List watermarkBytes) {
+    return ImageWatermarkLayer(
+      watermarkBytes: watermarkBytes,
+      opacity: opacity,
+      widthFraction: widthFraction,
+      width: width,
+      height: height,
+      position: position,
+      customPosition: customPosition,
+      marginX: marginX,
+      marginY: marginY,
+      rotationDegrees: rotationDegrees,
+      background: background,
+    );
+  }
+
+  /// Converts encoding, resize, and metadata fields into [WatermarkComposeOptions].
+  WatermarkComposeOptions toComposeOptions() {
+    return WatermarkComposeOptions(
+      outputFormat: outputFormat,
+      quality: quality,
+      maxDimension: maxDimension,
+      exifPolicy: exifPolicy,
+      runInIsolate: runInIsolate,
+    );
+  }
 
   /// Validates all numeric bounds and throws [ArgumentError] on invalid values.
   void validate() {
@@ -386,8 +632,11 @@ class ImageWatermarkOptions {
     _validateSharedPlacementAndEncoding(
       marginX: marginX,
       marginY: marginY,
+      rotationDegrees: rotationDegrees,
       quality: quality,
+      maxDimension: maxDimension,
       customPosition: customPosition,
+      background: background,
     );
   }
 
@@ -405,8 +654,15 @@ class ImageWatermarkOptions {
     bool clearWidth = false,
     double? height,
     bool clearHeight = false,
+    double? rotationDegrees,
+    WatermarkBackgroundStyle? background,
+    bool clearBackground = false,
     WatermarkOutputFormat? outputFormat,
     int? quality,
+    int? maxDimension,
+    bool clearMaxDimension = false,
+    ExifPolicy? exifPolicy,
+    bool? runInIsolate,
   }) {
     return ImageWatermarkOptions(
       position: position ?? this.position,
@@ -421,8 +677,15 @@ class ImageWatermarkOptions {
           : (widthFraction ?? this.widthFraction),
       width: clearWidth ? null : (width ?? this.width),
       height: clearHeight ? null : (height ?? this.height),
+      rotationDegrees: rotationDegrees ?? this.rotationDegrees,
+      background: clearBackground ? null : (background ?? this.background),
       outputFormat: outputFormat ?? this.outputFormat,
       quality: quality ?? this.quality,
+      maxDimension: clearMaxDimension
+          ? null
+          : (maxDimension ?? this.maxDimension),
+      exifPolicy: exifPolicy ?? this.exifPolicy,
+      runInIsolate: runInIsolate ?? this.runInIsolate,
     );
   }
 
@@ -438,8 +701,13 @@ class ImageWatermarkOptions {
         other.widthFraction == widthFraction &&
         other.width == width &&
         other.height == height &&
+        other.rotationDegrees == rotationDegrees &&
+        other.background == background &&
         other.outputFormat == outputFormat &&
-        other.quality == quality;
+        other.quality == quality &&
+        other.maxDimension == maxDimension &&
+        other.exifPolicy == exifPolicy &&
+        other.runInIsolate == runInIsolate;
   }
 
   @override
@@ -452,8 +720,13 @@ class ImageWatermarkOptions {
     widthFraction,
     width,
     height,
+    rotationDegrees,
+    background,
     outputFormat,
     quality,
+    maxDimension,
+    exifPolicy,
+    runInIsolate,
   );
 
   @override
@@ -467,8 +740,13 @@ class ImageWatermarkOptions {
         'widthFraction: $widthFraction, '
         'width: $width, '
         'height: $height, '
+        'rotationDegrees: $rotationDegrees, '
+        'background: $background, '
         'outputFormat: $outputFormat, '
-        'quality: $quality'
+        'quality: $quality, '
+        'maxDimension: $maxDimension, '
+        'exifPolicy: $exifPolicy, '
+        'runInIsolate: $runInIsolate'
         ')';
   }
 }

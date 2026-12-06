@@ -9,6 +9,195 @@ import 'package:objective_c/objective_c.dart' as objc;
 import 'package:ffi/ffi.dart' as pkg_ffi;
 
 const _$objcVersionCheck = objc.ObjCVersionCheck(9, 6);
+@ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
+external void CFRelease(ffi.Pointer<ffi.Void> cf);
+
+@ffi.Native<
+  ffi.Pointer<CGContext> Function(
+    ffi.Pointer<ffi.Void>,
+    ffi.Size,
+    ffi.Size,
+    ffi.Size,
+    ffi.Size,
+    ffi.Pointer<CGColorSpace>,
+    ffi.Uint32,
+  )
+>()
+external ffi.Pointer<CGContext> CGBitmapContextCreate(
+  ffi.Pointer<ffi.Void> data,
+  int width,
+  int height,
+  int bitsPerComponent,
+  int bytesPerRow,
+  ffi.Pointer<CGColorSpace> space,
+  int bitmapInfo,
+);
+
+@ffi.Native<ffi.Pointer<CGImage> Function(ffi.Pointer<CGContext>)>()
+external ffi.Pointer<CGImage> CGBitmapContextCreateImage(
+  ffi.Pointer<CGContext> context,
+);
+
+@ffi.Native<ffi.Pointer<CGColorSpace> Function(ffi.Pointer<objc.CFString>)>()
+external ffi.Pointer<CGColorSpace> CGColorSpaceCreateWithName(
+  ffi.Pointer<objc.CFString> name,
+);
+
+@ffi.Native<ffi.Int32 Function(ffi.Pointer<CGColorSpace>)>(
+  symbol: 'CGColorSpaceGetModel',
+)
+external int _CGColorSpaceGetModel(ffi.Pointer<CGColorSpace> space);
+
+CGColorSpaceModel CGColorSpaceGetModel(ffi.Pointer<CGColorSpace> space) {
+  return CGColorSpaceModel.fromValue(_CGColorSpaceGetModel(space));
+}
+
+@ffi.Native<ffi.Void Function(ffi.Pointer<CGColorSpace>)>()
+external void CGColorSpaceRelease(ffi.Pointer<CGColorSpace> space);
+
+@ffi.Native<ffi.Void Function(ffi.Pointer<CGContext>)>()
+external void CGContextRelease(ffi.Pointer<CGContext> c);
+
+@ffi.Native<ffi.Void Function(ffi.Pointer<CGContext>)>()
+external void CGContextRestoreGState(ffi.Pointer<CGContext> c);
+
+@ffi.Native<ffi.Void Function(ffi.Pointer<CGContext>, ffi.Double)>()
+external void CGContextRotateCTM(ffi.Pointer<CGContext> c, double angle);
+
+@ffi.Native<ffi.Void Function(ffi.Pointer<CGContext>)>()
+external void CGContextSaveGState(ffi.Pointer<CGContext> c);
+
+@ffi.Native<ffi.Void Function(ffi.Pointer<CGContext>, ffi.Double, ffi.Double)>()
+external void CGContextScaleCTM(ffi.Pointer<CGContext> c, double sx, double sy);
+
+@ffi.Native<ffi.Void Function(ffi.Pointer<CGContext>, ffi.Double, ffi.Double)>()
+external void CGContextTranslateCTM(
+  ffi.Pointer<CGContext> c,
+  double tx,
+  double ty,
+);
+
+@ffi.Native<
+  ffi.Void Function(
+    ffi.Pointer<CGImageDestination>,
+    ffi.Pointer<CGImage>,
+    ffi.Pointer<__CFDictionary>,
+  )
+>()
+external void CGImageDestinationAddImage(
+  ffi.Pointer<CGImageDestination> idst,
+  ffi.Pointer<CGImage> image,
+  ffi.Pointer<__CFDictionary> properties,
+);
+
+@ffi.Native<
+  ffi.Pointer<CGImageDestination> Function(
+    ffi.Pointer<__CFData>,
+    ffi.Pointer<objc.CFString>,
+    ffi.Size,
+    ffi.Pointer<__CFDictionary>,
+  )
+>()
+external ffi.Pointer<CGImageDestination> CGImageDestinationCreateWithData(
+  ffi.Pointer<__CFData> data,
+  ffi.Pointer<objc.CFString> type,
+  int count,
+  ffi.Pointer<__CFDictionary> options,
+);
+
+@ffi.Native<
+  ffi.Pointer<CGImageDestination> Function(
+    ffi.Pointer<__CFURL>,
+    ffi.Pointer<objc.CFString>,
+    ffi.Size,
+    ffi.Pointer<__CFDictionary>,
+  )
+>()
+external ffi.Pointer<CGImageDestination> CGImageDestinationCreateWithURL(
+  ffi.Pointer<__CFURL> url,
+  ffi.Pointer<objc.CFString> type,
+  int count,
+  ffi.Pointer<__CFDictionary> options,
+);
+
+@ffi.Native<ffi.Bool Function(ffi.Pointer<CGImageDestination>)>()
+external bool CGImageDestinationFinalize(ffi.Pointer<CGImageDestination> idst);
+
+@ffi.Native<ffi.Pointer<CGColorSpace> Function(ffi.Pointer<CGImage>)>()
+external ffi.Pointer<CGColorSpace> CGImageGetColorSpace(
+  ffi.Pointer<CGImage> image,
+);
+
+@ffi.Native<ffi.Size Function(ffi.Pointer<CGImage>)>()
+external int CGImageGetHeight(ffi.Pointer<CGImage> image);
+
+@ffi.Native<ffi.Size Function(ffi.Pointer<CGImage>)>()
+external int CGImageGetWidth(ffi.Pointer<CGImage> image);
+
+@ffi.Native<ffi.Void Function(ffi.Pointer<CGImage>)>()
+external void CGImageRelease(ffi.Pointer<CGImage> image);
+
+@ffi.Native<
+  ffi.Pointer<__CFDictionary> Function(
+    ffi.Pointer<CGImageSource>,
+    ffi.Size,
+    ffi.Pointer<__CFDictionary>,
+  )
+>()
+external ffi.Pointer<__CFDictionary> CGImageSourceCopyPropertiesAtIndex(
+  ffi.Pointer<CGImageSource> isrc,
+  int index,
+  ffi.Pointer<__CFDictionary> options,
+);
+
+@ffi.Native<
+  ffi.Pointer<CGImage> Function(
+    ffi.Pointer<CGImageSource>,
+    ffi.Size,
+    ffi.Pointer<__CFDictionary>,
+  )
+>()
+external ffi.Pointer<CGImage> CGImageSourceCreateImageAtIndex(
+  ffi.Pointer<CGImageSource> isrc,
+  int index,
+  ffi.Pointer<__CFDictionary> options,
+);
+
+@ffi.Native<
+  ffi.Pointer<CGImage> Function(
+    ffi.Pointer<CGImageSource>,
+    ffi.Size,
+    ffi.Pointer<__CFDictionary>,
+  )
+>()
+external ffi.Pointer<CGImage> CGImageSourceCreateThumbnailAtIndex(
+  ffi.Pointer<CGImageSource> isrc,
+  int index,
+  ffi.Pointer<__CFDictionary> options,
+);
+
+@ffi.Native<
+  ffi.Pointer<CGImageSource> Function(
+    ffi.Pointer<__CFData>,
+    ffi.Pointer<__CFDictionary>,
+  )
+>()
+external ffi.Pointer<CGImageSource> CGImageSourceCreateWithData(
+  ffi.Pointer<__CFData> data,
+  ffi.Pointer<__CFDictionary> options,
+);
+
+@ffi.Native<
+  ffi.Pointer<CGImageSource> Function(
+    ffi.Pointer<__CFURL>,
+    ffi.Pointer<__CFDictionary>,
+  )
+>()
+external ffi.Pointer<CGImageSource> CGImageSourceCreateWithURL(
+  ffi.Pointer<__CFURL> url,
+  ffi.Pointer<__CFDictionary> options,
+);
+
 @ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(symbol: 'NSFontAttributeName')
 external ffi.Pointer<objc.ObjCObjectImpl> _NSFontAttributeName;
 
@@ -49,88 +238,144 @@ set NSForegroundColorAttributeName(objc.NSString value) {
   _NSForegroundColorAttributeName = _$$ref.retainAndReturnPointer();
 }
 
-@Deprecated(
-  'Replace usage of UIGraphicsBeginImageContextWithOptions with UIGraphicsImageRenderer.',
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'NSParagraphStyleAttributeName',
 )
-@ffi.Native<ffi.Void Function(objc.CGSize, ffi.Bool, ffi.Double)>()
-external void UIGraphicsBeginImageContextWithOptions(
-  objc.CGSize size,
-  bool opaque,
-  double scale,
+external ffi.Pointer<objc.ObjCObjectImpl> _NSParagraphStyleAttributeName;
+
+objc.NSString get NSParagraphStyleAttributeName => objc.NSString.fromPointer(
+  _NSParagraphStyleAttributeName,
+  retain: true,
+  release: true,
 );
 
-@Deprecated(
-  'UIGraphicsEndImageContext should only be used alongside UIGraphicsBeginImageContext[WithOptions].',
+set NSParagraphStyleAttributeName(objc.NSString value) {
+  objc.NSString.fromPointer(
+    _NSParagraphStyleAttributeName,
+    retain: false,
+    release: true,
+  ).ref.release();
+  final _$$ref = value.ref;
+  _NSParagraphStyleAttributeName = _$$ref.retainAndReturnPointer();
+}
+
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(symbol: 'NSShadowAttributeName')
+external ffi.Pointer<objc.ObjCObjectImpl> _NSShadowAttributeName;
+
+objc.NSString get NSShadowAttributeName => objc.NSString.fromPointer(
+  _NSShadowAttributeName,
+  retain: true,
+  release: true,
+);
+
+set NSShadowAttributeName(objc.NSString value) {
+  objc.NSString.fromPointer(
+    _NSShadowAttributeName,
+    retain: false,
+    release: true,
+  ).ref.release();
+  final _$$ref = value.ref;
+  _NSShadowAttributeName = _$$ref.retainAndReturnPointer();
+}
+
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'NSStrokeColorAttributeName',
 )
+external ffi.Pointer<objc.ObjCObjectImpl> _NSStrokeColorAttributeName;
+
+objc.NSString get NSStrokeColorAttributeName => objc.NSString.fromPointer(
+  _NSStrokeColorAttributeName,
+  retain: true,
+  release: true,
+);
+
+set NSStrokeColorAttributeName(objc.NSString value) {
+  objc.NSString.fromPointer(
+    _NSStrokeColorAttributeName,
+    retain: false,
+    release: true,
+  ).ref.release();
+  final _$$ref = value.ref;
+  _NSStrokeColorAttributeName = _$$ref.retainAndReturnPointer();
+}
+
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'NSStrokeWidthAttributeName',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _NSStrokeWidthAttributeName;
+
+objc.NSString get NSStrokeWidthAttributeName => objc.NSString.fromPointer(
+  _NSStrokeWidthAttributeName,
+  retain: true,
+  release: true,
+);
+
+set NSStrokeWidthAttributeName(objc.NSString value) {
+  objc.NSString.fromPointer(
+    _NSStrokeWidthAttributeName,
+    retain: false,
+    release: true,
+  ).ref.release();
+  final _$$ref = value.ref;
+  _NSStrokeWidthAttributeName = _$$ref.retainAndReturnPointer();
+}
+
 @ffi.Native<ffi.Void Function()>()
-external void UIGraphicsEndImageContext();
+external void UIGraphicsPopContext();
 
-@Deprecated(
-  'Replace usage of UIGraphicsGetImageFromCurrentImageContext with UIGraphicsImageRendererContext.currentImage.',
-)
-@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl> Function()>(
-  symbol: 'UIGraphicsGetImageFromCurrentImageContext',
-)
-external ffi.Pointer<objc.ObjCObjectImpl>
-_UIGraphicsGetImageFromCurrentImageContext();
+@ffi.Native<ffi.Void Function(ffi.Pointer<CGContext>)>()
+external void UIGraphicsPushContext(ffi.Pointer<CGContext> context);
 
-UIImage? UIGraphicsGetImageFromCurrentImageContext() {
-  return _UIGraphicsGetImageFromCurrentImageContext().address == 0
-      ? null
-      : UIImage.fromPointer(
-          _UIGraphicsGetImageFromCurrentImageContext(),
-          retain: true,
-          release: true,
-        );
-}
+@ffi.Native<ffi.Pointer<__CFBoolean>>()
+external final ffi.Pointer<__CFBoolean> kCFBooleanTrue;
 
-/// return image as JPEG. May return nil if image has no CGImageRef or invalid bitmap format. compression is 0(most)..1(least)
-@ffi.Native<
-  ffi.Pointer<objc.ObjCObjectImpl> Function(
-    ffi.Pointer<objc.ObjCObjectImpl>,
-    ffi.Double,
-  )
->(symbol: 'UIImageJPEGRepresentation')
-external ffi.Pointer<objc.ObjCObjectImpl> _UIImageJPEGRepresentation(
-  ffi.Pointer<objc.ObjCObjectImpl> image,
-  double compressionQuality,
-);
+@ffi.Native<ffi.Pointer<objc.CFString>>()
+external ffi.Pointer<objc.CFString> kCGColorSpaceDisplayP3;
 
-objc.NSData? UIImageJPEGRepresentation(
-  UIImage image,
-  double compressionQuality,
-) {
-  final _$$ref = image.ref;
-  return _UIImageJPEGRepresentation(
-            _$$ref.pointer,
-            compressionQuality,
-          ).address ==
-          0
-      ? null
-      : objc.NSData.fromPointer(
-          _UIImageJPEGRepresentation(_$$ref.pointer, compressionQuality),
-          retain: true,
-          release: true,
-        );
-}
+@ffi.Native<ffi.Pointer<objc.CFString>>()
+external ffi.Pointer<objc.CFString> kCGColorSpaceSRGB;
 
-/// return image as PNG. May return nil if image has no CGImageRef or invalid bitmap format
-@ffi.Native<
-  ffi.Pointer<objc.ObjCObjectImpl> Function(ffi.Pointer<objc.ObjCObjectImpl>)
->(symbol: 'UIImagePNGRepresentation')
-external ffi.Pointer<objc.ObjCObjectImpl> _UIImagePNGRepresentation(
-  ffi.Pointer<objc.ObjCObjectImpl> image,
-);
+@ffi.Native<ffi.Pointer<objc.CFString>>()
+external ffi.Pointer<objc.CFString> kCGImageDestinationLossyCompressionQuality;
 
-objc.NSData? UIImagePNGRepresentation(UIImage image) {
-  final _$$ref = image.ref;
-  return _UIImagePNGRepresentation(_$$ref.pointer).address == 0
-      ? null
-      : objc.NSData.fromPointer(
-          _UIImagePNGRepresentation(_$$ref.pointer),
-          retain: true,
-          release: true,
-        );
+@ffi.Native<ffi.Pointer<objc.CFString>>()
+external ffi.Pointer<objc.CFString> kCGImagePropertyOrientation;
+
+@ffi.Native<ffi.Pointer<objc.CFString>>()
+external ffi.Pointer<objc.CFString> kCGImagePropertyPixelHeight;
+
+@ffi.Native<ffi.Pointer<objc.CFString>>()
+external ffi.Pointer<objc.CFString> kCGImagePropertyPixelWidth;
+
+@ffi.Native<ffi.Pointer<objc.CFString>>()
+external ffi.Pointer<objc.CFString> kCGImagePropertyTIFFDictionary;
+
+@ffi.Native<ffi.Pointer<objc.CFString>>()
+external ffi.Pointer<objc.CFString> kCGImagePropertyTIFFOrientation;
+
+@ffi.Native<ffi.Pointer<objc.CFString>>()
+external ffi.Pointer<objc.CFString>
+kCGImageSourceCreateThumbnailFromImageAlways;
+
+@ffi.Native<ffi.Pointer<objc.CFString>>()
+external ffi.Pointer<objc.CFString> kCGImageSourceCreateThumbnailWithTransform;
+
+@ffi.Native<ffi.Pointer<objc.CFString>>()
+external ffi.Pointer<objc.CFString> kCGImageSourceThumbnailMaxPixelSize;
+
+sealed class CGBitmapInfo {
+  static const kCGBitmapAlphaInfoMask = 31;
+  static const kCGBitmapComponentInfoMask = 3840;
+  static const kCGBitmapByteOrderInfoMask = 28672;
+  static const kCGBitmapPixelFormatInfoMask = 983040;
+  static const kCGBitmapFloatInfoMask = 3840;
+  static const kCGBitmapByteOrderMask = 28672;
+  static const kCGBitmapFloatComponents = 256;
+  static const kCGBitmapByteOrderDefault = 0;
+  static const kCGBitmapByteOrder16Little = 4096;
+  static const kCGBitmapByteOrder32Little = 8192;
+  static const kCGBitmapByteOrder16Big = 12288;
+  static const kCGBitmapByteOrder32Big = 16384;
 }
 
 enum CGBlendMode {
@@ -199,25 +444,1053 @@ enum CGBlendMode {
   };
 }
 
-/// NSStringDrawing
-extension NSStringDrawing on objc.NSString {
-  /// drawAtPoint:withAttributes:
-  void drawAtPoint(objc.CGPoint point, {objc.NSDictionary? withAttributes}) {
+final class CGColorSpace extends ffi.Opaque {}
+
+enum CGColorSpaceModel {
+  kCGColorSpaceModelUnknown(-1),
+  kCGColorSpaceModelMonochrome(0),
+  kCGColorSpaceModelRGB(1),
+  kCGColorSpaceModelCMYK(2),
+  kCGColorSpaceModelLab(3),
+  kCGColorSpaceModelDeviceN(4),
+  kCGColorSpaceModelIndexed(5),
+  kCGColorSpaceModelPattern(6),
+  kCGColorSpaceModelXYZ(7);
+
+  final int value;
+  const CGColorSpaceModel(this.value);
+
+  static CGColorSpaceModel fromValue(int value) => switch (value) {
+    -1 => kCGColorSpaceModelUnknown,
+    0 => kCGColorSpaceModelMonochrome,
+    1 => kCGColorSpaceModelRGB,
+    2 => kCGColorSpaceModelCMYK,
+    3 => kCGColorSpaceModelLab,
+    4 => kCGColorSpaceModelDeviceN,
+    5 => kCGColorSpaceModelIndexed,
+    6 => kCGColorSpaceModelPattern,
+    7 => kCGColorSpaceModelXYZ,
+    _ => throw ArgumentError('Unknown value for CGColorSpaceModel: $value'),
+  };
+}
+
+final class CGContext extends ffi.Opaque {}
+
+final class CGImage extends ffi.Opaque {}
+
+enum CGImageAlphaInfo {
+  kCGImageAlphaNone(0),
+  kCGImageAlphaPremultipliedLast(1),
+  kCGImageAlphaPremultipliedFirst(2),
+  kCGImageAlphaLast(3),
+  kCGImageAlphaFirst(4),
+  kCGImageAlphaNoneSkipLast(5),
+  kCGImageAlphaNoneSkipFirst(6),
+  kCGImageAlphaOnly(7);
+
+  final int value;
+  const CGImageAlphaInfo(this.value);
+
+  static CGImageAlphaInfo fromValue(int value) => switch (value) {
+    0 => kCGImageAlphaNone,
+    1 => kCGImageAlphaPremultipliedLast,
+    2 => kCGImageAlphaPremultipliedFirst,
+    3 => kCGImageAlphaLast,
+    4 => kCGImageAlphaFirst,
+    5 => kCGImageAlphaNoneSkipLast,
+    6 => kCGImageAlphaNoneSkipFirst,
+    7 => kCGImageAlphaOnly,
+    _ => throw ArgumentError('Unknown value for CGImageAlphaInfo: $value'),
+  };
+}
+
+final class CGImageDestination extends ffi.Opaque {}
+
+final class CGImageSource extends ffi.Opaque {}
+
+/// NSExtendedStringDrawing
+extension NSExtendedStringDrawing on objc.NSString {
+  /// boundingRectWithSize:options:attributes:context:
+  objc.CGRect boundingRectWithSize(
+    objc.CGSize size, {
+    required int options,
+    objc.NSDictionary? attributes,
+    NSStringDrawingContext? context,
+  }) {
     final _$$ref = object$.ref;
-    final _$$ref$1 = withAttributes?.ref;
+    final _$$ref$1 = attributes?.ref;
+    final _$$ref$2 = context?.ref;
     objc.checkOsVersionInternal(
-      'NSString.drawAtPoint:withAttributes:',
+      'NSString.boundingRectWithSize:options:attributes:context:',
+      iOS: (false, (7, 0, 0)),
+      macOS: (false, (10, 11, 0)),
+    );
+    final $ptr = pkg_ffi.calloc<objc.CGRect>();
+    objc.useMsgSendVariants
+        ? _objc_msgSend_k8g3uStret(
+            $ptr,
+            _$$ref.pointer,
+            _sel_boundingRectWithSize_options_attributes_context_,
+            size,
+            options,
+            _$$ref$1?.pointer ?? ffi.nullptr,
+            _$$ref$2?.pointer ?? ffi.nullptr,
+          )
+        : $ptr.ref = _objc_msgSend_k8g3u(
+            _$$ref.pointer,
+            _sel_boundingRectWithSize_options_attributes_context_,
+            size,
+            options,
+            _$$ref$1?.pointer ?? ffi.nullptr,
+            _$$ref$2?.pointer ?? ffi.nullptr,
+          );
+    final $finalizable = $ptr.cast<ffi.Uint8>().asTypedList(
+      ffi.sizeOf<objc.CGRect>(),
+      finalizer: pkg_ffi.calloc.nativeFree,
+    );
+    return ffi.Struct.create<objc.CGRect>($finalizable);
+  }
+
+  /// drawWithRect:options:attributes:context:
+  void drawWithRect(
+    objc.CGRect rect, {
+    required int options,
+    objc.NSDictionary? attributes,
+    NSStringDrawingContext? context,
+  }) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = attributes?.ref;
+    final _$$ref$2 = context?.ref;
+    objc.checkOsVersionInternal(
+      'NSString.drawWithRect:options:attributes:context:',
+      iOS: (false, (7, 0, 0)),
+      macOS: (false, (10, 11, 0)),
+    );
+    _objc_msgSend_1dr66uk(
+      _$$ref.pointer,
+      _sel_drawWithRect_options_attributes_context_,
+      rect,
+      options,
+      _$$ref$1?.pointer ?? ffi.nullptr,
+      _$$ref$2?.pointer ?? ffi.nullptr,
+    );
+  }
+}
+
+/// Constants that specify what happens when a line is too long for a container.
+enum NSLineBreakMode {
+  /// Wrapping occurs at word boundaries, unless the word doesn't fit.
+  NSLineBreakByWordWrapping(0),
+
+  /// Wrapping occurs before the first character that doesn't fit.
+  NSLineBreakByCharWrapping(1),
+
+  /// Lines don't extend past the edge of the text container.
+  NSLineBreakByClipping(2),
+
+  /// A line displays so that the end fits in the container and an ellipsis glyph indicates the missing text at the beginning of the line.
+  ///
+  /// Although this mode works for multiline text, it's more often used for
+  /// single line text.
+  NSLineBreakByTruncatingHead(3),
+
+  /// A line displays so that the beginning fits in the container and an ellipsis glyph indicates the missing text at the end of the line.
+  ///
+  /// Although this mode works for multiline text, it's more often used for
+  /// single line text.
+  NSLineBreakByTruncatingTail(4),
+
+  /// A line displays so that the beginning and end fit in the container and an ellipsis glyph indicates the missing text in the middle.
+  ///
+  /// Use this mode for single-line layout; using it with multiline text
+  /// truncates the text into a single line.
+  NSLineBreakByTruncatingMiddle(5);
+
+  final int value;
+  const NSLineBreakMode(this.value);
+
+  static NSLineBreakMode fromValue(int value) => switch (value) {
+    0 => NSLineBreakByWordWrapping,
+    1 => NSLineBreakByCharWrapping,
+    2 => NSLineBreakByClipping,
+    3 => NSLineBreakByTruncatingHead,
+    4 => NSLineBreakByTruncatingTail,
+    5 => NSLineBreakByTruncatingMiddle,
+    _ => throw ArgumentError('Unknown value for NSLineBreakMode: $value'),
+  };
+}
+
+/// Constants that specify how the text system breaks lines while laying out paragraphs.
+///
+/// Line break strategy describes a collection of options that can affect where
+/// line breaks are placed in a paragraph. This is independent from line break
+/// mode, which describes what happens when text is too long to fit within its
+/// container. These options won't have any effect when used with line break
+/// modes that don't support multiple lines, like clipping or truncating middle.
+sealed class NSLineBreakStrategy {
+  /// The text system doesn't use any non-default line-break strategies.
+  static const NSLineBreakStrategyNone = 0;
+
+  /// The text system pushes out individual lines to avoid an orphan word on the last line of the paragraph.
+  ///
+  /// To avoid an orphan word on the last line of a paragraph before a page
+  /// break, the text system may extend individual lines by one or more words.
+  /// Typically, the text system only pushes out the last line by one word.
+  static const NSLineBreakStrategyPushOut = 1;
+
+  /// The text system prohibits breaking between Hangul syllables.
+  ///
+  /// To avoid breaking between Hangul syllables, this strategy is preferred
+  /// for typesetting modern Korean documents that display UI strings.
+  static const NSLineBreakStrategyHangulWordPriority = 2;
+
+  /// The text system uses the same configuration of line-break strategies that it uses for standard UI labels.
+  ///
+  /// This strategy optimizes for displaying shorter strings that are common
+  /// in UI labels. This strategy may be unsuitable for large amounts of text.
+  static const NSLineBreakStrategyStandard = 65535;
+}
+
+/// An object for changing the values of the subattributes in a paragraph style attribute.
+///
+/// The ``NSMutableParagraphStyle`` class adds methods to its superclass,
+/// ``NSParagraphStyle``, for changing the values of the subattributes in a
+/// paragraph style attribute. For more information, see ``NSParagraphStyle``
+/// and
+/// <doc://com.apple.documentation/documentation/foundation/nsattributedstring>.
+///
+/// > Important:
+/// > Don't mutate a paragraph style object after adding it to an attributed
+/// string. Doing so can cause your app to crash.
+extension type NSMutableParagraphStyle._(objc.ObjCObject object$)
+    implements objc.ObjCObject, NSParagraphStyle {
+  /// Constructs a [NSMutableParagraphStyle] that points to the same underlying object as [other].
+  NSMutableParagraphStyle.as(objc.ObjCObject other) : object$ = other {
+    objc.checkOsVersionInternal(
+      'NSMutableParagraphStyle',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Constructs a [NSMutableParagraphStyle] that wraps the given raw object pointer.
+  NSMutableParagraphStyle.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal(
+      'NSMutableParagraphStyle',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [NSMutableParagraphStyle].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_NSMutableParagraphStyle,
+        );
+
+  /// alloc
+  static NSMutableParagraphStyle alloc() {
+    final $ret = _objc_msgSend_151sglz(
+      _class_NSMutableParagraphStyle,
+      _sel_alloc,
+    );
+    return NSMutableParagraphStyle.fromPointer(
+      $ret,
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// new
+  static NSMutableParagraphStyle new$() {
+    final $ret = _objc_msgSend_151sglz(
+      _class_NSMutableParagraphStyle,
+      _sel_new,
+    );
+    return NSMutableParagraphStyle.fromPointer(
+      $ret,
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// Returns a new instance of NSMutableParagraphStyle constructed with the default `new` method.
+  NSMutableParagraphStyle() : this.as(new$().object$);
+}
+
+extension NSMutableParagraphStyle$Methods on NSMutableParagraphStyle {
+  /// The text alignment of the paragraph.
+  NSTextAlignment get alignment {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSMutableParagraphStyle.alignment',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    final $ret = _objc_msgSend_buxwfm(_$$ref.pointer, _sel_alignment);
+    return NSTextAlignment.fromValue($ret);
+  }
+
+  /// init
+  NSMutableParagraphStyle init() {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSMutableParagraphStyle.init',
+      iOS: (false, (2, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(
+      _$$ref.retainAndReturnPointer(),
+      _sel_init,
+    );
+    return NSMutableParagraphStyle.fromPointer(
+      $ret,
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// The mode for breaking lines in the paragraph.
+  ///
+  /// This property controls how the text system lays out lines that don't fit in
+  /// its container, such as by truncating with an ellipsis (…) or clipping the
+  /// text. This is different from ``NSParagraphStyle/LineBreakStrategy``, which
+  /// controls where the system places line breaks in a paragraph.
+  NSLineBreakMode get lineBreakMode {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSMutableParagraphStyle.lineBreakMode',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    final $ret = _objc_msgSend_ybsdio(_$$ref.pointer, _sel_lineBreakMode);
+    return NSLineBreakMode.fromValue($ret);
+  }
+
+  /// The text alignment of the paragraph.
+  set alignment$1(NSTextAlignment value) {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSMutableParagraphStyle.setAlignment:',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    _objc_msgSend_12huos(_$$ref.pointer, _sel_setAlignment_, value.value);
+  }
+
+  /// The mode for breaking lines in the paragraph.
+  ///
+  /// This property controls how the text system lays out lines that don't fit in
+  /// its container, such as by truncating with an ellipsis (…) or clipping the
+  /// text. This is different from ``NSParagraphStyle/LineBreakStrategy``, which
+  /// controls where the system places line breaks in a paragraph.
+  set lineBreakMode$1(NSLineBreakMode value) {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSMutableParagraphStyle.setLineBreakMode:',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    _objc_msgSend_1kdet46(_$$ref.pointer, _sel_setLineBreakMode_, value.value);
+  }
+}
+
+/// The paragraph or ruler attributes for an attributed string.
+///
+/// An ``NSParagraphStyle`` object stores formatting information for a paragraph
+/// of text. The formatting information includes the amount of space between
+/// lines, indentations for lines of text, line heights, tab-stop positions, and
+/// more. Apply paragraph styles to the text of an attributed string by adding
+/// the
+/// <doc://com.apple.documentation/documentation/foundation/nsattributedstring/key/1527910-paragraphstyle>
+/// attribute in Swift or the ``NSParagraphStyleAttributeName`` attribute in
+/// Objective-C and setting its value to an instance of this class. The
+/// text-rendering system uses the paragraph style information in an attributed
+/// string to lay out and render the text.
+///
+/// The ``NSParagraphStyle`` class manages an immutable set of style
+/// information, but you can create an ``NSMutableParagraphStyle`` when you want
+/// to modify the style information before applying it to your text.
+extension type NSParagraphStyle._(objc.ObjCObject object$)
+    implements
+        objc.ObjCObject,
+        objc.NSObject,
+        objc.NSCopying,
+        objc.NSMutableCopying,
+        objc.NSSecureCoding {
+  /// Constructs a [NSParagraphStyle] that points to the same underlying object as [other].
+  NSParagraphStyle.as(objc.ObjCObject other) : object$ = other {
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Constructs a [NSParagraphStyle] that wraps the given raw object pointer.
+  NSParagraphStyle.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [NSParagraphStyle].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_NSParagraphStyle,
+        );
+
+  /// alloc
+  static NSParagraphStyle alloc() {
+    final $ret = _objc_msgSend_151sglz(_class_NSParagraphStyle, _sel_alloc);
+    return NSParagraphStyle.fromPointer($ret, retain: false, release: true);
+  }
+
+  /// allocWithZone:
+  static NSParagraphStyle allocWithZone(ffi.Pointer<objc.NSZone> zone) {
+    final $ret = _objc_msgSend_1cwp428(
+      _class_NSParagraphStyle,
+      _sel_allocWithZone_,
+      zone,
+    );
+    return NSParagraphStyle.fromPointer($ret, retain: false, release: true);
+  }
+
+  /// The default paragraph style.
+  ///
+  /// The default paragraph style has the following default values:
+  ///
+  /// | Subattribute | Default |
+  /// |---|---|
+  /// | Alignment | `NSNaturalTextAlignment` |
+  /// | Tab stops | 12 left-aligned tabs, spaced by `28.0` points |
+  /// | Line break mode | `NSLineBreakByWordWrapping` |
+  /// | All others | `0.0` |
+  ///
+  /// See individual method descriptions for explanations of each subattribute.
+  static NSParagraphStyle getDefaultParagraphStyle() {
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.defaultParagraphStyle',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(
+      _class_NSParagraphStyle,
+      _sel_defaultParagraphStyle,
+    );
+    return NSParagraphStyle.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// Returns the default writing direction for the specified language.
+  ///
+  /// - Parameters:
+  /// - languageName: The language specified in ISO language region format. Can be `nil` to return a default writing direction derived from the user's defaults database.
+  ///
+  /// - Returns: The default writing direction.
+  static NSWritingDirection defaultWritingDirectionForLanguage(
+    objc.NSString? languageName,
+  ) {
+    final _$$ref = languageName?.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.defaultWritingDirectionForLanguage:',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    final $ret = _objc_msgSend_8aa5mj(
+      _class_NSParagraphStyle,
+      _sel_defaultWritingDirectionForLanguage_,
+      _$$ref?.pointer ?? ffi.nullptr,
+    );
+    return NSWritingDirection.fromValue($ret);
+  }
+
+  /// new
+  static NSParagraphStyle new$() {
+    final $ret = _objc_msgSend_151sglz(_class_NSParagraphStyle, _sel_new);
+    return NSParagraphStyle.fromPointer($ret, retain: false, release: true);
+  }
+
+  /// supportsSecureCoding
+  static bool getSupportsSecureCoding() {
+    return _objc_msgSend_91o635(
+      _class_NSParagraphStyle,
+      _sel_supportsSecureCoding,
+    );
+  }
+
+  /// Returns a new instance of NSParagraphStyle constructed with the default `new` method.
+  NSParagraphStyle() : this.as(new$().object$);
+}
+
+extension NSParagraphStyle$Methods on NSParagraphStyle {
+  /// The text alignment of the paragraph.
+  NSTextAlignment get alignment {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.alignment',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    final $ret = _objc_msgSend_buxwfm(_$$ref.pointer, _sel_alignment);
+    return NSTextAlignment.fromValue($ret);
+  }
+
+  /// A Boolean value that indicates whether the system tightens character spacing before truncating text.
+  ///
+  /// When this property is
+  /// <doc://com.apple.documentation/documentation/swift/true>, the system tries
+  /// to reduce the space between characters before truncating characters. The
+  /// system performs this tightening in cases where the text wouldn't otherwise
+  /// fit in the available space. The maximum amount of tightening performed by
+  /// the system is dependent on the font, line width, and other factors.
+  ///
+  /// The default value of this property is
+  /// <doc://com.apple.documentation/documentation/swift/false>.
+  bool get allowsDefaultTighteningForTruncation {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.allowsDefaultTighteningForTruncation',
+      iOS: (false, (9, 0, 0)),
+      macOS: (false, (10, 11, 0)),
+    );
+    return _objc_msgSend_91o635(
+      _$$ref.pointer,
+      _sel_allowsDefaultTighteningForTruncation,
+    );
+  }
+
+  /// The base writing direction for the paragraph.
+  ///
+  /// If the value of this property is ``NSWritingDirection/natural``, the
+  /// consumer of the value must resolve the writing direction based on the
+  /// paragraph contents using the Unicode Bidi Algorithm.
+  NSWritingDirection get baseWritingDirection {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.baseWritingDirection',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    final $ret = _objc_msgSend_1oogk6j(
+      _$$ref.pointer,
+      _sel_baseWritingDirection,
+    );
+    return NSWritingDirection.fromValue($ret);
+  }
+
+  /// The documentwide default tab interval.
+  ///
+  /// This property represents the default tab interval in points. Tabs after the
+  /// last specified in ``NSParagraphStyle/tabStops`` are placed at integer
+  /// multiples of this distance (if positive). Default value is `0.0`.
+  double get defaultTabInterval {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.defaultTabInterval',
       iOS: (false, (7, 0, 0)),
       macOS: (false, (10, 0, 0)),
     );
-    _objc_msgSend_bkebbk(
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_1ukqyt8Fpret(_$$ref.pointer, _sel_defaultTabInterval)
+        : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_defaultTabInterval);
+  }
+
+  /// encodeWithCoder:
+  void encodeWithCoder(objc.NSCoder coder) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = coder.ref;
+    _objc_msgSend_xtuoz7(
       _$$ref.pointer,
-      _sel_drawAtPoint_withAttributes_,
-      point,
+      _sel_encodeWithCoder_,
+      _$$ref$1.pointer,
+    );
+  }
+
+  /// The indentation of the first line of the paragraph.
+  ///
+  /// This property contains the distance (in points) from the leading margin of a
+  /// text container to the beginning of the paragraph's first line. This value is
+  /// always nonnegative.
+  double get firstLineHeadIndent {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.firstLineHeadIndent',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_1ukqyt8Fpret(_$$ref.pointer, _sel_firstLineHeadIndent)
+        : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_firstLineHeadIndent);
+  }
+
+  /// The indentation of the paragraph's lines other than the first.
+  ///
+  /// This property contains the distance (in points) from the leading margin of a
+  /// text container to the beginning of lines other than the first. This value is
+  /// always nonnegative.
+  double get headIndent {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.headIndent',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_1ukqyt8Fpret(_$$ref.pointer, _sel_headIndent)
+        : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_headIndent);
+  }
+
+  /// The paragraph's threshold for hyphenation.
+  ///
+  /// The system attempts hyphenation when the ratio of the text width (as broken
+  /// without hyphenation) to the width of the line fragment is less than the
+  /// hyphenation factor. When the paragraph's hyphenation factor is `0.0`, the
+  /// system uses the text layout manager's hyphenation factor instead. The system
+  /// disables hyphenation when both are `0.0`. This property detects the
+  /// user-selected language by examining the first item in
+  /// <doc://com.apple.documentation/documentation/foundation/nslocale/1415614-preferredlanguages>.
+  ///
+  /// ## See Also
+  ///
+  /// - <doc://com.apple.documentation/documentation/coretext/kCTLanguageAttributeName>
+  double get hyphenationFactor {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.hyphenationFactor',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_2cgrxlFpret(_$$ref.pointer, _sel_hyphenationFactor)
+        : _objc_msgSend_2cgrxl(_$$ref.pointer, _sel_hyphenationFactor);
+  }
+
+  /// init
+  NSParagraphStyle init() {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.init',
+      iOS: (false, (2, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(
+      _$$ref.retainAndReturnPointer(),
+      _sel_init,
+    );
+    return NSParagraphStyle.fromPointer($ret, retain: false, release: true);
+  }
+
+  /// initWithCoder:
+  NSParagraphStyle? initWithCoder(objc.NSCoder coder) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = coder.ref;
+    final $ret = _objc_msgSend_1sotr3r(
+      _$$ref.retainAndReturnPointer(),
+      _sel_initWithCoder_,
+      _$$ref$1.pointer,
+    );
+    return $ret.address == 0
+        ? null
+        : NSParagraphStyle.fromPointer($ret, retain: false, release: true);
+  }
+
+  /// The mode for breaking lines in the paragraph that don't fit within a container.
+  ///
+  /// This property controls how the text system lays out lines that don't fit in
+  /// its container, such as by truncating with an ellipsis (…) or clipping the
+  /// text. This is different from ``NSParagraphStyle/LineBreakStrategy``, which
+  /// controls where the system places line breaks in a paragraph.
+  NSLineBreakMode get lineBreakMode {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.lineBreakMode',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    final $ret = _objc_msgSend_ybsdio(_$$ref.pointer, _sel_lineBreakMode);
+    return NSLineBreakMode.fromValue($ret);
+  }
+
+  /// The strategy for breaking lines while laying out paragraphs.
+  ///
+  /// Line-break strategies are collections of options the system uses to
+  /// determine where to break lines in a paragraph. This is different from
+  /// ``NSParagraphStyle/lineBreakMode``, which controls how to lay out lines of
+  /// text that don't fit in a container. The system ignores this property if the
+  /// paragraph style's ``NSParagraphStyle/lineBreakMode`` property specifies a
+  /// mode that doesn't support multiple lines, such as
+  /// ``NSLineBreakMode/byClipping``.
+  ///
+  /// The default value is ``NSLineBreakStrategy/NSLineBreakStrategyNone``.
+  int get lineBreakStrategy {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.lineBreakStrategy',
+      iOS: (false, (9, 0, 0)),
+      macOS: (false, (10, 11, 0)),
+    );
+    return _objc_msgSend_fcsyxu(_$$ref.pointer, _sel_lineBreakStrategy);
+  }
+
+  /// The line height multiple.
+  ///
+  /// The framework multiplies the natural line height of the receiver by this
+  /// factor (if positive), and constrains the resulting value by the minimum and
+  /// maximum line height. The default value of this property is `0.0`.
+  double get lineHeightMultiple {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.lineHeightMultiple',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_1ukqyt8Fpret(_$$ref.pointer, _sel_lineHeightMultiple)
+        : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_lineHeightMultiple);
+  }
+
+  /// The distance in points between the bottom of one line fragment and the top of the next.
+  ///
+  /// This value is always nonnegative. The text layout manager uses this value in the
+  /// line fragment height.
+  double get lineSpacing {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.lineSpacing',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_1ukqyt8Fpret(_$$ref.pointer, _sel_lineSpacing)
+        : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_lineSpacing);
+  }
+
+  /// The paragraph's maximum line height.
+  ///
+  /// This property contains the maximum height in points that any line in the
+  /// receiver occupies, regardless of the font size or size of any attached
+  /// graphic. This value is always nonnegative. The default value is `0`.
+  ///
+  /// Glyphs and graphics exceeding this height overlap neighboring lines;
+  /// however, a maximum height of `0` implies no line height limit. Although this
+  /// limit applies to the line itself, line spacing adds extra space between
+  /// adjacent lines.
+  double get maximumLineHeight {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.maximumLineHeight',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_1ukqyt8Fpret(_$$ref.pointer, _sel_maximumLineHeight)
+        : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_maximumLineHeight);
+  }
+
+  /// The paragraph's minimum line height.
+  ///
+  /// This property contains the minimum height in points that any line in the
+  /// receiver occupies, regardless of the font size or size of any attached
+  /// graphic. This value is always nonnegative.
+  double get minimumLineHeight {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.minimumLineHeight',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_1ukqyt8Fpret(_$$ref.pointer, _sel_minimumLineHeight)
+        : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_minimumLineHeight);
+  }
+
+  /// Distance between the bottom of this paragraph and top of next.
+  ///
+  /// This property contains the space (measured in points) between paragraphs.
+  /// This value is always nonnegative. The framework determines the space between
+  /// paragraphs by adding the previous paragraph's `paragraphSpacing` and the
+  /// current paragraph's ``NSParagraphStyle/paragraphSpacingBefore``.
+  double get paragraphSpacing {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.paragraphSpacing',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_1ukqyt8Fpret(_$$ref.pointer, _sel_paragraphSpacing)
+        : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_paragraphSpacing);
+  }
+
+  /// The distance between the paragraph's top and the beginning of its text content.
+  ///
+  /// This property contains the space (measured in points) between the current
+  /// and previous paragraphs. The default value of this property is `0.0`.
+  double get paragraphSpacingBefore {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.paragraphSpacingBefore',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_1ukqyt8Fpret(
+            _$$ref.pointer,
+            _sel_paragraphSpacingBefore,
+          )
+        : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_paragraphSpacingBefore);
+  }
+
+  /// The text tab objects that represent the paragraph's tab stops.
+  ///
+  /// The ``NSTextTab`` objects, sorted by location, define the tab stops for the
+  /// paragraph style. The default value is an array of 12 left-aligned tabs at
+  /// 28-point intervals.
+  objc.NSArray get tabStops {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.tabStops',
+      iOS: (false, (7, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_tabStops);
+    return objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// The trailing indentation of the paragraph.
+  ///
+  /// If positive, this value is the distance from the leading margin (for
+  /// example, the left margin in left-to-right text). If `0` or negative, it's
+  /// the distance from the trailing margin.
+  ///
+  /// For example, a paragraph style designed to fit exactly in a two-inch wide
+  /// container has a head indent of `0.0` and a tail indent of `0.0`. One
+  /// designed to fit with a quarter-inch margin has a head indent of `0.25` and a
+  /// tail indent of `–0.25`.
+  double get tailIndent {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.tailIndent',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_1ukqyt8Fpret(_$$ref.pointer, _sel_tailIndent)
+        : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_tailIndent);
+  }
+
+  /// The text blocks that contain the paragraph, nested from outermost to innermost.
+  objc.NSArray get textBlocks {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.textBlocks',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_textBlocks);
+    return objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// The text lists that contain the paragraph, nested from outermost to innermost.
+  objc.NSArray get textLists {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.textLists',
+      iOS: (false, (7, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_textLists);
+    return objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// A Boolean value that indicates whether the paragraph style uses the system hyphenation settings.
+  ///
+  /// The system determines the exact hyphenation logic dynamically by examining
+  /// the layout context such as language, platform, etc. When `true`, it affects
+  /// the return value from ``hyphenationFactor`` when the property is set to
+  /// `0.0`.
+  bool get usesDefaultHyphenation {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSParagraphStyle.usesDefaultHyphenation',
+      iOS: (false, (15, 0, 0)),
+      macOS: (false, (12, 0, 0)),
+    );
+    return _objc_msgSend_91o635(_$$ref.pointer, _sel_usesDefaultHyphenation);
+  }
+}
+
+/// NSShadow
+extension type NSShadow._(objc.ObjCObject object$)
+    implements
+        objc.ObjCObject,
+        objc.NSObject,
+        objc.NSCopying,
+        objc.NSSecureCoding {
+  /// Constructs a [NSShadow] that points to the same underlying object as [other].
+  NSShadow.as(objc.ObjCObject other) : object$ = other {
+    objc.checkOsVersionInternal(
+      'NSShadow',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Constructs a [NSShadow] that wraps the given raw object pointer.
+  NSShadow.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal(
+      'NSShadow',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [NSShadow].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_NSShadow,
+        );
+
+  /// alloc
+  static NSShadow alloc() {
+    final $ret = _objc_msgSend_151sglz(_class_NSShadow, _sel_alloc);
+    return NSShadow.fromPointer($ret, retain: false, release: true);
+  }
+
+  /// new
+  static NSShadow new$() {
+    final $ret = _objc_msgSend_151sglz(_class_NSShadow, _sel_new);
+    return NSShadow.fromPointer($ret, retain: false, release: true);
+  }
+
+  /// Returns a new instance of NSShadow constructed with the default `new` method.
+  NSShadow() : this.as(new$().object$);
+}
+
+extension NSShadow$Methods on NSShadow {
+  /// init
+  NSShadow init() {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSShadow.init',
+      iOS: (false, (2, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(
+      _$$ref.retainAndReturnPointer(),
+      _sel_init,
+    );
+    return NSShadow.fromPointer($ret, retain: false, release: true);
+  }
+
+  /// setShadowBlurRadius:
+  set shadowBlurRadius(double value) {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSShadow.setShadowBlurRadius:',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    _objc_msgSend_hwm8nu(_$$ref.pointer, _sel_setShadowBlurRadius_, value);
+  }
+
+  /// setShadowColor:
+  set shadowColor(objc.ObjCObject? value) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = value?.ref;
+    objc.checkOsVersionInternal(
+      'NSShadow.setShadowColor:',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    _objc_msgSend_xtuoz7(
+      _$$ref.pointer,
+      _sel_setShadowColor_,
       _$$ref$1?.pointer ?? ffi.nullptr,
     );
   }
 
+  /// setShadowOffset:
+  set shadowOffset(objc.CGSize value) {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSShadow.setShadowOffset:',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    _objc_msgSend_13lgpwz(_$$ref.pointer, _sel_setShadowOffset_, value);
+  }
+
+  /// shadowBlurRadius
+  double get shadowBlurRadius {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSShadow.shadowBlurRadius',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_1ukqyt8Fpret(_$$ref.pointer, _sel_shadowBlurRadius)
+        : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_shadowBlurRadius);
+  }
+
+  /// shadowColor
+  objc.ObjCObject? get shadowColor {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSShadow.shadowColor',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_shadowColor);
+    return $ret.address == 0
+        ? null
+        : objc.ObjCObject($ret, retain: true, release: true);
+  }
+
+  /// shadowOffset
+  objc.CGSize get shadowOffset {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'NSShadow.shadowOffset',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    return _objc_msgSend_1vdfken(_$$ref.pointer, _sel_shadowOffset);
+  }
+}
+
+/// NSStringDrawing
+extension NSStringDrawing on objc.NSString {
   /// drawInRect:withAttributes:
   void drawInRect(objc.CGRect rect, {objc.NSDictionary? withAttributes}) {
     final _$$ref = object$.ref;
@@ -249,6 +1522,144 @@ extension NSStringDrawing on objc.NSString {
       _sel_sizeWithAttributes_,
       _$$ref$1?.pointer ?? ffi.nullptr,
     );
+  }
+}
+
+/// WARNING: NSStringDrawingContext is a stub. To generate bindings for this class, include
+/// NSStringDrawingContext in your config's objc-interfaces list.
+///
+/// NSStringDrawingContext
+extension type NSStringDrawingContext._(objc.ObjCObject object$)
+    implements objc.ObjCObject, objc.NSObject {
+  /// Constructs a [NSStringDrawingContext] that points to the same underlying object as [other].
+  NSStringDrawingContext.as(objc.ObjCObject other) : object$ = other {
+    objc.checkOsVersionInternal(
+      'NSStringDrawingContext',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 11, 0)),
+    );
+  }
+
+  /// Constructs a [NSStringDrawingContext] that wraps the given raw object pointer.
+  NSStringDrawingContext.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal(
+      'NSStringDrawingContext',
+      iOS: (false, (6, 0, 0)),
+      macOS: (false, (10, 11, 0)),
+    );
+  }
+}
+
+sealed class NSStringDrawingOptions {
+  static const NSStringDrawingUsesLineFragmentOrigin = 1;
+  static const NSStringDrawingUsesFontLeading = 2;
+  static const NSStringDrawingUsesDeviceMetrics = 8;
+  static const NSStringDrawingTruncatesLastVisibleLine = 32;
+
+  /// Specifies the behavior for resolving ``NSTextAlignment/natural`` to the visual alignment.
+  ///
+  /// When set, the resolved visual alignment is determined by the resolved base writing direction; otherwise, it is using the user’s preferred language.
+  static const NSStringDrawingOptionsResolvesNaturalAlignmentWithBaseWritingDirection =
+      512;
+}
+
+enum NSTextAlignment {
+  NSTextAlignmentLeft(0),
+  NSTextAlignmentCenter(1),
+  NSTextAlignmentRight(2),
+  NSTextAlignmentJustified(3),
+  NSTextAlignmentNatural(4);
+
+  final int value;
+  const NSTextAlignment(this.value);
+
+  static NSTextAlignment fromValue(int value) => switch (value) {
+    0 => NSTextAlignmentLeft,
+    1 => NSTextAlignmentCenter,
+    2 => NSTextAlignmentRight,
+    3 => NSTextAlignmentJustified,
+    4 => NSTextAlignmentNatural,
+    _ => throw ArgumentError('Unknown value for NSTextAlignment: $value'),
+  };
+}
+
+enum NSWritingDirection {
+  NSWritingDirectionNatural(-1),
+  NSWritingDirectionLeftToRight(0),
+  NSWritingDirectionRightToLeft(1);
+
+  final int value;
+  const NSWritingDirection(this.value);
+
+  static NSWritingDirection fromValue(int value) => switch (value) {
+    -1 => NSWritingDirectionNatural,
+    0 => NSWritingDirectionLeftToRight,
+    1 => NSWritingDirectionRightToLeft,
+    _ => throw ArgumentError('Unknown value for NSWritingDirection: $value'),
+  };
+}
+
+/// UIBezierPath
+extension type UIBezierPath._(objc.ObjCObject object$)
+    implements
+        objc.ObjCObject,
+        objc.NSObject,
+        objc.NSCopying,
+        objc.NSSecureCoding {
+  /// Constructs a [UIBezierPath] that points to the same underlying object as [other].
+  UIBezierPath.as(objc.ObjCObject other) : object$ = other {
+    objc.checkOsVersionInternal('UIBezierPath', iOS: (false, (3, 2, 0)));
+    assert(isA(object$));
+  }
+
+  /// Constructs a [UIBezierPath] that wraps the given raw object pointer.
+  UIBezierPath.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal('UIBezierPath', iOS: (false, (3, 2, 0)));
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [UIBezierPath].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_UIBezierPath,
+        );
+
+  /// bezierPathWithRoundedRect:cornerRadius:
+  static UIBezierPath bezierPathWithRoundedRect(
+    objc.CGRect rect, {
+    required double cornerRadius,
+  }) {
+    objc.checkOsVersionInternal(
+      'UIBezierPath.bezierPathWithRoundedRect:cornerRadius:',
+      iOS: (false, (3, 2, 0)),
+    );
+    final $ret = _objc_msgSend_1k439hd(
+      _class_UIBezierPath,
+      _sel_bezierPathWithRoundedRect_cornerRadius_,
+      rect,
+      cornerRadius,
+    );
+    return UIBezierPath.fromPointer($ret, retain: true, release: true);
+  }
+}
+
+extension UIBezierPath$Methods on UIBezierPath {
+  /// fill
+  void fill() {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal('UIBezierPath.fill', iOS: (false, (3, 2, 0)));
+    _objc_msgSend_1pl9qdv(_$$ref.pointer, _sel_fill);
   }
 }
 
@@ -307,7 +1718,14 @@ extension type UIColor._(objc.ObjCObject object$)
   }
 }
 
-extension UIColor$Methods on UIColor {}
+extension UIColor$Methods on UIColor {
+  /// setFill
+  void setFill() {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal('UIColor.setFill', iOS: (false, (2, 0, 0)));
+    _objc_msgSend_1pl9qdv(_$$ref.pointer, _sel_setFill);
+  }
+}
 
 /// UIFont
 extension type UIFont._(objc.ObjCObject object$)
@@ -400,6 +1818,26 @@ extension type UIImage._(objc.ObjCObject object$)
           _class_UIImage,
         );
 
+  /// imageWithCGImage:scale:orientation:
+  static UIImage imageWithCGImage(
+    ffi.Pointer<CGImage> cgImage, {
+    required double scale,
+    required UIImageOrientation orientation,
+  }) {
+    objc.checkOsVersionInternal(
+      'UIImage.imageWithCGImage:scale:orientation:',
+      iOS: (false, (4, 0, 0)),
+    );
+    final $ret = _objc_msgSend_16go90j(
+      _class_UIImage,
+      _sel_imageWithCGImage_scale_orientation_,
+      cgImage,
+      scale,
+      orientation.value,
+    );
+    return UIImage.fromPointer($ret, retain: true, release: true);
+  }
+
   /// imageWithData:
   static UIImage? imageWithData(objc.NSData data) {
     final _$$ref = data.ref;
@@ -463,12 +1901,84 @@ extension UIImage$Methods on UIImage {
   }
 }
 
+enum UIImageOrientation {
+  UIImageOrientationUp(0),
+  UIImageOrientationDown(1),
+  UIImageOrientationLeft(2),
+  UIImageOrientationRight(3),
+  UIImageOrientationUpMirrored(4),
+  UIImageOrientationDownMirrored(5),
+  UIImageOrientationLeftMirrored(6),
+  UIImageOrientationRightMirrored(7);
+
+  final int value;
+  const UIImageOrientation(this.value);
+
+  static UIImageOrientation fromValue(int value) => switch (value) {
+    0 => UIImageOrientationUp,
+    1 => UIImageOrientationDown,
+    2 => UIImageOrientationLeft,
+    3 => UIImageOrientationRight,
+    4 => UIImageOrientationUpMirrored,
+    5 => UIImageOrientationDownMirrored,
+    6 => UIImageOrientationLeftMirrored,
+    7 => UIImageOrientationRightMirrored,
+    _ => throw ArgumentError('Unknown value for UIImageOrientation: $value'),
+  };
+}
+
+final class __CFBoolean extends ffi.Opaque {}
+
+final class __CFData extends ffi.Opaque {}
+
+final class __CFDictionary extends ffi.Opaque {}
+
+final class __CFURL extends ffi.Opaque {}
+
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_NSMutableParagraphStyle',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class_NSMutableParagraphStyle_raw;
+final _class_NSMutableParagraphStyle = objc.getClass(
+  "NSMutableParagraphStyle",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_NSMutableParagraphStyle_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_NSParagraphStyle',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class_NSParagraphStyle_raw;
+final _class_NSParagraphStyle = objc.getClass(
+  "NSParagraphStyle",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_NSParagraphStyle_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(symbol: 'OBJC_CLASS_\$_NSShadow')
+external ffi.Pointer<objc.ObjCObjectImpl> _class_NSShadow_raw;
+final _class_NSShadow = objc.getClass(
+  "NSShadow",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_NSShadow_raw,
+  ).cast(),
+);
 @ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(symbol: 'OBJC_CLASS_\$_NSString')
 external ffi.Pointer<objc.ObjCObjectImpl> _class_NSString_raw;
 final _class_NSString = objc.getClass(
   "NSString",
   () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
     _class_NSString_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_UIBezierPath',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class_UIBezierPath_raw;
+final _class_UIBezierPath = objc.getClass(
+  "UIBezierPath",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_UIBezierPath_raw,
   ).cast(),
 );
 @ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(symbol: 'OBJC_CLASS_\$_UIColor')
@@ -495,6 +2005,76 @@ final _class_UIImage = objc.getClass(
     _class_UIImage_raw,
   ).cast(),
 );
+final _objc_msgSend_12huos = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Long,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        int,
+      )
+    >();
+final _objc_msgSend_13lgpwz = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          objc.CGSize,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        objc.CGSize,
+      )
+    >();
+final _objc_msgSend_151sglz = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Pointer<objc.ObjCObjectImpl> Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      ffi.Pointer<objc.ObjCObjectImpl> Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_16go90j = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Pointer<objc.ObjCObjectImpl> Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Pointer<CGImage>,
+          ffi.Double,
+          ffi.Long,
+        )
+      >
+    >()
+    .asFunction<
+      ffi.Pointer<objc.ObjCObjectImpl> Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        ffi.Pointer<CGImage>,
+        double,
+        int,
+      )
+    >();
 final _objc_msgSend_18r320v = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -529,6 +2109,46 @@ final _objc_msgSend_19nvye5 = objc.msgSendPointer
         ffi.Pointer<objc.ObjCObjectImpl>,
       )
     >();
+final _objc_msgSend_1cwp428 = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Pointer<objc.ObjCObjectImpl> Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Pointer<objc.NSZone>,
+        )
+      >
+    >()
+    .asFunction<
+      ffi.Pointer<objc.ObjCObjectImpl> Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        ffi.Pointer<objc.NSZone>,
+      )
+    >();
+final _objc_msgSend_1dr66uk = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          objc.CGRect,
+          ffi.Long,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        objc.CGRect,
+        int,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+      )
+    >();
 final _objc_msgSend_1ggt4c3 = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -550,6 +2170,42 @@ final _objc_msgSend_1ggt4c3 = objc.msgSendPointer
         double,
       )
     >();
+final _objc_msgSend_1k439hd = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Pointer<objc.ObjCObjectImpl> Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          objc.CGRect,
+          ffi.Double,
+        )
+      >
+    >()
+    .asFunction<
+      ffi.Pointer<objc.ObjCObjectImpl> Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        objc.CGRect,
+        double,
+      )
+    >();
+final _objc_msgSend_1kdet46 = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Long,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        int,
+      )
+    >();
 final _objc_msgSend_1okkq16 = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -565,6 +2221,36 @@ final _objc_msgSend_1okkq16 = objc.msgSendPointer
         ffi.Pointer<objc.ObjCObjectImpl>,
         ffi.Pointer<objc.ObjCSelector>,
         objc.CGRect,
+      )
+    >();
+final _objc_msgSend_1oogk6j = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Long Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      int Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_1pl9qdv = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
       )
     >();
 final _objc_msgSend_1sotr3r = objc.msgSendPointer
@@ -629,23 +2315,81 @@ final _objc_msgSend_1vdfken = objc.msgSendPointer
         ffi.Pointer<objc.ObjCSelector>,
       )
     >();
-final _objc_msgSend_bkebbk = objc.msgSendPointer
+final _objc_msgSend_2cgrxl = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
-        ffi.Void Function(
+        ffi.Float Function(
           ffi.Pointer<objc.ObjCObjectImpl>,
           ffi.Pointer<objc.ObjCSelector>,
-          objc.CGPoint,
+        )
+      >
+    >()
+    .asFunction<
+      double Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_2cgrxlFpret = objc.msgSendFpretPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Float Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      double Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_8aa5mj = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Long Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
           ffi.Pointer<objc.ObjCObjectImpl>,
         )
       >
     >()
     .asFunction<
-      void Function(
+      int Function(
         ffi.Pointer<objc.ObjCObjectImpl>,
         ffi.Pointer<objc.ObjCSelector>,
-        objc.CGPoint,
         ffi.Pointer<objc.ObjCObjectImpl>,
+      )
+    >();
+final _objc_msgSend_91o635 = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Bool Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      bool Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_buxwfm = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Long Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      int Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
       )
     >();
 final _objc_msgSend_f227js = objc.msgSendPointer
@@ -664,6 +2408,86 @@ final _objc_msgSend_f227js = objc.msgSendPointer
         ffi.Pointer<objc.ObjCObjectImpl>,
         ffi.Pointer<objc.ObjCSelector>,
         objc.CGRect,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+      )
+    >();
+final _objc_msgSend_fcsyxu = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.UnsignedLong Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      int Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_hwm8nu = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Double,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        double,
+      )
+    >();
+final _objc_msgSend_k8g3u = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        objc.CGRect Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          objc.CGSize,
+          ffi.Long,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+        )
+      >
+    >()
+    .asFunction<
+      objc.CGRect Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        objc.CGSize,
+        int,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+      )
+    >();
+final _objc_msgSend_k8g3uStret = objc.msgSendStretPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.CGRect>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          objc.CGSize,
+          ffi.Long,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.CGRect>,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        objc.CGSize,
+        int,
+        ffi.Pointer<objc.ObjCObjectImpl>,
         ffi.Pointer<objc.ObjCObjectImpl>,
       )
     >();
@@ -707,14 +2531,64 @@ final _objc_msgSend_q2wq4h = objc.msgSendPointer
         double,
       )
     >();
+final _objc_msgSend_xtuoz7 = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+      )
+    >();
+final _objc_msgSend_ybsdio = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Long Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      int Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+late final _sel_alignment = objc.registerName("alignment");
+late final _sel_alloc = objc.registerName("alloc");
+late final _sel_allocWithZone_ = objc.registerName("allocWithZone:");
+late final _sel_allowsDefaultTighteningForTruncation = objc.registerName(
+  "allowsDefaultTighteningForTruncation",
+);
+late final _sel_baseWritingDirection = objc.registerName(
+  "baseWritingDirection",
+);
+late final _sel_bezierPathWithRoundedRect_cornerRadius_ = objc.registerName(
+  "bezierPathWithRoundedRect:cornerRadius:",
+);
 late final _sel_boldSystemFontOfSize_ = objc.registerName(
   "boldSystemFontOfSize:",
 );
+late final _sel_boundingRectWithSize_options_attributes_context_ = objc
+    .registerName("boundingRectWithSize:options:attributes:context:");
 late final _sel_colorWithRed_green_blue_alpha_ = objc.registerName(
   "colorWithRed:green:blue:alpha:",
 );
-late final _sel_drawAtPoint_withAttributes_ = objc.registerName(
-  "drawAtPoint:withAttributes:",
+late final _sel_defaultParagraphStyle = objc.registerName(
+  "defaultParagraphStyle",
+);
+late final _sel_defaultTabInterval = objc.registerName("defaultTabInterval");
+late final _sel_defaultWritingDirectionForLanguage_ = objc.registerName(
+  "defaultWritingDirectionForLanguage:",
 );
 late final _sel_drawInRect_ = objc.registerName("drawInRect:");
 late final _sel_drawInRect_blendMode_alpha_ = objc.registerName(
@@ -723,9 +2597,56 @@ late final _sel_drawInRect_blendMode_alpha_ = objc.registerName(
 late final _sel_drawInRect_withAttributes_ = objc.registerName(
   "drawInRect:withAttributes:",
 );
+late final _sel_drawWithRect_options_attributes_context_ = objc.registerName(
+  "drawWithRect:options:attributes:context:",
+);
+late final _sel_encodeWithCoder_ = objc.registerName("encodeWithCoder:");
+late final _sel_fill = objc.registerName("fill");
+late final _sel_firstLineHeadIndent = objc.registerName("firstLineHeadIndent");
+late final _sel_headIndent = objc.registerName("headIndent");
+late final _sel_hyphenationFactor = objc.registerName("hyphenationFactor");
+late final _sel_imageWithCGImage_scale_orientation_ = objc.registerName(
+  "imageWithCGImage:scale:orientation:",
+);
 late final _sel_imageWithData_ = objc.registerName("imageWithData:");
+late final _sel_init = objc.registerName("init");
+late final _sel_initWithCoder_ = objc.registerName("initWithCoder:");
 late final _sel_isKindOfClass_ = objc.registerName("isKindOfClass:");
+late final _sel_lineBreakMode = objc.registerName("lineBreakMode");
+late final _sel_lineBreakStrategy = objc.registerName("lineBreakStrategy");
+late final _sel_lineHeightMultiple = objc.registerName("lineHeightMultiple");
+late final _sel_lineSpacing = objc.registerName("lineSpacing");
+late final _sel_maximumLineHeight = objc.registerName("maximumLineHeight");
+late final _sel_minimumLineHeight = objc.registerName("minimumLineHeight");
+late final _sel_new = objc.registerName("new");
+late final _sel_paragraphSpacing = objc.registerName("paragraphSpacing");
+late final _sel_paragraphSpacingBefore = objc.registerName(
+  "paragraphSpacingBefore",
+);
 late final _sel_scale = objc.registerName("scale");
+late final _sel_setAlignment_ = objc.registerName("setAlignment:");
+late final _sel_setFill = objc.registerName("setFill");
+late final _sel_setLineBreakMode_ = objc.registerName("setLineBreakMode:");
+late final _sel_setShadowBlurRadius_ = objc.registerName(
+  "setShadowBlurRadius:",
+);
+late final _sel_setShadowColor_ = objc.registerName("setShadowColor:");
+late final _sel_setShadowOffset_ = objc.registerName("setShadowOffset:");
+late final _sel_shadowBlurRadius = objc.registerName("shadowBlurRadius");
+late final _sel_shadowColor = objc.registerName("shadowColor");
+late final _sel_shadowOffset = objc.registerName("shadowOffset");
 late final _sel_size = objc.registerName("size");
 late final _sel_sizeWithAttributes_ = objc.registerName("sizeWithAttributes:");
+late final _sel_supportsSecureCoding = objc.registerName(
+  "supportsSecureCoding",
+);
 late final _sel_systemFontOfSize_ = objc.registerName("systemFontOfSize:");
+late final _sel_tabStops = objc.registerName("tabStops");
+late final _sel_tailIndent = objc.registerName("tailIndent");
+late final _sel_textBlocks = objc.registerName("textBlocks");
+late final _sel_textLists = objc.registerName("textLists");
+late final _sel_usesDefaultHyphenation = objc.registerName(
+  "usesDefaultHyphenation",
+);
+typedef instancetype = ffi.Pointer<objc.ObjCObjectImpl>;
+typedef Dartinstancetype = objc.ObjCObject;

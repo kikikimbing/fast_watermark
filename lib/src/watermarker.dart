@@ -3,11 +3,13 @@ import 'dart:typed_data';
 
 import 'android/android_watermarker_engine.dart';
 import 'ios/ios_watermarker_engine.dart';
+import 'models/watermark_compose.dart';
 import 'models/watermark_options.dart';
 import 'watermark_image_format.dart';
 import 'watermarker_engine.dart';
 
-/// High-level API for adding text or image watermarks using direct native interop.
+/// High-level API for adding text, PNG/WebP image, or multi-layer watermarks
+/// using direct native interop on Android and iOS.
 class Watermarker {
   /// Creates a [Watermarker] instance, optionally overriding the native [engine]
   /// (useful for testing).
@@ -73,11 +75,7 @@ class Watermarker {
       filePath,
       'Input image file does not exist.',
     );
-    return addTextWatermark(
-      imageBytes: bytes,
-      text: text,
-      options: options,
-    );
+    return addTextWatermark(imageBytes: bytes, text: text, options: options);
   }
 
   /// Reads an image from [inputPath], applies [text] as a watermark, writes the
@@ -88,12 +86,20 @@ class Watermarker {
     required String text,
     TextWatermarkOptions options = const TextWatermarkOptions(),
   }) async {
-    final watermarkedBytes = await addTextWatermarkFromFile(
-      filePath: inputPath,
-      text: text,
-      options: options,
+    if (text.trim().isEmpty) {
+      throw ArgumentError.value(
+        text,
+        'text',
+        'Watermark text must not be empty or whitespace.',
+      );
+    }
+    options.validate();
+    return composeFile(
+      inputPath: inputPath,
+      outputPath: outputPath,
+      layers: <WatermarkLayer>[options.toLayer(text)],
+      options: options.toComposeOptions(),
     );
-    return _writeOutputFile(outputPath, watermarkedBytes);
   }
 
   /// Composites a PNG or WebP [watermarkBytes] image onto [imageBytes] and
@@ -110,20 +116,7 @@ class Watermarker {
         'Image bytes must not be empty.',
       );
     }
-    if (watermarkBytes.isEmpty) {
-      throw ArgumentError.value(
-        watermarkBytes,
-        'watermarkBytes',
-        'Watermark image bytes must not be empty.',
-      );
-    }
-    if (detectWatermarkImageFormat(watermarkBytes) == null) {
-      throw ArgumentError.value(
-        watermarkBytes,
-        'watermarkBytes',
-        'Watermark image must be in PNG or WebP format.',
-      );
-    }
+    _validateWatermarkImageBytes(watermarkBytes);
     options.validate();
 
     final engine = _resolveEngine();
@@ -165,12 +158,126 @@ class Watermarker {
     required String outputPath,
     ImageWatermarkOptions options = const ImageWatermarkOptions(),
   }) async {
-    final watermarkedBytes = await addImageWatermarkFromFile(
-      filePath: inputPath,
-      watermarkFilePath: watermarkFilePath,
+    options.validate();
+    final watermarkBytes = await _readRequiredFileBytes(
+      watermarkFilePath,
+      'Watermark image file does not exist.',
+    );
+    _validateWatermarkImageBytes(watermarkBytes);
+    return composeFile(
+      inputPath: inputPath,
+      outputPath: outputPath,
+      layers: <WatermarkLayer>[options.toLayer(watermarkBytes)],
+      options: options.toComposeOptions(),
+    );
+  }
+
+  /// Composites one or more [layers] onto [imageBytes] in a single native pass
+  /// and returns the encoded image bytes.
+  Future<Uint8List> compose({
+    required Uint8List imageBytes,
+    required List<WatermarkLayer> layers,
+    WatermarkComposeOptions options = const WatermarkComposeOptions(),
+  }) async {
+    if (imageBytes.isEmpty) {
+      throw ArgumentError.value(
+        imageBytes,
+        'imageBytes',
+        'Image bytes must not be empty.',
+      );
+    }
+    _validateLayersAndComposeOptions(layers, options);
+
+    final engine = _resolveEngine();
+    return engine.compose(
+      imageBytes: imageBytes,
+      layers: layers,
       options: options,
     );
-    return _writeOutputFile(outputPath, watermarkedBytes);
+  }
+
+  /// Streams [inputPath] through the native compositor with [layers] and writes
+  /// the watermarked result directly to [outputPath], returning the output [File].
+  Future<File> composeFile({
+    required String inputPath,
+    required String outputPath,
+    required List<WatermarkLayer> layers,
+    WatermarkComposeOptions options = const WatermarkComposeOptions(),
+  }) async {
+    _validateLayersAndComposeOptions(layers, options);
+
+    final inputFile = File(inputPath);
+    if (!await inputFile.exists()) {
+      throw FileSystemException('Input image file does not exist.', inputPath);
+    }
+
+    final engine = _resolveEngine();
+    final outputFile = File(outputPath);
+    await outputFile.parent.create(recursive: true);
+
+    await engine.composeFile(
+      inputPath: inputPath,
+      outputPath: outputPath,
+      layers: layers,
+      options: options,
+    );
+    return outputFile;
+  }
+
+  /// Sequentially processes a batch of `(inputPath, outputPath)` [items] using
+  /// [composeFile] to keep peak memory bounded across large photo sets.
+  Future<List<File>> composeBatch({
+    required List<({String inputPath, String outputPath})> items,
+    required List<WatermarkLayer> layers,
+    WatermarkComposeOptions options = const WatermarkComposeOptions(),
+  }) async {
+    _validateLayersAndComposeOptions(layers, options);
+
+    final outputs = <File>[];
+    for (final item in items) {
+      final file = await composeFile(
+        inputPath: item.inputPath,
+        outputPath: item.outputPath,
+        layers: layers,
+        options: options,
+      );
+      outputs.add(file);
+    }
+    return outputs;
+  }
+
+  void _validateWatermarkImageBytes(Uint8List watermarkBytes) {
+    if (watermarkBytes.isEmpty) {
+      throw ArgumentError.value(
+        watermarkBytes,
+        'watermarkBytes',
+        'Watermark image bytes must not be empty.',
+      );
+    }
+    if (detectWatermarkImageFormat(watermarkBytes) == null) {
+      throw ArgumentError.value(
+        watermarkBytes,
+        'watermarkBytes',
+        'Watermark image must be in PNG or WebP format.',
+      );
+    }
+  }
+
+  void _validateLayersAndComposeOptions(
+    List<WatermarkLayer> layers,
+    WatermarkComposeOptions options,
+  ) {
+    if (layers.isEmpty) {
+      throw ArgumentError.value(
+        layers,
+        'layers',
+        'At least one watermark layer is required.',
+      );
+    }
+    for (final layer in layers) {
+      layer.validate();
+    }
+    options.validate();
   }
 
   Future<Uint8List> _readRequiredFileBytes(
@@ -182,11 +289,5 @@ class Watermarker {
       throw FileSystemException(missingMessage, filePath);
     }
     return file.readAsBytes();
-  }
-
-  Future<File> _writeOutputFile(String outputPath, Uint8List bytes) async {
-    final outputFile = File(outputPath);
-    await outputFile.parent.create(recursive: true);
-    return outputFile.writeAsBytes(bytes, flush: true);
   }
 }

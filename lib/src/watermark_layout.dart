@@ -56,6 +56,112 @@ class WatermarkSize {
   String toString() => 'WatermarkSize(width: $width, height: $height)';
 }
 
+/// Target dimensions and power-of-two decode subsampling factor for
+/// hardware-downsampled image decoding.
+@immutable
+class DownsampledDimensions {
+  /// Creates downsampled dimensions and subsampling factor.
+  const DownsampledDimensions({
+    required this.width,
+    required this.height,
+    required this.sampleSize,
+  });
+
+  /// Target output width in pixels.
+  final int width;
+
+  /// Target output height in pixels.
+  final int height;
+
+  /// Power-of-two subsampling factor (`1`, `2`, `4`, ...) safe to pass to
+  /// native decoders without undershooting [width] or [height].
+  final int sampleSize;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is DownsampledDimensions &&
+        other.width == width &&
+        other.height == height &&
+        other.sampleSize == sampleSize;
+  }
+
+  @override
+  int get hashCode => Object.hash(width, height, sampleSize);
+
+  @override
+  String toString() {
+    return 'DownsampledDimensions('
+        'width: $width, '
+        'height: $height, '
+        'sampleSize: $sampleSize'
+        ')';
+  }
+}
+
+/// Computes target dimensions and power-of-two `sampleSize` for a source image
+/// constrained to [maxDimension], never upscaling smaller images.
+DownsampledDimensions computeDownsampledDimensions({
+  required int sourceWidth,
+  required int sourceHeight,
+  required int maxDimension,
+}) {
+  if (sourceWidth <= 0) {
+    throw ArgumentError.value(sourceWidth, 'sourceWidth', 'Must be positive.');
+  }
+  if (sourceHeight <= 0) {
+    throw ArgumentError.value(
+      sourceHeight,
+      'sourceHeight',
+      'Must be positive.',
+    );
+  }
+  if (maxDimension <= 0) {
+    throw ArgumentError.value(
+      maxDimension,
+      'maxDimension',
+      'Must be positive.',
+    );
+  }
+
+  final longest = math.max(sourceWidth, sourceHeight);
+  if (longest <= maxDimension) {
+    return DownsampledDimensions(
+      width: sourceWidth,
+      height: sourceHeight,
+      sampleSize: 1,
+    );
+  }
+
+  final scale = maxDimension / longest;
+  final targetWidth = math.max(1, (sourceWidth * scale).round());
+  final targetHeight = math.max(1, (sourceHeight * scale).round());
+
+  var sampleSize = 1;
+  while ((sourceWidth ~/ (sampleSize * 2)) >= targetWidth &&
+      (sourceHeight ~/ (sampleSize * 2)) >= targetHeight) {
+    sampleSize *= 2;
+  }
+
+  return DownsampledDimensions(
+    width: targetWidth,
+    height: targetHeight,
+    sampleSize: sampleSize,
+  );
+}
+
+/// Resolves the effective pixel font size for an image of width [imageWidth].
+double resolveEffectiveFontSize({
+  required double imageWidth,
+  required double fontSize,
+  double? fontSizeFraction,
+}) {
+  if (fontSizeFraction != null) {
+    return math.max(1.0, imageWidth * fontSizeFraction);
+  }
+  return fontSize;
+}
+
 /// Computes the clamped top-left `(x, y)` origin for a watermark bounding box
 /// inside an image of ([imageWidth], [imageHeight]).
 ///
@@ -165,8 +271,41 @@ WatermarkSize computeWatermarkImageSize({
     targetHeight *= scaleDown;
   }
 
-  return WatermarkSize(
-    math.max(1.0, targetWidth),
-    math.max(1.0, targetHeight),
-  );
+  return WatermarkSize(math.max(1.0, targetWidth), math.max(1.0, targetHeight));
+}
+
+/// Computes top-left tile origins in image-centered coordinates
+/// `[-halfDiag, +halfDiag]` so rotating around the image center covers the
+/// entire canvas including all corners.
+List<WatermarkPoint> computeTiledGridOrigins({
+  required double imageWidth,
+  required double imageHeight,
+  required double tileWidth,
+  required double tileHeight,
+  required double horizontalSpacing,
+  required double verticalSpacing,
+  required bool stagger,
+}) {
+  final safeTileWidth = math.max(1.0, tileWidth);
+  final safeTileHeight = math.max(1.0, tileHeight);
+  final stepX = safeTileWidth + math.max(0.0, horizontalSpacing);
+  final stepY = safeTileHeight + math.max(0.0, verticalSpacing);
+
+  final halfDiag =
+      math.sqrt(imageWidth * imageWidth + imageHeight * imageHeight) / 2.0;
+  final startX = -halfDiag - safeTileWidth;
+  final endX = halfDiag + safeTileWidth;
+  final startY = -halfDiag - safeTileHeight;
+  final endY = halfDiag + safeTileHeight;
+
+  final origins = <WatermarkPoint>[];
+  var row = 0;
+  for (var y = startY; y <= endY; y += stepY) {
+    final rowOffset = stagger && row.isOdd ? stepX * 0.5 : 0.0;
+    for (var x = startX - rowOffset; x <= endX; x += stepX) {
+      origins.add(WatermarkPoint(x, y));
+    }
+    row++;
+  }
+  return origins;
 }

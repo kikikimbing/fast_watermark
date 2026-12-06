@@ -1,146 +1,155 @@
 # watermarker
 
-A Flutter package for rendering text and image (PNG / WebP) watermarks onto images on Android and iOS using direct native interop (`jni` / `jni_flutter` on Android and `objective_c` / `ffi` on iOS).
+Production-grade native image watermarking for Flutter on **Android** and **iOS** with **zero platform channels**, **zero Kotlin/Swift glue**, and **single-pass multi-layer compositing**.
 
-## Supported Platforms
+Built directly on [`package:jni`](https://pub.dev/packages/jni) / [`package:jni_flutter`](https://pub.dev/packages/jni_flutter) (Android `Bitmap` + `Canvas` + `StaticLayout`) and [`package:objective_c`](https://pub.dev/packages/objective_c) / `dart:ffi` (iOS `CoreGraphics` + `ImageIO`), `watermarker` keeps 48MP camera photos off the Dart isolate heap and streams files straight through OS hardware pipelines.
 
-- **Android** (via direct JNI native interop)
-- **iOS** (via direct Objective-C / FFI native interop)
+## Why `watermarker`?
 
-Calling `Watermarker` on unsupported platforms without a custom `WatermarkerEngine` throws `UnsupportedError`.
+| Capability | `watermarker` | `watermark_kit` | `image_watermark` |
+| --- | --- | --- | --- |
+| **Native Architecture** | Direct `jni` + `objective_c` FFI (zero method channels, zero Kotlin/Swift glue) | MethodChannel + Swift/Kotlin plugin | Pure-Dart `package:image` CPU decode/draw/encode |
+| **File-to-File Streaming** | `composeFile` & `composeBatch` (never loads 48MP bytes into Dart) | Partial / bytes-first | Bytes-only in Dart |
+| **48MP `maxDimension` Downsampling** | Hardware subsampled decode (`inSampleSize` / `CGImageSourceCreateThumbnailAtIndex`) | Manual resize after decode | Full-res Dart decode first |
+| **Multi-line OS Typography + Scrims** | Native `StaticLayout` / `NSAttributedString`, alignment, scrim pills, shadow, stroke | Basic text | Bitmap font only |
+| **Diagonal KYC Tiling** | `TiledWatermarkLayer` & `WatermarkPresets.kycTiled` (staggered, corner-covering) | Manual | Manual |
+| **EXIF & Color Management** | `ExifPolicy.preserve` / `strip` + Display P3 color space preservation | Stripped / basic | Stripped (sRGB only) |
 
-## Requirements
+## Supported Platforms & Requirements
 
-- **Flutter**: `>=3.38.0`
-- **Dart SDK**: `^3.10.0`
+- **Android** (direct JNI native interop) and **iOS** (direct Objective-C / FFI native interop).
+- Calling `Watermarker` on desktop or web without a custom `WatermarkerEngine` throws `UnsupportedError`.
+- **Flutter**: `>=3.38.0` | **Dart SDK**: `^3.10.0`
 
 ## Installation
-
-Add `watermarker` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
   watermarker: ^0.0.1
 ```
 
-Then fetch packages:
-
 ```sh
 flutter pub get
 ```
 
-## Usage
+## Quick Start
 
-### Text watermark
+### 1. Text Watermark
 
 ```dart
-import 'dart:typed_data';
-import 'dart:ui';
-
-import 'package:watermarker/watermarker.dart';
-
-Future<Uint8List> applyTextWatermark(Uint8List imageBytes) async {
-  final watermarker = Watermarker();
-
-  return watermarker.addTextWatermark(
-    imageBytes: imageBytes,
-    text: '© Watermarker',
-    options: const TextWatermarkOptions(
-      fontSize: 36.0,
-      color: Color(0xCCFFFFFF),
-      position: WatermarkPosition.bottomRight,
-      marginX: 24.0,
-      marginY: 24.0,
-      bold: true,
-      outputFormat: WatermarkOutputFormat.jpeg,
-      quality: 90,
-    ),
-  );
-}
+final watermarker = Watermarker();
+final result = await watermarker.addTextWatermark(
+  imageBytes: photoBytes,
+  text: '© Acme Studio\n2026-04-12',
+  options: const TextWatermarkOptions(
+    fontSizeFraction: 0.032,
+    bold: true,
+    background: WatermarkBackgroundStyle(),
+  ),
+);
 ```
 
-### PNG / WebP image watermark
+### 2. PNG / WebP Image Watermark
 
 ```dart
-import 'dart:typed_data';
-
-import 'package:watermarker/watermarker.dart';
-
-Future<Uint8List> applyLogoWatermark(
-  Uint8List imageBytes,
-  Uint8List pngOrWebpBytes,
-) async {
-  final watermarker = Watermarker();
-
-  return watermarker.addImageWatermark(
-    imageBytes: imageBytes,
-    watermarkBytes: pngOrWebpBytes,
-    options: const ImageWatermarkOptions(
-      widthFraction: 0.25,
-      opacity: 0.85,
-      position: WatermarkPosition.bottomRight,
-      marginX: 24.0,
-      marginY: 24.0,
-      outputFormat: WatermarkOutputFormat.jpeg,
-      quality: 90,
-    ),
-  );
-}
+final watermarker = Watermarker();
+final result = await watermarker.addImageWatermark(
+  imageBytes: photoBytes,
+  watermarkBytes: logoPngOrWebpBytes,
+  options: const ImageWatermarkOptions(
+    widthFraction: 0.22,
+    opacity: 0.85,
+    rotationDegrees: -12,
+    position: WatermarkPosition.bottomRight,
+  ),
+);
 ```
 
-### Custom watermark positioning
-
-Pass `customPosition` on either `TextWatermarkOptions` or `ImageWatermarkOptions` to override the preset `WatermarkPosition` and margins:
+### 3. KYC Diagonal Tiled Anti-Crop Stamp
 
 ```dart
-// Normalized coordinates (0.0..1.0), centered at (50%, 80%) of the photo:
-const centeredLower = WatermarkCustomPosition.normalized(
-  x: 0.5,
-  y: 0.8,
-  anchorX: 0.5,
-  anchorY: 0.5,
+final watermarker = Watermarker();
+final result = await watermarker.compose(
+  imageBytes: idCardBytes,
+  layers: WatermarkPresets.kycTiled(
+    text: 'FOR KYC VERIFICATION ONLY',
+    angleDegrees: -30,
+    horizontalSpacing: 120,
+    verticalSpacing: 120,
+    stagger: true,
+  ),
+  options: const WatermarkComposeOptions(
+    maxDimension: 2048,
+    exifPolicy: ExifPolicy.strip,
+  ),
+);
+```
+
+### 4. Proof-of-Delivery Telemetry Info Card
+
+```dart
+final watermarker = Watermarker();
+final result = await watermarker.compose(
+  imageBytes: deliveryPhotoBytes,
+  layers: WatermarkPresets.infoCard(
+    lines: const [
+      '2026-04-12 14:32:18 UTC',
+      '37.7749° N, 122.4194° W',
+      'Job ID: POD-84920',
+    ],
+    logoBytes: companyLogoPngBytes,
+    position: WatermarkPosition.bottomLeft,
+    logoPosition: WatermarkPosition.topRight,
+  ),
+  options: const WatermarkComposeOptions(
+    maxDimension: 2048,
+    exifPolicy: ExifPolicy.preserve,
+  ),
+);
+```
+
+### 5. File-to-File Multi-Layer `composeFile` & `composeBatch`
+
+Stream large photos directly on the native side without copying raw bytes into Dart memory:
+
+```dart
+final watermarker = Watermarker();
+final layers = [
+  ...WatermarkPresets.kycTiled(text: 'CONFIDENTIAL'),
+  ...WatermarkPresets.brandStamp(
+    logoBytes: logoPngBytes,
+    caption: 'Verified Capture',
+  ),
+];
+
+await watermarker.composeFile(
+  inputPath: '/path/to/raw_48mp.jpg',
+  outputPath: '/path/to/watermarked.jpg',
+  layers: layers,
+  options: const WatermarkComposeOptions(
+    maxDimension: 2048,
+    quality: 90,
+    exifPolicy: ExifPolicy.preserve,
+  ),
 );
 
-// Or exact pixel coordinates for the watermark's top-left corner:
-const exactPixels = WatermarkCustomPosition.pixels(x: 40.0, y: 60.0);
+final outputs = await watermarker.composeBatch(
+  items: [
+    (inputPath: '/tmp/photo_1.jpg', outputPath: '/tmp/out_1.jpg'),
+    (inputPath: '/tmp/photo_2.jpg', outputPath: '/tmp/out_2.jpg'),
+  ],
+  layers: layers,
+);
 ```
 
-### Watermark from and to files
+## Key API Highlights
 
-```dart
-import 'dart:io';
-
-import 'package:watermarker/watermarker.dart';
-
-Future<void> watermarkFiles(
-  String inputPath,
-  String watermarkPath,
-  String outputPath,
-) async {
-  final watermarker = Watermarker();
-
-  final File outputFile = await watermarker.addImageWatermarkToFile(
-    inputPath: inputPath,
-    watermarkFilePath: watermarkPath,
-    outputPath: outputPath,
-    options: const ImageWatermarkOptions(
-      customPosition: WatermarkCustomPosition.normalized(x: 0.5, y: 0.5),
-      outputFormat: WatermarkOutputFormat.png,
-    ),
-  );
-}
-```
-
-### Options & Error Handling
-
-- **`WatermarkPosition`**: `topLeft`, `topCenter`, `topRight`, `centerLeft`, `center`, `centerRight`, `bottomLeft`, `bottomCenter`, `bottomRight`.
-- **`WatermarkCustomPosition`**: `WatermarkCustomPosition.normalized(...)` or `WatermarkCustomPosition.pixels(...)` (clamped inside image bounds).
-- **`WatermarkOutputFormat`**: `jpeg` (uses `quality` from `0` to `100`, default `90`) and `png`.
-- **Exceptions**:
-  - Invalid inputs (empty `imageBytes`, empty/whitespace `text`, empty or non-PNG/WebP `watermarkBytes`, invalid dimensions/opacity/margins/quality/coordinates) throw `ArgumentError`.
-  - Missing input files in `*FromFile` / `*ToFile` throw `FileSystemException`.
-  - Native processing failures throw `WatermarkerException`.
+- **`WatermarkPosition` & `WatermarkCustomPosition`**: 9 corner/edge presets with pixel margins, or `WatermarkCustomPosition.normalized(...)` / `WatermarkCustomPosition.pixels(...)` overrides.
+- **`WatermarkTextAlign`, `WatermarkBackgroundStyle`, `WatermarkShadow`, `WatermarkStroke`**: Multi-line text layout with translucent scrim pills, drop shadows, and glyph outlines.
+- **`WatermarkComposeOptions`**: Configure `outputFormat` (`jpeg` / `png`), `quality` (`0..100`), `maxDimension` hardware downsampling (never upscales), `exifPolicy` (`ExifPolicy.preserve` or `ExifPolicy.strip`), and `runInIsolate`.
+- **`WatermarkPresets`**: Ready-to-compose builders for `kycTiled`, `infoCard`, and `brandStamp`.
+- **Validation & Exceptions**: Invalid parameters throw `ArgumentError`; missing files throw `FileSystemException`; native decode/draw/encode failures throw `WatermarkerException`.
 
 ## Example App
 
-See the [example](example/lib/main.dart) app for a complete Material 3 UI demonstrating camera capture, image file picking, text & PNG/WebP image watermarks, preset & custom positioning, and original vs. watermarked previews.
+See `example/lib/main.dart` for a complete Material 3 playground featuring Camera & File Picker input, all 4 watermark modes (`Text`, `Image`, `KYC Tiled`, `Info Card`), `Max Dimension` downsampling, `EXIF Policy` toggle, and live latency (`ms`) + output size reporting.

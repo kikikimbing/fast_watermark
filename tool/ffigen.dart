@@ -65,7 +65,14 @@ Future<void> main() async {
   final packageRoot = Platform.script.resolve('../');
   final sdkPath = _resolveIosSdkPath();
   final clangInclude = _findClangBuiltinIncludeDir();
-  final uiKitHeadersDir = '$sdkPath/System/Library/Frameworks/UIKit.framework/Headers';
+  final uiKitHeadersDir =
+      '$sdkPath/System/Library/Frameworks/UIKit.framework/Headers';
+  final coreGraphicsHeadersDir =
+      '$sdkPath/System/Library/Frameworks/CoreGraphics.framework/Headers';
+  final imageIOHeadersDir =
+      '$sdkPath/System/Library/Frameworks/ImageIO.framework/Headers';
+  final coreFoundationHeadersDir =
+      '$sdkPath/System/Library/Frameworks/CoreFoundation.framework/Headers';
 
   final compilerOptions = <String>[
     '-target',
@@ -77,33 +84,110 @@ Future<void> main() async {
     '-Wno-nullability-completeness',
   ];
 
-  const includedInterfaces = {'UIImage', 'UIColor', 'UIFont'};
+  const includedInterfaces = {
+    'UIImage',
+    'UIColor',
+    'UIFont',
+    'UIBezierPath',
+    'NSShadow',
+    'NSMutableParagraphStyle',
+  };
   const includedInterfaceMethods = <String, Set<String>>{
     'UIImage': {
       'imageWithData:',
+      'imageWithCGImage:scale:orientation:',
       'size',
       'scale',
       'drawInRect:',
       'drawInRect:blendMode:alpha:',
     },
-    'UIColor': {'colorWithRed:green:blue:alpha:'},
+    'UIColor': {'colorWithRed:green:blue:alpha:', 'setFill'},
     'UIFont': {'systemFontOfSize:', 'boldSystemFontOfSize:'},
+    'UIBezierPath': {'bezierPathWithRoundedRect:cornerRadius:', 'fill'},
+    'NSShadow': {
+      'alloc',
+      'new',
+      'init',
+      'shadowOffset',
+      'setShadowOffset:',
+      'shadowBlurRadius',
+      'setShadowBlurRadius:',
+      'shadowColor',
+      'setShadowColor:',
+    },
+    'NSMutableParagraphStyle': {
+      'alloc',
+      'new',
+      'init',
+      'alignment',
+      'setAlignment:',
+      'lineBreakMode',
+      'setLineBreakMode:',
+    },
   };
-  const includedCategoryMethods = <String>{
-    'sizeWithAttributes:',
-    'drawInRect:withAttributes:',
-    'drawAtPoint:withAttributes:',
+  const includedCategoryMethods = <String, Set<String>>{
+    'NSStringDrawing': {'sizeWithAttributes:', 'drawInRect:withAttributes:'},
+    'NSExtendedStringDrawing': {
+      'boundingRectWithSize:options:attributes:context:',
+      'drawWithRect:options:attributes:context:',
+    },
   };
   const includedFunctions = {
-    'UIGraphicsBeginImageContextWithOptions',
-    'UIGraphicsGetImageFromCurrentImageContext',
-    'UIGraphicsEndImageContext',
-    'UIImageJPEGRepresentation',
-    'UIImagePNGRepresentation',
+    // UIKit
+    'UIGraphicsPushContext',
+    'UIGraphicsPopContext',
+    // CoreGraphics
+    'CGBitmapContextCreate',
+    'CGBitmapContextCreateImage',
+    'CGColorSpaceCreateWithName',
+    'CGColorSpaceGetModel',
+    'CGColorSpaceRelease',
+    'CGContextSaveGState',
+    'CGContextRestoreGState',
+    'CGContextTranslateCTM',
+    'CGContextScaleCTM',
+    'CGContextRotateCTM',
+    'CGContextRelease',
+    'CGImageGetWidth',
+    'CGImageGetHeight',
+    'CGImageGetColorSpace',
+    'CGImageRelease',
+    // ImageIO
+    'CGImageSourceCreateWithURL',
+    'CGImageSourceCreateWithData',
+    'CGImageSourceCopyPropertiesAtIndex',
+    'CGImageSourceCreateImageAtIndex',
+    'CGImageSourceCreateThumbnailAtIndex',
+    'CGImageDestinationCreateWithURL',
+    'CGImageDestinationCreateWithData',
+    'CGImageDestinationAddImage',
+    'CGImageDestinationFinalize',
+    // CoreFoundation
+    'CFRelease',
   };
   const includedGlobals = {
+    // UIKit
     'NSFontAttributeName',
     'NSForegroundColorAttributeName',
+    'NSParagraphStyleAttributeName',
+    'NSShadowAttributeName',
+    'NSStrokeColorAttributeName',
+    'NSStrokeWidthAttributeName',
+    // CoreGraphics
+    'kCGColorSpaceSRGB',
+    'kCGColorSpaceDisplayP3',
+    // ImageIO
+    'kCGImageSourceCreateThumbnailFromImageAlways',
+    'kCGImageSourceCreateThumbnailWithTransform',
+    'kCGImageSourceThumbnailMaxPixelSize',
+    'kCGImageDestinationLossyCompressionQuality',
+    'kCGImagePropertyOrientation',
+    'kCGImagePropertyTIFFDictionary',
+    'kCGImagePropertyTIFFOrientation',
+    'kCGImagePropertyPixelWidth',
+    'kCGImagePropertyPixelHeight',
+    // CoreFoundation
+    'kCFBooleanTrue',
   };
 
   final generator = FfiGenerator(
@@ -121,21 +205,36 @@ Future<void> main() async {
         Uri.file('$uiKitHeadersDir/UIImage.h'),
         Uri.file('$uiKitHeadersDir/UIColor.h'),
         Uri.file('$uiKitHeadersDir/UIFont.h'),
+        Uri.file('$uiKitHeadersDir/UIBezierPath.h'),
+        Uri.file('$uiKitHeadersDir/NSShadow.h'),
+        Uri.file('$uiKitHeadersDir/NSParagraphStyle.h'),
         Uri.file('$uiKitHeadersDir/UIGraphics.h'),
         Uri.file('$uiKitHeadersDir/NSStringDrawing.h'),
         Uri.file('$uiKitHeadersDir/NSAttributedString.h'),
+        Uri.file('$coreGraphicsHeadersDir/CoreGraphics.h'),
+        Uri.file('$imageIOHeadersDir/ImageIO.h'),
+        Uri.file('$coreFoundationHeadersDir/CoreFoundation.h'),
       ],
       include: (header) {
         final path = header.toFilePath();
         return path.contains('/UIKit.framework/') ||
             path.contains('/UIKitCore.framework/') ||
-            path.contains('/UIFoundation.framework/');
+            path.contains('/UIFoundation.framework/') ||
+            path.contains('/CoreGraphics.framework/') ||
+            path.contains('/ImageIO.framework/') ||
+            path.contains('/CoreFoundation.framework/');
       },
       compilerOptions: compilerOptions,
     ),
     objectiveC: const ObjectiveC(),
     visitors: [
       Visitor(
+        enumClass: (node) {
+          node.silenceWarning = true;
+          if (node.originalName == 'CGImageAlphaInfo') {
+            node.isIncluded = true;
+          }
+        },
         objCInterface: (node) {
           if (includedInterfaces.contains(node.originalName)) {
             node.isIncluded = true;
@@ -143,8 +242,8 @@ Future<void> main() async {
           }
         },
         objCCategory: (node) {
-          if (node.originalName == 'NSStringDrawing' &&
-              node.interface.originalName == 'NSString') {
+          if (node.interface.originalName == 'NSString' &&
+              includedCategoryMethods.containsKey(node.originalName)) {
             node.isIncluded = true;
           }
         },
@@ -153,11 +252,14 @@ Future<void> main() async {
           if (parent is ObjCInterface &&
               includedInterfaces.contains(parent.originalName)) {
             final allowed = includedInterfaceMethods[parent.originalName];
-            node.isIncluded = allowed != null && allowed.contains(node.selector);
+            node.isIncluded =
+                allowed != null && allowed.contains(node.selector);
           } else if (parent is ObjCCategory &&
-              parent.originalName == 'NSStringDrawing' &&
-              parent.interface.originalName == 'NSString') {
-            node.isIncluded = includedCategoryMethods.contains(node.selector);
+              parent.interface.originalName == 'NSString' &&
+              includedCategoryMethods.containsKey(parent.originalName)) {
+            final allowed = includedCategoryMethods[parent.originalName];
+            node.isIncluded =
+                allowed != null && allowed.contains(node.selector);
           }
         },
         func: (node) {

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:watermarker/watermarker.dart';
 
@@ -95,10 +97,8 @@ void main() {
         throwsArgumentError,
       );
       expect(
-        () => const WatermarkCustomPosition.normalized(
-          x: 1.1,
-          y: 0.5,
-        ).validate(),
+        () =>
+            const WatermarkCustomPosition.normalized(x: 1.1, y: 0.5).validate(),
         throwsArgumentError,
       );
       expect(
@@ -411,6 +411,249 @@ void main() {
 
       // 0.5 * 1000 = 500 width -> 1000 height -> scaled down to fit 200 height.
       expect(size, equals(const WatermarkSize(100.0, 200.0)));
+    });
+  });
+
+  group('DownsampledDimensions', () {
+    test('supports value equality, hashCode, and toString', () {
+      const a = DownsampledDimensions(width: 2048, height: 1536, sampleSize: 2);
+      const b = DownsampledDimensions(width: 2048, height: 1536, sampleSize: 2);
+      const c = DownsampledDimensions(width: 1024, height: 768, sampleSize: 4);
+
+      expect(a, equals(b));
+      expect(a.hashCode, equals(b.hashCode));
+      expect(a, isNot(equals(c)));
+      expect(
+        a.toString(),
+        'DownsampledDimensions(width: 2048, height: 1536, sampleSize: 2)',
+      );
+    });
+  });
+
+  group('computeDownsampledDimensions', () {
+    test('does not upscale images within or equal to maxDimension', () {
+      expect(
+        computeDownsampledDimensions(
+          sourceWidth: 1200,
+          sourceHeight: 800,
+          maxDimension: 2048,
+        ),
+        equals(
+          const DownsampledDimensions(width: 1200, height: 800, sampleSize: 1),
+        ),
+      );
+
+      expect(
+        computeDownsampledDimensions(
+          sourceWidth: 1280,
+          sourceHeight: 2048,
+          maxDimension: 2048,
+        ),
+        equals(
+          const DownsampledDimensions(width: 1280, height: 2048, sampleSize: 1),
+        ),
+      );
+    });
+
+    test('computes proportional target size and power-of-two sampleSize', () {
+      // 48MP 4:3 (8000x6000) -> 2000x1500 gives exact 4x subsampling.
+      expect(
+        computeDownsampledDimensions(
+          sourceWidth: 8000,
+          sourceHeight: 6000,
+          maxDimension: 2000,
+        ),
+        equals(
+          const DownsampledDimensions(width: 2000, height: 1500, sampleSize: 4),
+        ),
+      );
+
+      // 8000x6000 -> 2048x1536: sampleSize 4 would undershoot (2000 < 2048),
+      // so sampleSize must stay at 2.
+      expect(
+        computeDownsampledDimensions(
+          sourceWidth: 8000,
+          sourceHeight: 6000,
+          maxDimension: 2048,
+        ),
+        equals(
+          const DownsampledDimensions(width: 2048, height: 1536, sampleSize: 2),
+        ),
+      );
+
+      // Portrait oversized image.
+      expect(
+        computeDownsampledDimensions(
+          sourceWidth: 3000,
+          sourceHeight: 4000,
+          maxDimension: 1000,
+        ),
+        equals(
+          const DownsampledDimensions(width: 750, height: 1000, sampleSize: 4),
+        ),
+      );
+    });
+
+    test('rounds target dimensions and clamps minimum to 1 pixel', () {
+      // 1000x333 scaled by 0.5 -> 500x166.5 -> rounds to 500x167.
+      expect(
+        computeDownsampledDimensions(
+          sourceWidth: 1000,
+          sourceHeight: 333,
+          maxDimension: 500,
+        ),
+        equals(
+          const DownsampledDimensions(width: 500, height: 167, sampleSize: 1),
+        ),
+      );
+
+      // Extreme panoramic ratio clamps minor dimension to 1 instead of 0.
+      expect(
+        computeDownsampledDimensions(
+          sourceWidth: 10000,
+          sourceHeight: 1,
+          maxDimension: 100,
+        ),
+        equals(
+          const DownsampledDimensions(width: 100, height: 1, sampleSize: 1),
+        ),
+      );
+    });
+
+    test('throws ArgumentError for non-positive inputs', () {
+      expect(
+        () => computeDownsampledDimensions(
+          sourceWidth: 0,
+          sourceHeight: 100,
+          maxDimension: 50,
+        ),
+        throwsArgumentError,
+      );
+      expect(
+        () => computeDownsampledDimensions(
+          sourceWidth: 100,
+          sourceHeight: -10,
+          maxDimension: 50,
+        ),
+        throwsArgumentError,
+      );
+      expect(
+        () => computeDownsampledDimensions(
+          sourceWidth: 100,
+          sourceHeight: 100,
+          maxDimension: 0,
+        ),
+        throwsArgumentError,
+      );
+    });
+  });
+
+  group('resolveEffectiveFontSize', () {
+    test('returns fixed fontSize when fontSizeFraction is null', () {
+      expect(
+        resolveEffectiveFontSize(imageWidth: 2000.0, fontSize: 42.0),
+        42.0,
+      );
+    });
+
+    test(
+      'computes proportional fontSize from imageWidth and clamps >= 1.0',
+      () {
+        expect(
+          resolveEffectiveFontSize(
+            imageWidth: 2000.0,
+            fontSize: 36.0,
+            fontSizeFraction: 0.04,
+          ),
+          80.0,
+        );
+        expect(
+          resolveEffectiveFontSize(
+            imageWidth: 10.0,
+            fontSize: 36.0,
+            fontSizeFraction: 0.01,
+          ),
+          1.0,
+        );
+      },
+    );
+  });
+
+  group('computeTiledGridOrigins', () {
+    test('covers full corner-to-corner diagonal bounds', () {
+      const imageWidth = 1000.0;
+      const imageHeight = 800.0;
+      const tileWidth = 200.0;
+      const tileHeight = 50.0;
+      const spacingX = 100.0;
+      const spacingY = 80.0;
+
+      final origins = computeTiledGridOrigins(
+        imageWidth: imageWidth,
+        imageHeight: imageHeight,
+        tileWidth: tileWidth,
+        tileHeight: tileHeight,
+        horizontalSpacing: spacingX,
+        verticalSpacing: spacingY,
+        stagger: false,
+      );
+
+      expect(origins, isNotEmpty);
+
+      final halfDiag =
+          math.sqrt(imageWidth * imageWidth + imageHeight * imageHeight) / 2.0;
+      final minX = origins.map((p) => p.x).reduce(math.min);
+      final maxX = origins.map((p) => p.x).reduce(math.max);
+      final minY = origins.map((p) => p.y).reduce(math.min);
+      final maxY = origins.map((p) => p.y).reduce(math.max);
+
+      expect(minX, lessThanOrEqualTo(-halfDiag));
+      expect(maxX + tileWidth, greaterThanOrEqualTo(halfDiag));
+      expect(minY, lessThanOrEqualTo(-halfDiag));
+      expect(maxY + tileHeight, greaterThanOrEqualTo(halfDiag));
+    });
+
+    test('staggers odd rows by half stepX when stagger is true', () {
+      const tileWidth = 100.0;
+      const tileHeight = 40.0;
+      const spacingX = 60.0;
+      const spacingY = 40.0;
+      const stepX = tileWidth + spacingX;
+
+      final staggered = computeTiledGridOrigins(
+        imageWidth: 400.0,
+        imageHeight: 300.0,
+        tileWidth: tileWidth,
+        tileHeight: tileHeight,
+        horizontalSpacing: spacingX,
+        verticalSpacing: spacingY,
+        stagger: true,
+      );
+      final unstaggered = computeTiledGridOrigins(
+        imageWidth: 400.0,
+        imageHeight: 300.0,
+        tileWidth: tileWidth,
+        tileHeight: tileHeight,
+        horizontalSpacing: spacingX,
+        verticalSpacing: spacingY,
+        stagger: false,
+      );
+
+      final staggeredByY = <double, List<double>>{};
+      for (final point in staggered) {
+        staggeredByY.putIfAbsent(point.y, () => <double>[]).add(point.x);
+      }
+      final rows = staggeredByY.values.toList();
+      expect(rows.length, greaterThanOrEqualTo(2));
+      expect(rows[0].first - rows[1].first, closeTo(stepX * 0.5, 1e-6));
+
+      final unstaggeredByY = <double, List<double>>{};
+      for (final point in unstaggered) {
+        unstaggeredByY.putIfAbsent(point.y, () => <double>[]).add(point.x);
+      }
+      final flatRows = unstaggeredByY.values.toList();
+      expect(flatRows.length, greaterThanOrEqualTo(2));
+      expect(flatRows[0].first, equals(flatRows[1].first));
     });
   });
 }

@@ -16613,6 +16613,1288 @@ final class $Rect$Type$ extends jni$_.JType<Rect> {
   String get signature => r'Landroid/graphics/Rect;';
 }
 
+/// from: `android.graphics.RectF`
+extension type RectF._(jni$_.JObject _$this)
+    implements jni$_.JObject, Parcelable {
+  static final _class = jni$_.JClass.forName(r'android/graphics/RectF');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<RectF> type = $RectF$Type$();
+  static final _id_CREATOR = _class.staticFieldId(
+    r'CREATOR',
+    r'Landroid/os/Parcelable$Creator;',
+  );
+
+  /// from: `static public final android.os.Parcelable$Creator<android.graphics.RectF> CREATOR`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Parcelable$$Creator? get CREATOR =>
+      _id_CREATOR.getNullable(_class, Parcelable$$Creator.type)
+          as Parcelable$$Creator?;
+
+  static final _id_new$ = _class.constructorId(r'()V');
+
+  static final _new$ =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public void <init>()`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory RectF() {
+    final _$$classRef = _class.reference;
+    return _new$(_$$classRef.pointer, _id_new$.pointer).object<RectF>();
+  }
+
+  static final _id_new$1 = _class.constructorId(r'(Landroid/graphics/Rect;)V');
+
+  static final _new$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(android.graphics.Rect rect)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory RectF.new$1(Rect? rect) {
+    final _$$classRef = _class.reference;
+    final _$rect = rect?.reference ?? jni$_.jNullReference;
+    return _new$1(
+      _$$classRef.pointer,
+      _id_new$1.pointer,
+      _$rect.pointer,
+    ).object<RectF>();
+  }
+
+  static final _id_new$2 = _class.constructorId(r'(Landroid/graphics/RectF;)V');
+
+  static final _new$2 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(android.graphics.RectF rectF)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory RectF.new$2(RectF? rectF) {
+    final _$$classRef = _class.reference;
+    final _$rectF = rectF?.reference ?? jni$_.jNullReference;
+    return _new$2(
+      _$$classRef.pointer,
+      _id_new$2.pointer,
+      _$rectF.pointer,
+    ).object<RectF>();
+  }
+
+  static final _id_new$3 = _class.constructorId(r'(FFFF)V');
+
+  static final _new$3 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Double, jni$_.Double, jni$_.Double, jni$_.Double)
+                >,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public void <init>(float f, float f1, float f2, float f3)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory RectF.new$3(
+    core$_.double f,
+    core$_.double f1,
+    core$_.double f2,
+    core$_.double f3,
+  ) {
+    final _$$classRef = _class.reference;
+    return _new$3(
+      _$$classRef.pointer,
+      _id_new$3.pointer,
+      f,
+      f1,
+      f2,
+      f3,
+    ).object<RectF>();
+  }
+
+  static final _id_intersects = _class.staticMethodId(
+    r'intersects',
+    r'(Landroid/graphics/RectF;Landroid/graphics/RectF;)Z',
+  );
+
+  static final _intersects =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallStaticBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public boolean intersects(android.graphics.RectF rectF, android.graphics.RectF rectF1)`
+  static core$_.bool intersects(RectF? rectF, RectF? rectF1) {
+    final _$$classRef = _class.reference;
+    final _$rectF = rectF?.reference ?? jni$_.jNullReference;
+    final _$rectF1 = rectF1?.reference ?? jni$_.jNullReference;
+    return _intersects(
+      _$$classRef.pointer,
+      _id_intersects.pointer,
+      _$rectF.pointer,
+      _$rectF1.pointer,
+    ).boolean;
+  }
+}
+
+extension RectF$$Methods on RectF {
+  static final _id_bottom = RectF._class.instanceFieldId(r'bottom', r'F');
+
+  /// from: `public float bottom`
+  core$_.double get bottom =>
+      _id_bottom.getNullable(this, jni$_.jfloat.type) as core$_.double;
+
+  /// from: `public float bottom`
+  set bottom(core$_.double value) =>
+      _id_bottom.set(this, jni$_.jfloat.type, value);
+
+  static final _id_left = RectF._class.instanceFieldId(r'left', r'F');
+
+  /// from: `public float left`
+  core$_.double get left =>
+      _id_left.getNullable(this, jni$_.jfloat.type) as core$_.double;
+
+  /// from: `public float left`
+  set left(core$_.double value) => _id_left.set(this, jni$_.jfloat.type, value);
+
+  static final _id_right = RectF._class.instanceFieldId(r'right', r'F');
+
+  /// from: `public float right`
+  core$_.double get right =>
+      _id_right.getNullable(this, jni$_.jfloat.type) as core$_.double;
+
+  /// from: `public float right`
+  set right(core$_.double value) =>
+      _id_right.set(this, jni$_.jfloat.type, value);
+
+  static final _id_top = RectF._class.instanceFieldId(r'top', r'F');
+
+  /// from: `public float top`
+  core$_.double get top =>
+      _id_top.getNullable(this, jni$_.jfloat.type) as core$_.double;
+
+  /// from: `public float top`
+  set top(core$_.double value) => _id_top.set(this, jni$_.jfloat.type, value);
+
+  static final _id_centerX = RectF._class.instanceMethodId(r'centerX', r'()F');
+
+  static final _centerX =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final float centerX()`
+  core$_.double centerX() {
+    final _$$selfRef = reference;
+    return _centerX(_$$selfRef.nonNullPointer, _id_centerX.pointer).float;
+  }
+
+  static final _id_centerY = RectF._class.instanceMethodId(r'centerY', r'()F');
+
+  static final _centerY =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final float centerY()`
+  core$_.double centerY() {
+    final _$$selfRef = reference;
+    return _centerY(_$$selfRef.nonNullPointer, _id_centerY.pointer).float;
+  }
+
+  static final _id_contains = RectF._class.instanceMethodId(
+    r'contains',
+    r'(Landroid/graphics/RectF;)Z',
+  );
+
+  static final _contains =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public boolean contains(android.graphics.RectF rectF)`
+  core$_.bool contains(RectF? rectF) {
+    final _$$selfRef = reference;
+    final _$rectF = rectF?.reference ?? jni$_.jNullReference;
+    return _contains(
+      _$$selfRef.nonNullPointer,
+      _id_contains.pointer,
+      _$rectF.pointer,
+    ).boolean;
+  }
+
+  static final _id_contains$1 = RectF._class.instanceMethodId(
+    r'contains',
+    r'(FF)Z',
+  );
+
+  static final _contains$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double, jni$_.Double)>,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public boolean contains(float f, float f1)`
+  core$_.bool contains$1(core$_.double f, core$_.double f1) {
+    final _$$selfRef = reference;
+    return _contains$1(
+      _$$selfRef.nonNullPointer,
+      _id_contains$1.pointer,
+      f,
+      f1,
+    ).boolean;
+  }
+
+  static final _id_contains$2 = RectF._class.instanceMethodId(
+    r'contains',
+    r'(FFFF)Z',
+  );
+
+  static final _contains$2 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Double, jni$_.Double, jni$_.Double, jni$_.Double)
+                >,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public boolean contains(float f, float f1, float f2, float f3)`
+  core$_.bool contains$2(
+    core$_.double f,
+    core$_.double f1,
+    core$_.double f2,
+    core$_.double f3,
+  ) {
+    final _$$selfRef = reference;
+    return _contains$2(
+      _$$selfRef.nonNullPointer,
+      _id_contains$2.pointer,
+      f,
+      f1,
+      f2,
+      f3,
+    ).boolean;
+  }
+
+  static final _id_describeContents = RectF._class.instanceMethodId(
+    r'describeContents',
+    r'()I',
+  );
+
+  static final _describeContents =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public int describeContents()`
+  core$_.int describeContents() {
+    final _$$selfRef = reference;
+    return _describeContents(
+      _$$selfRef.nonNullPointer,
+      _id_describeContents.pointer,
+    ).integer;
+  }
+
+  static final _id_equals = RectF._class.instanceMethodId(
+    r'equals',
+    r'(Ljava/lang/Object;)Z',
+  );
+
+  static final _equals =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public boolean equals(java.lang.Object object)`
+  core$_.bool equals(jni$_.JObject? object) {
+    final _$$selfRef = reference;
+    final _$object = object?.reference ?? jni$_.jNullReference;
+    return _equals(
+      _$$selfRef.nonNullPointer,
+      _id_equals.pointer,
+      _$object.pointer,
+    ).boolean;
+  }
+
+  static final _id_hashCode$1 = RectF._class.instanceMethodId(
+    r'hashCode',
+    r'()I',
+  );
+
+  static final _hashCode$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public int hashCode()`
+  core$_.int hashCode$1() {
+    final _$$selfRef = reference;
+    return _hashCode$1(
+      _$$selfRef.nonNullPointer,
+      _id_hashCode$1.pointer,
+    ).integer;
+  }
+
+  static final _id_height = RectF._class.instanceMethodId(r'height', r'()F');
+
+  static final _height =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final float height()`
+  core$_.double height() {
+    final _$$selfRef = reference;
+    return _height(_$$selfRef.nonNullPointer, _id_height.pointer).float;
+  }
+
+  static final _id_inset = RectF._class.instanceMethodId(r'inset', r'(FF)V');
+
+  static final _inset =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double, jni$_.Double)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public void inset(float f, float f1)`
+  void inset(core$_.double f, core$_.double f1) {
+    final _$$selfRef = reference;
+    _inset(_$$selfRef.nonNullPointer, _id_inset.pointer, f, f1).check();
+  }
+
+  static final _id_intersect = RectF._class.instanceMethodId(
+    r'intersect',
+    r'(Landroid/graphics/RectF;)Z',
+  );
+
+  static final _intersect =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public boolean intersect(android.graphics.RectF rectF)`
+  core$_.bool intersect(RectF? rectF) {
+    final _$$selfRef = reference;
+    final _$rectF = rectF?.reference ?? jni$_.jNullReference;
+    return _intersect(
+      _$$selfRef.nonNullPointer,
+      _id_intersect.pointer,
+      _$rectF.pointer,
+    ).boolean;
+  }
+
+  static final _id_intersect$1 = RectF._class.instanceMethodId(
+    r'intersect',
+    r'(FFFF)Z',
+  );
+
+  static final _intersect$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Double, jni$_.Double, jni$_.Double, jni$_.Double)
+                >,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public boolean intersect(float f, float f1, float f2, float f3)`
+  core$_.bool intersect$1(
+    core$_.double f,
+    core$_.double f1,
+    core$_.double f2,
+    core$_.double f3,
+  ) {
+    final _$$selfRef = reference;
+    return _intersect$1(
+      _$$selfRef.nonNullPointer,
+      _id_intersect$1.pointer,
+      f,
+      f1,
+      f2,
+      f3,
+    ).boolean;
+  }
+
+  static final _id_intersects$1 = RectF._class.instanceMethodId(
+    r'intersects',
+    r'(FFFF)Z',
+  );
+
+  static final _intersects$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Double, jni$_.Double, jni$_.Double, jni$_.Double)
+                >,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public boolean intersects(float f, float f1, float f2, float f3)`
+  core$_.bool intersects$1(
+    core$_.double f,
+    core$_.double f1,
+    core$_.double f2,
+    core$_.double f3,
+  ) {
+    final _$$selfRef = reference;
+    return _intersects$1(
+      _$$selfRef.nonNullPointer,
+      _id_intersects$1.pointer,
+      f,
+      f1,
+      f2,
+      f3,
+    ).boolean;
+  }
+
+  static final _id_get$isEmpty = RectF._class.instanceMethodId(
+    r'isEmpty',
+    r'()Z',
+  );
+
+  static final _get$isEmpty =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final boolean isEmpty()`
+  core$_.bool get isEmpty {
+    final _$$selfRef = reference;
+    return _get$isEmpty(
+      _$$selfRef.nonNullPointer,
+      _id_get$isEmpty.pointer,
+    ).boolean;
+  }
+
+  static final _id_offset = RectF._class.instanceMethodId(r'offset', r'(FF)V');
+
+  static final _offset =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double, jni$_.Double)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public void offset(float f, float f1)`
+  void offset(core$_.double f, core$_.double f1) {
+    final _$$selfRef = reference;
+    _offset(_$$selfRef.nonNullPointer, _id_offset.pointer, f, f1).check();
+  }
+
+  static final _id_offsetTo = RectF._class.instanceMethodId(
+    r'offsetTo',
+    r'(FF)V',
+  );
+
+  static final _offsetTo =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double, jni$_.Double)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public void offsetTo(float f, float f1)`
+  void offsetTo(core$_.double f, core$_.double f1) {
+    final _$$selfRef = reference;
+    _offsetTo(_$$selfRef.nonNullPointer, _id_offsetTo.pointer, f, f1).check();
+  }
+
+  static final _id_readFromParcel = RectF._class.instanceMethodId(
+    r'readFromParcel',
+    r'(Landroid/os/Parcel;)V',
+  );
+
+  static final _readFromParcel =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void readFromParcel(android.os.Parcel parcel)`
+  void readFromParcel(Parcel? parcel) {
+    final _$$selfRef = reference;
+    final _$parcel = parcel?.reference ?? jni$_.jNullReference;
+    _readFromParcel(
+      _$$selfRef.nonNullPointer,
+      _id_readFromParcel.pointer,
+      _$parcel.pointer,
+    ).check();
+  }
+
+  static final _id_round = RectF._class.instanceMethodId(
+    r'round',
+    r'(Landroid/graphics/Rect;)V',
+  );
+
+  static final _round =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void round(android.graphics.Rect rect)`
+  void round(Rect? rect) {
+    final _$$selfRef = reference;
+    final _$rect = rect?.reference ?? jni$_.jNullReference;
+    _round(
+      _$$selfRef.nonNullPointer,
+      _id_round.pointer,
+      _$rect.pointer,
+    ).check();
+  }
+
+  static final _id_roundOut = RectF._class.instanceMethodId(
+    r'roundOut',
+    r'(Landroid/graphics/Rect;)V',
+  );
+
+  static final _roundOut =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void roundOut(android.graphics.Rect rect)`
+  void roundOut(Rect? rect) {
+    final _$$selfRef = reference;
+    final _$rect = rect?.reference ?? jni$_.jNullReference;
+    _roundOut(
+      _$$selfRef.nonNullPointer,
+      _id_roundOut.pointer,
+      _$rect.pointer,
+    ).check();
+  }
+
+  static final _id_set = RectF._class.instanceMethodId(
+    r'set',
+    r'(Landroid/graphics/Rect;)V',
+  );
+
+  static final _set =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void set(android.graphics.Rect rect)`
+  void set(Rect? rect) {
+    final _$$selfRef = reference;
+    final _$rect = rect?.reference ?? jni$_.jNullReference;
+    _set(_$$selfRef.nonNullPointer, _id_set.pointer, _$rect.pointer).check();
+  }
+
+  static final _id_set$1 = RectF._class.instanceMethodId(
+    r'set',
+    r'(Landroid/graphics/RectF;)V',
+  );
+
+  static final _set$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void set(android.graphics.RectF rectF)`
+  void set$1(RectF? rectF) {
+    final _$$selfRef = reference;
+    final _$rectF = rectF?.reference ?? jni$_.jNullReference;
+    _set$1(
+      _$$selfRef.nonNullPointer,
+      _id_set$1.pointer,
+      _$rectF.pointer,
+    ).check();
+  }
+
+  static final _id_set$2 = RectF._class.instanceMethodId(r'set', r'(FFFF)V');
+
+  static final _set$2 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Double, jni$_.Double, jni$_.Double, jni$_.Double)
+                >,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public void set(float f, float f1, float f2, float f3)`
+  void set$2(
+    core$_.double f,
+    core$_.double f1,
+    core$_.double f2,
+    core$_.double f3,
+  ) {
+    final _$$selfRef = reference;
+    _set$2(_$$selfRef.nonNullPointer, _id_set$2.pointer, f, f1, f2, f3).check();
+  }
+
+  static final _id_setEmpty = RectF._class.instanceMethodId(
+    r'setEmpty',
+    r'()V',
+  );
+
+  static final _setEmpty =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public void setEmpty()`
+  void setEmpty() {
+    final _$$selfRef = reference;
+    _setEmpty(_$$selfRef.nonNullPointer, _id_setEmpty.pointer).check();
+  }
+
+  static final _id_setIntersect = RectF._class.instanceMethodId(
+    r'setIntersect',
+    r'(Landroid/graphics/RectF;Landroid/graphics/RectF;)Z',
+  );
+
+  static final _setIntersect =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public boolean setIntersect(android.graphics.RectF rectF, android.graphics.RectF rectF1)`
+  core$_.bool setIntersect(RectF? rectF, RectF? rectF1) {
+    final _$$selfRef = reference;
+    final _$rectF = rectF?.reference ?? jni$_.jNullReference;
+    final _$rectF1 = rectF1?.reference ?? jni$_.jNullReference;
+    return _setIntersect(
+      _$$selfRef.nonNullPointer,
+      _id_setIntersect.pointer,
+      _$rectF.pointer,
+      _$rectF1.pointer,
+    ).boolean;
+  }
+
+  static final _id_sort = RectF._class.instanceMethodId(r'sort', r'()V');
+
+  static final _sort =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public void sort()`
+  void sort() {
+    final _$$selfRef = reference;
+    _sort(_$$selfRef.nonNullPointer, _id_sort.pointer).check();
+  }
+
+  static final _id_toShortString = RectF._class.instanceMethodId(
+    r'toShortString',
+    r'()Ljava/lang/String;',
+  );
+
+  static final _toShortString =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public java.lang.String toShortString()`
+  /// The returned object must be released after use, by calling the [release] method.
+  jni$_.JString? toShortString() {
+    final _$$selfRef = reference;
+    return _toShortString(
+      _$$selfRef.nonNullPointer,
+      _id_toShortString.pointer,
+    ).object<jni$_.JString?>();
+  }
+
+  static final _id_toString$1 = RectF._class.instanceMethodId(
+    r'toString',
+    r'()Ljava/lang/String;',
+  );
+
+  static final _toString$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public java.lang.String toString()`
+  /// The returned object must be released after use, by calling the [release] method.
+  jni$_.JString? toString$1() {
+    final _$$selfRef = reference;
+    return _toString$1(
+      _$$selfRef.nonNullPointer,
+      _id_toString$1.pointer,
+    ).object<jni$_.JString?>();
+  }
+
+  static final _id_union = RectF._class.instanceMethodId(
+    r'union',
+    r'(Landroid/graphics/RectF;)V',
+  );
+
+  static final _union =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void union(android.graphics.RectF rectF)`
+  void union(RectF? rectF) {
+    final _$$selfRef = reference;
+    final _$rectF = rectF?.reference ?? jni$_.jNullReference;
+    _union(
+      _$$selfRef.nonNullPointer,
+      _id_union.pointer,
+      _$rectF.pointer,
+    ).check();
+  }
+
+  static final _id_union$1 = RectF._class.instanceMethodId(r'union', r'(FF)V');
+
+  static final _union$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double, jni$_.Double)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public void union(float f, float f1)`
+  void union$1(core$_.double f, core$_.double f1) {
+    final _$$selfRef = reference;
+    _union$1(_$$selfRef.nonNullPointer, _id_union$1.pointer, f, f1).check();
+  }
+
+  static final _id_union$2 = RectF._class.instanceMethodId(
+    r'union',
+    r'(FFFF)V',
+  );
+
+  static final _union$2 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Double, jni$_.Double, jni$_.Double, jni$_.Double)
+                >,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public void union(float f, float f1, float f2, float f3)`
+  void union$2(
+    core$_.double f,
+    core$_.double f1,
+    core$_.double f2,
+    core$_.double f3,
+  ) {
+    final _$$selfRef = reference;
+    _union$2(
+      _$$selfRef.nonNullPointer,
+      _id_union$2.pointer,
+      f,
+      f1,
+      f2,
+      f3,
+    ).check();
+  }
+
+  static final _id_width = RectF._class.instanceMethodId(r'width', r'()F');
+
+  static final _width =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final float width()`
+  core$_.double width() {
+    final _$$selfRef = reference;
+    return _width(_$$selfRef.nonNullPointer, _id_width.pointer).float;
+  }
+
+  static final _id_writeToParcel = RectF._class.instanceMethodId(
+    r'writeToParcel',
+    r'(Landroid/os/Parcel;I)V',
+  );
+
+  static final _writeToParcel =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void writeToParcel(android.os.Parcel parcel, int i)`
+  void writeToParcel(Parcel? parcel, core$_.int i) {
+    final _$$selfRef = reference;
+    final _$parcel = parcel?.reference ?? jni$_.jNullReference;
+    _writeToParcel(
+      _$$selfRef.nonNullPointer,
+      _id_writeToParcel.pointer,
+      _$parcel.pointer,
+      i,
+    ).check();
+  }
+}
+
+final class $RectF$Type$ extends jni$_.JType<RectF> {
+  @jni$_.internal
+  const $RectF$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/graphics/RectF;';
+}
+
 /// from: `android.graphics.Typeface$Builder`
 extension type Typeface$Builder._(jni$_.JObject _$this)
     implements jni$_.JObject {
@@ -19877,6 +21159,5182 @@ final class $Matrix$Type$ extends jni$_.JType<Matrix> {
   @jni$_.internal
   @core$_.override
   String get signature => r'Landroid/graphics/Matrix;';
+}
+
+/// from: `android.text.TextPaint`
+extension type TextPaint._(jni$_.JObject _$this) implements Paint {
+  static final _class = jni$_.JClass.forName(r'android/text/TextPaint');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<TextPaint> type = $TextPaint$Type$();
+  static final _id_new$ = _class.constructorId(r'()V');
+
+  static final _new$ =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public void <init>()`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory TextPaint() {
+    final _$$classRef = _class.reference;
+    return _new$(_$$classRef.pointer, _id_new$.pointer).object<TextPaint>();
+  }
+
+  static final _id_new1 = _class.constructorId(r'(Landroid/graphics/Paint;)V');
+
+  static final _new1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(android.graphics.Paint paint)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory TextPaint.new1(Paint? paint) {
+    final _$$classRef = _class.reference;
+    final _$paint = paint?.reference ?? jni$_.jNullReference;
+    return _new1(
+      _$$classRef.pointer,
+      _id_new1.pointer,
+      _$paint.pointer,
+    ).object<TextPaint>();
+  }
+
+  static final _id_new2 = _class.constructorId(r'(I)V');
+
+  static final _new2 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void <init>(int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory TextPaint.new2(core$_.int i) {
+    final _$$classRef = _class.reference;
+    return _new2(_$$classRef.pointer, _id_new2.pointer, i).object<TextPaint>();
+  }
+}
+
+extension TextPaint$$Methods on TextPaint {
+  static final _id_baselineShift = TextPaint._class.instanceFieldId(
+    r'baselineShift',
+    r'I',
+  );
+
+  /// from: `public int baselineShift`
+  core$_.int get baselineShift =>
+      _id_baselineShift.getNullable(this, jni$_.jint.type) as core$_.int;
+
+  /// from: `public int baselineShift`
+  set baselineShift(core$_.int value) =>
+      _id_baselineShift.set(this, jni$_.jint.type, value);
+
+  static final _id_bgColor = TextPaint._class.instanceFieldId(r'bgColor', r'I');
+
+  /// from: `public int bgColor`
+  core$_.int get bgColor =>
+      _id_bgColor.getNullable(this, jni$_.jint.type) as core$_.int;
+
+  /// from: `public int bgColor`
+  set bgColor(core$_.int value) =>
+      _id_bgColor.set(this, jni$_.jint.type, value);
+
+  static final _id_density = TextPaint._class.instanceFieldId(r'density', r'F');
+
+  /// from: `public float density`
+  core$_.double get density =>
+      _id_density.getNullable(this, jni$_.jfloat.type) as core$_.double;
+
+  /// from: `public float density`
+  set density(core$_.double value) =>
+      _id_density.set(this, jni$_.jfloat.type, value);
+
+  static final _id_drawableState = TextPaint._class.instanceFieldId(
+    r'drawableState',
+    r'[I',
+  );
+
+  /// from: `public int[] drawableState`
+  /// The returned object must be released after use, by calling the [release] method.
+  jni$_.JIntArray? get drawableState =>
+      _id_drawableState.getNullable(this, jni$_.JIntArray.type)
+          as jni$_.JIntArray?;
+
+  /// from: `public int[] drawableState`
+  /// The returned object must be released after use, by calling the [release] method.
+  set drawableState(jni$_.JIntArray? value) =>
+      _id_drawableState.set(this, jni$_.JIntArray.type, value);
+
+  static final _id_linkColor = TextPaint._class.instanceFieldId(
+    r'linkColor',
+    r'I',
+  );
+
+  /// from: `public int linkColor`
+  core$_.int get linkColor =>
+      _id_linkColor.getNullable(this, jni$_.jint.type) as core$_.int;
+
+  /// from: `public int linkColor`
+  set linkColor(core$_.int value) =>
+      _id_linkColor.set(this, jni$_.jint.type, value);
+
+  static final _id_underlineColor = TextPaint._class.instanceFieldId(
+    r'underlineColor',
+    r'I',
+  );
+
+  /// from: `public int underlineColor`
+  core$_.int get underlineColor =>
+      _id_underlineColor.getNullable(this, jni$_.jint.type) as core$_.int;
+
+  /// from: `public int underlineColor`
+  set underlineColor(core$_.int value) =>
+      _id_underlineColor.set(this, jni$_.jint.type, value);
+
+  static final _id_underlineThickness$1 = TextPaint._class.instanceFieldId(
+    r'underlineThickness',
+    r'F',
+  );
+
+  /// from: `public float underlineThickness`
+  core$_.double get underlineThickness$1 =>
+      _id_underlineThickness$1.getNullable(this, jni$_.jfloat.type)
+          as core$_.double;
+
+  /// from: `public float underlineThickness`
+  set underlineThickness$1(core$_.double value) =>
+      _id_underlineThickness$1.set(this, jni$_.jfloat.type, value);
+
+  static final _id_get$underlineThickness = TextPaint._class.instanceMethodId(
+    r'getUnderlineThickness',
+    r'()F',
+  );
+
+  static final _get$underlineThickness =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public float getUnderlineThickness()`
+  core$_.double get underlineThickness {
+    final _$$selfRef = reference;
+    return _get$underlineThickness(
+      _$$selfRef.nonNullPointer,
+      _id_get$underlineThickness.pointer,
+    ).float;
+  }
+
+  static final _id_set$1 = TextPaint._class.instanceMethodId(
+    r'set',
+    r'(Landroid/text/TextPaint;)V',
+  );
+
+  static final _set$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void set(android.text.TextPaint textPaint)`
+  void set$1(TextPaint? textPaint) {
+    final _$$selfRef = reference;
+    final _$textPaint = textPaint?.reference ?? jni$_.jNullReference;
+    _set$1(
+      _$$selfRef.nonNullPointer,
+      _id_set$1.pointer,
+      _$textPaint.pointer,
+    ).check();
+  }
+}
+
+final class $TextPaint$Type$ extends jni$_.JType<TextPaint> {
+  @jni$_.internal
+  const $TextPaint$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/text/TextPaint;';
+}
+
+/// from: `android.text.StaticLayout$Builder`
+extension type StaticLayout$Builder._(jni$_.JObject _$this)
+    implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(
+    r'android/text/StaticLayout$Builder',
+  );
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<StaticLayout$Builder> type =
+      $StaticLayout$Builder$Type$();
+  static final _id_obtain = _class.staticMethodId(
+    r'obtain',
+    r'(Ljava/lang/CharSequence;IILandroid/text/TextPaint;I)Landroid/text/StaticLayout$Builder;',
+  );
+
+  static final _obtain =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public android.text.StaticLayout$Builder obtain(java.lang.CharSequence charSequence, int i, int i1, android.text.TextPaint textPaint, int i2)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static StaticLayout$Builder? obtain(
+    CharSequence? charSequence,
+    core$_.int i,
+    core$_.int i1,
+    TextPaint? textPaint,
+    core$_.int i2,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$charSequence = charSequence?.reference ?? jni$_.jNullReference;
+    final _$textPaint = textPaint?.reference ?? jni$_.jNullReference;
+    return _obtain(
+      _$$classRef.pointer,
+      _id_obtain.pointer,
+      _$charSequence.pointer,
+      i,
+      i1,
+      _$textPaint.pointer,
+      i2,
+    ).object<StaticLayout$Builder?>();
+  }
+}
+
+extension StaticLayout$Builder$$Methods on StaticLayout$Builder {
+  static final _id_build = StaticLayout$Builder._class.instanceMethodId(
+    r'build',
+    r'()Landroid/text/StaticLayout;',
+  );
+
+  static final _build =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public android.text.StaticLayout build()`
+  /// The returned object must be released after use, by calling the [release] method.
+  StaticLayout? build() {
+    final _$$selfRef = reference;
+    return _build(
+      _$$selfRef.nonNullPointer,
+      _id_build.pointer,
+    ).object<StaticLayout?>();
+  }
+
+  static final _id_setAlignment = StaticLayout$Builder._class.instanceMethodId(
+    r'setAlignment',
+    r'(Landroid/text/Layout$Alignment;)Landroid/text/StaticLayout$Builder;',
+  );
+
+  static final _setAlignment =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.text.StaticLayout$Builder setAlignment(android.text.Layout$Alignment alignment)`
+  /// The returned object must be released after use, by calling the [release] method.
+  StaticLayout$Builder? setAlignment(Layout$Alignment? alignment) {
+    final _$$selfRef = reference;
+    final _$alignment = alignment?.reference ?? jni$_.jNullReference;
+    return _setAlignment(
+      _$$selfRef.nonNullPointer,
+      _id_setAlignment.pointer,
+      _$alignment.pointer,
+    ).object<StaticLayout$Builder?>();
+  }
+
+  static final _id_setBreakStrategy = StaticLayout$Builder._class
+      .instanceMethodId(
+        r'setBreakStrategy',
+        r'(I)Landroid/text/StaticLayout$Builder;',
+      );
+
+  static final _setBreakStrategy =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.text.StaticLayout$Builder setBreakStrategy(int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  StaticLayout$Builder? setBreakStrategy(core$_.int i) {
+    final _$$selfRef = reference;
+    return _setBreakStrategy(
+      _$$selfRef.nonNullPointer,
+      _id_setBreakStrategy.pointer,
+      i,
+    ).object<StaticLayout$Builder?>();
+  }
+
+  static final _id_setEllipsize = StaticLayout$Builder._class.instanceMethodId(
+    r'setEllipsize',
+    r'(Landroid/text/TextUtils$TruncateAt;)Landroid/text/StaticLayout$Builder;',
+  );
+
+  static final _setEllipsize =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.text.StaticLayout$Builder setEllipsize(android.text.TextUtils$TruncateAt truncateAt)`
+  /// The returned object must be released after use, by calling the [release] method.
+  StaticLayout$Builder? setEllipsize(TextUtils$$TruncateAt? truncateAt) {
+    final _$$selfRef = reference;
+    final _$truncateAt = truncateAt?.reference ?? jni$_.jNullReference;
+    return _setEllipsize(
+      _$$selfRef.nonNullPointer,
+      _id_setEllipsize.pointer,
+      _$truncateAt.pointer,
+    ).object<StaticLayout$Builder?>();
+  }
+
+  static final _id_setEllipsizedWidth = StaticLayout$Builder._class
+      .instanceMethodId(
+        r'setEllipsizedWidth',
+        r'(I)Landroid/text/StaticLayout$Builder;',
+      );
+
+  static final _setEllipsizedWidth =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.text.StaticLayout$Builder setEllipsizedWidth(int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  StaticLayout$Builder? setEllipsizedWidth(core$_.int i) {
+    final _$$selfRef = reference;
+    return _setEllipsizedWidth(
+      _$$selfRef.nonNullPointer,
+      _id_setEllipsizedWidth.pointer,
+      i,
+    ).object<StaticLayout$Builder?>();
+  }
+
+  static final _id_setHyphenationFrequency = StaticLayout$Builder._class
+      .instanceMethodId(
+        r'setHyphenationFrequency',
+        r'(I)Landroid/text/StaticLayout$Builder;',
+      );
+
+  static final _setHyphenationFrequency =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.text.StaticLayout$Builder setHyphenationFrequency(int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  StaticLayout$Builder? setHyphenationFrequency(core$_.int i) {
+    final _$$selfRef = reference;
+    return _setHyphenationFrequency(
+      _$$selfRef.nonNullPointer,
+      _id_setHyphenationFrequency.pointer,
+      i,
+    ).object<StaticLayout$Builder?>();
+  }
+
+  static final _id_setIncludePad = StaticLayout$Builder._class.instanceMethodId(
+    r'setIncludePad',
+    r'(Z)Landroid/text/StaticLayout$Builder;',
+  );
+
+  static final _setIncludePad =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.text.StaticLayout$Builder setIncludePad(boolean z)`
+  /// The returned object must be released after use, by calling the [release] method.
+  StaticLayout$Builder? setIncludePad(core$_.bool z) {
+    final _$$selfRef = reference;
+    return _setIncludePad(
+      _$$selfRef.nonNullPointer,
+      _id_setIncludePad.pointer,
+      z ? 1 : 0,
+    ).object<StaticLayout$Builder?>();
+  }
+
+  static final _id_setIndents = StaticLayout$Builder._class.instanceMethodId(
+    r'setIndents',
+    r'([I[I)Landroid/text/StaticLayout$Builder;',
+  );
+
+  static final _setIndents =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.text.StaticLayout$Builder setIndents(int[] is, int[] is1)`
+  /// The returned object must be released after use, by calling the [release] method.
+  StaticLayout$Builder? setIndents(jni$_.JIntArray? is$, jni$_.JIntArray? is1) {
+    final _$$selfRef = reference;
+    final _$is$ = is$?.reference ?? jni$_.jNullReference;
+    final _$is1 = is1?.reference ?? jni$_.jNullReference;
+    return _setIndents(
+      _$$selfRef.nonNullPointer,
+      _id_setIndents.pointer,
+      _$is$.pointer,
+      _$is1.pointer,
+    ).object<StaticLayout$Builder?>();
+  }
+
+  static final _id_setJustificationMode = StaticLayout$Builder._class
+      .instanceMethodId(
+        r'setJustificationMode',
+        r'(I)Landroid/text/StaticLayout$Builder;',
+      );
+
+  static final _setJustificationMode =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.text.StaticLayout$Builder setJustificationMode(int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  StaticLayout$Builder? setJustificationMode(core$_.int i) {
+    final _$$selfRef = reference;
+    return _setJustificationMode(
+      _$$selfRef.nonNullPointer,
+      _id_setJustificationMode.pointer,
+      i,
+    ).object<StaticLayout$Builder?>();
+  }
+
+  static final _id_setLineBreakConfig = StaticLayout$Builder._class
+      .instanceMethodId(
+        r'setLineBreakConfig',
+        r'(Landroid/graphics/text/LineBreakConfig;)Landroid/text/StaticLayout$Builder;',
+      );
+
+  static final _setLineBreakConfig =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.text.StaticLayout$Builder setLineBreakConfig(android.graphics.text.LineBreakConfig lineBreakConfig)`
+  /// The returned object must be released after use, by calling the [release] method.
+  StaticLayout$Builder? setLineBreakConfig(LineBreakConfig? lineBreakConfig) {
+    final _$$selfRef = reference;
+    final _$lineBreakConfig =
+        lineBreakConfig?.reference ?? jni$_.jNullReference;
+    return _setLineBreakConfig(
+      _$$selfRef.nonNullPointer,
+      _id_setLineBreakConfig.pointer,
+      _$lineBreakConfig.pointer,
+    ).object<StaticLayout$Builder?>();
+  }
+
+  static final _id_setLineSpacing = StaticLayout$Builder._class
+      .instanceMethodId(
+        r'setLineSpacing',
+        r'(FF)Landroid/text/StaticLayout$Builder;',
+      );
+
+  static final _setLineSpacing =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double, jni$_.Double)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public android.text.StaticLayout$Builder setLineSpacing(float f, float f1)`
+  /// The returned object must be released after use, by calling the [release] method.
+  StaticLayout$Builder? setLineSpacing(core$_.double f, core$_.double f1) {
+    final _$$selfRef = reference;
+    return _setLineSpacing(
+      _$$selfRef.nonNullPointer,
+      _id_setLineSpacing.pointer,
+      f,
+      f1,
+    ).object<StaticLayout$Builder?>();
+  }
+
+  static final _id_setMaxLines = StaticLayout$Builder._class.instanceMethodId(
+    r'setMaxLines',
+    r'(I)Landroid/text/StaticLayout$Builder;',
+  );
+
+  static final _setMaxLines =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.text.StaticLayout$Builder setMaxLines(int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  StaticLayout$Builder? setMaxLines(core$_.int i) {
+    final _$$selfRef = reference;
+    return _setMaxLines(
+      _$$selfRef.nonNullPointer,
+      _id_setMaxLines.pointer,
+      i,
+    ).object<StaticLayout$Builder?>();
+  }
+
+  static final _id_setMinimumFontMetrics = StaticLayout$Builder._class
+      .instanceMethodId(
+        r'setMinimumFontMetrics',
+        r'(Landroid/graphics/Paint$FontMetrics;)Landroid/text/StaticLayout$Builder;',
+      );
+
+  static final _setMinimumFontMetrics =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.text.StaticLayout$Builder setMinimumFontMetrics(android.graphics.Paint$FontMetrics fontMetrics)`
+  /// The returned object must be released after use, by calling the [release] method.
+  StaticLayout$Builder? setMinimumFontMetrics(Paint$FontMetrics? fontMetrics) {
+    final _$$selfRef = reference;
+    final _$fontMetrics = fontMetrics?.reference ?? jni$_.jNullReference;
+    return _setMinimumFontMetrics(
+      _$$selfRef.nonNullPointer,
+      _id_setMinimumFontMetrics.pointer,
+      _$fontMetrics.pointer,
+    ).object<StaticLayout$Builder?>();
+  }
+
+  static final _id_setShiftDrawingOffsetForStartOverhang = StaticLayout$Builder
+      ._class
+      .instanceMethodId(
+        r'setShiftDrawingOffsetForStartOverhang',
+        r'(Z)Landroid/text/StaticLayout$Builder;',
+      );
+
+  static final _setShiftDrawingOffsetForStartOverhang =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.text.StaticLayout$Builder setShiftDrawingOffsetForStartOverhang(boolean z)`
+  /// The returned object must be released after use, by calling the [release] method.
+  StaticLayout$Builder? setShiftDrawingOffsetForStartOverhang(core$_.bool z) {
+    final _$$selfRef = reference;
+    return _setShiftDrawingOffsetForStartOverhang(
+      _$$selfRef.nonNullPointer,
+      _id_setShiftDrawingOffsetForStartOverhang.pointer,
+      z ? 1 : 0,
+    ).object<StaticLayout$Builder?>();
+  }
+
+  static final _id_setText = StaticLayout$Builder._class.instanceMethodId(
+    r'setText',
+    r'(Ljava/lang/CharSequence;)Landroid/text/StaticLayout$Builder;',
+  );
+
+  static final _setText =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.text.StaticLayout$Builder setText(java.lang.CharSequence charSequence)`
+  /// The returned object must be released after use, by calling the [release] method.
+  StaticLayout$Builder? setText(CharSequence? charSequence) {
+    final _$$selfRef = reference;
+    final _$charSequence = charSequence?.reference ?? jni$_.jNullReference;
+    return _setText(
+      _$$selfRef.nonNullPointer,
+      _id_setText.pointer,
+      _$charSequence.pointer,
+    ).object<StaticLayout$Builder?>();
+  }
+
+  static final _id_setTextDirection = StaticLayout$Builder._class.instanceMethodId(
+    r'setTextDirection',
+    r'(Landroid/text/TextDirectionHeuristic;)Landroid/text/StaticLayout$Builder;',
+  );
+
+  static final _setTextDirection =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.text.StaticLayout$Builder setTextDirection(android.text.TextDirectionHeuristic textDirectionHeuristic)`
+  /// The returned object must be released after use, by calling the [release] method.
+  StaticLayout$Builder? setTextDirection(
+    TextDirectionHeuristic? textDirectionHeuristic,
+  ) {
+    final _$$selfRef = reference;
+    final _$textDirectionHeuristic =
+        textDirectionHeuristic?.reference ?? jni$_.jNullReference;
+    return _setTextDirection(
+      _$$selfRef.nonNullPointer,
+      _id_setTextDirection.pointer,
+      _$textDirectionHeuristic.pointer,
+    ).object<StaticLayout$Builder?>();
+  }
+
+  static final _id_setUseBoundsForWidth = StaticLayout$Builder._class
+      .instanceMethodId(
+        r'setUseBoundsForWidth',
+        r'(Z)Landroid/text/StaticLayout$Builder;',
+      );
+
+  static final _setUseBoundsForWidth =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.text.StaticLayout$Builder setUseBoundsForWidth(boolean z)`
+  /// The returned object must be released after use, by calling the [release] method.
+  StaticLayout$Builder? setUseBoundsForWidth(core$_.bool z) {
+    final _$$selfRef = reference;
+    return _setUseBoundsForWidth(
+      _$$selfRef.nonNullPointer,
+      _id_setUseBoundsForWidth.pointer,
+      z ? 1 : 0,
+    ).object<StaticLayout$Builder?>();
+  }
+
+  static final _id_setUseLineSpacingFromFallbacks = StaticLayout$Builder._class
+      .instanceMethodId(
+        r'setUseLineSpacingFromFallbacks',
+        r'(Z)Landroid/text/StaticLayout$Builder;',
+      );
+
+  static final _setUseLineSpacingFromFallbacks =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.text.StaticLayout$Builder setUseLineSpacingFromFallbacks(boolean z)`
+  /// The returned object must be released after use, by calling the [release] method.
+  StaticLayout$Builder? setUseLineSpacingFromFallbacks(core$_.bool z) {
+    final _$$selfRef = reference;
+    return _setUseLineSpacingFromFallbacks(
+      _$$selfRef.nonNullPointer,
+      _id_setUseLineSpacingFromFallbacks.pointer,
+      z ? 1 : 0,
+    ).object<StaticLayout$Builder?>();
+  }
+}
+
+final class $StaticLayout$Builder$Type$
+    extends jni$_.JType<StaticLayout$Builder> {
+  @jni$_.internal
+  const $StaticLayout$Builder$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/text/StaticLayout$Builder;';
+}
+
+/// from: `android.text.StaticLayout`
+extension type StaticLayout._(jni$_.JObject _$this) implements Layout {
+  static final _class = jni$_.JClass.forName(r'android/text/StaticLayout');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<StaticLayout> type = $StaticLayout$Type$();
+  static final _id_new$ = _class.constructorId(
+    r'(Ljava/lang/CharSequence;Landroid/text/TextPaint;ILandroid/text/Layout$Alignment;FFZ)V',
+  );
+
+  static final _new$ =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Double,
+                    jni$_.Double,
+                    jni$_.Int32,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.double,
+              core$_.double,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void <init>(java.lang.CharSequence charSequence, android.text.TextPaint textPaint, int i, android.text.Layout$Alignment alignment, float f, float f1, boolean z)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory StaticLayout(
+    CharSequence? charSequence,
+    TextPaint? textPaint,
+    core$_.int i,
+    Layout$Alignment? alignment,
+    core$_.double f,
+    core$_.double f1,
+    core$_.bool z,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$charSequence = charSequence?.reference ?? jni$_.jNullReference;
+    final _$textPaint = textPaint?.reference ?? jni$_.jNullReference;
+    final _$alignment = alignment?.reference ?? jni$_.jNullReference;
+    return _new$(
+      _$$classRef.pointer,
+      _id_new$.pointer,
+      _$charSequence.pointer,
+      _$textPaint.pointer,
+      i,
+      _$alignment.pointer,
+      f,
+      f1,
+      z ? 1 : 0,
+    ).object<StaticLayout>();
+  }
+
+  static final _id_new$1 = _class.constructorId(
+    r'(Ljava/lang/CharSequence;IILandroid/text/TextPaint;ILandroid/text/Layout$Alignment;FFZ)V',
+  );
+
+  static final _new$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Double,
+                    jni$_.Double,
+                    jni$_.Int32,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.double,
+              core$_.double,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void <init>(java.lang.CharSequence charSequence, int i, int i1, android.text.TextPaint textPaint, int i2, android.text.Layout$Alignment alignment, float f, float f1, boolean z)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory StaticLayout.new$1(
+    CharSequence? charSequence,
+    core$_.int i,
+    core$_.int i1,
+    TextPaint? textPaint,
+    core$_.int i2,
+    Layout$Alignment? alignment,
+    core$_.double f,
+    core$_.double f1,
+    core$_.bool z,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$charSequence = charSequence?.reference ?? jni$_.jNullReference;
+    final _$textPaint = textPaint?.reference ?? jni$_.jNullReference;
+    final _$alignment = alignment?.reference ?? jni$_.jNullReference;
+    return _new$1(
+      _$$classRef.pointer,
+      _id_new$1.pointer,
+      _$charSequence.pointer,
+      i,
+      i1,
+      _$textPaint.pointer,
+      i2,
+      _$alignment.pointer,
+      f,
+      f1,
+      z ? 1 : 0,
+    ).object<StaticLayout>();
+  }
+
+  static final _id_new$2 = _class.constructorId(
+    r'(Ljava/lang/CharSequence;IILandroid/text/TextPaint;ILandroid/text/Layout$Alignment;FFZLandroid/text/TextUtils$TruncateAt;I)V',
+  );
+
+  static final _new$2 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Double,
+                    jni$_.Double,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.double,
+              core$_.double,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void <init>(java.lang.CharSequence charSequence, int i, int i1, android.text.TextPaint textPaint, int i2, android.text.Layout$Alignment alignment, float f, float f1, boolean z, android.text.TextUtils$TruncateAt truncateAt, int i3)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory StaticLayout.new$2(
+    CharSequence? charSequence,
+    core$_.int i,
+    core$_.int i1,
+    TextPaint? textPaint,
+    core$_.int i2,
+    Layout$Alignment? alignment,
+    core$_.double f,
+    core$_.double f1,
+    core$_.bool z,
+    TextUtils$$TruncateAt? truncateAt,
+    core$_.int i3,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$charSequence = charSequence?.reference ?? jni$_.jNullReference;
+    final _$textPaint = textPaint?.reference ?? jni$_.jNullReference;
+    final _$alignment = alignment?.reference ?? jni$_.jNullReference;
+    final _$truncateAt = truncateAt?.reference ?? jni$_.jNullReference;
+    return _new$2(
+      _$$classRef.pointer,
+      _id_new$2.pointer,
+      _$charSequence.pointer,
+      i,
+      i1,
+      _$textPaint.pointer,
+      i2,
+      _$alignment.pointer,
+      f,
+      f1,
+      z ? 1 : 0,
+      _$truncateAt.pointer,
+      i3,
+    ).object<StaticLayout>();
+  }
+}
+
+extension StaticLayout$$Methods on StaticLayout {
+  static final _id_computeDrawingBoundingBox = StaticLayout._class
+      .instanceMethodId(
+        r'computeDrawingBoundingBox',
+        r'()Landroid/graphics/RectF;',
+      );
+
+  static final _computeDrawingBoundingBox =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public android.graphics.RectF computeDrawingBoundingBox()`
+  /// The returned object must be released after use, by calling the [release] method.
+  RectF? computeDrawingBoundingBox() {
+    final _$$selfRef = reference;
+    return _computeDrawingBoundingBox(
+      _$$selfRef.nonNullPointer,
+      _id_computeDrawingBoundingBox.pointer,
+    ).object<RectF?>();
+  }
+
+  static final _id_get$bottomPadding = StaticLayout._class.instanceMethodId(
+    r'getBottomPadding',
+    r'()I',
+  );
+
+  static final _get$bottomPadding =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public int getBottomPadding()`
+  core$_.int get bottomPadding {
+    final _$$selfRef = reference;
+    return _get$bottomPadding(
+      _$$selfRef.nonNullPointer,
+      _id_get$bottomPadding.pointer,
+    ).integer;
+  }
+
+  static final _id_getEllipsisCount = StaticLayout._class.instanceMethodId(
+    r'getEllipsisCount',
+    r'(I)I',
+  );
+
+  static final _getEllipsisCount =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public int getEllipsisCount(int i)`
+  core$_.int getEllipsisCount(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getEllipsisCount(
+      _$$selfRef.nonNullPointer,
+      _id_getEllipsisCount.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getEllipsisStart = StaticLayout._class.instanceMethodId(
+    r'getEllipsisStart',
+    r'(I)I',
+  );
+
+  static final _getEllipsisStart =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public int getEllipsisStart(int i)`
+  core$_.int getEllipsisStart(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getEllipsisStart(
+      _$$selfRef.nonNullPointer,
+      _id_getEllipsisStart.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getLineContainsTab = StaticLayout._class.instanceMethodId(
+    r'getLineContainsTab',
+    r'(I)Z',
+  );
+
+  static final _getLineContainsTab =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public boolean getLineContainsTab(int i)`
+  core$_.bool getLineContainsTab(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineContainsTab(
+      _$$selfRef.nonNullPointer,
+      _id_getLineContainsTab.pointer,
+      i,
+    ).boolean;
+  }
+
+  static final _id_get$lineCount = StaticLayout._class.instanceMethodId(
+    r'getLineCount',
+    r'()I',
+  );
+
+  static final _get$lineCount =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public int getLineCount()`
+  core$_.int get lineCount {
+    final _$$selfRef = reference;
+    return _get$lineCount(
+      _$$selfRef.nonNullPointer,
+      _id_get$lineCount.pointer,
+    ).integer;
+  }
+
+  static final _id_getLineDescent = StaticLayout._class.instanceMethodId(
+    r'getLineDescent',
+    r'(I)I',
+  );
+
+  static final _getLineDescent =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public int getLineDescent(int i)`
+  core$_.int getLineDescent(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineDescent(
+      _$$selfRef.nonNullPointer,
+      _id_getLineDescent.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getLineDirections = StaticLayout._class.instanceMethodId(
+    r'getLineDirections',
+    r'(I)Landroid/text/Layout$Directions;',
+  );
+
+  static final _getLineDirections =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public final android.text.Layout$Directions getLineDirections(int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Directions? getLineDirections(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineDirections(
+      _$$selfRef.nonNullPointer,
+      _id_getLineDirections.pointer,
+      i,
+    ).object<Layout$Directions?>();
+  }
+
+  static final _id_getLineForVertical = StaticLayout._class.instanceMethodId(
+    r'getLineForVertical',
+    r'(I)I',
+  );
+
+  static final _getLineForVertical =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public int getLineForVertical(int i)`
+  core$_.int getLineForVertical(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineForVertical(
+      _$$selfRef.nonNullPointer,
+      _id_getLineForVertical.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getLineStart = StaticLayout._class.instanceMethodId(
+    r'getLineStart',
+    r'(I)I',
+  );
+
+  static final _getLineStart =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public int getLineStart(int i)`
+  core$_.int getLineStart(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineStart(
+      _$$selfRef.nonNullPointer,
+      _id_getLineStart.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getLineTop = StaticLayout._class.instanceMethodId(
+    r'getLineTop',
+    r'(I)I',
+  );
+
+  static final _getLineTop =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public int getLineTop(int i)`
+  core$_.int getLineTop(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineTop(
+      _$$selfRef.nonNullPointer,
+      _id_getLineTop.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getParagraphDirection = StaticLayout._class.instanceMethodId(
+    r'getParagraphDirection',
+    r'(I)I',
+  );
+
+  static final _getParagraphDirection =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public int getParagraphDirection(int i)`
+  core$_.int getParagraphDirection(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getParagraphDirection(
+      _$$selfRef.nonNullPointer,
+      _id_getParagraphDirection.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_get$topPadding = StaticLayout._class.instanceMethodId(
+    r'getTopPadding',
+    r'()I',
+  );
+
+  static final _get$topPadding =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public int getTopPadding()`
+  core$_.int get topPadding {
+    final _$$selfRef = reference;
+    return _get$topPadding(
+      _$$selfRef.nonNullPointer,
+      _id_get$topPadding.pointer,
+    ).integer;
+  }
+}
+
+final class $StaticLayout$Type$ extends jni$_.JType<StaticLayout> {
+  @jni$_.internal
+  const $StaticLayout$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/text/StaticLayout;';
+}
+
+/// from: `android.text.Layout$Alignment`
+extension type Layout$Alignment._(jni$_.JObject _$this) implements Enum {
+  static final _class = jni$_.JClass.forName(r'android/text/Layout$Alignment');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<Layout$Alignment> type = $Layout$Alignment$Type$();
+  static final _id_ALIGN_CENTER = _class.staticFieldId(
+    r'ALIGN_CENTER',
+    r'Landroid/text/Layout$Alignment;',
+  );
+
+  /// from: `static public final android.text.Layout$Alignment ALIGN_CENTER`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Layout$Alignment get ALIGN_CENTER =>
+      _id_ALIGN_CENTER.get(_class, Layout$Alignment.type) as Layout$Alignment;
+
+  static final _id_ALIGN_NORMAL = _class.staticFieldId(
+    r'ALIGN_NORMAL',
+    r'Landroid/text/Layout$Alignment;',
+  );
+
+  /// from: `static public final android.text.Layout$Alignment ALIGN_NORMAL`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Layout$Alignment get ALIGN_NORMAL =>
+      _id_ALIGN_NORMAL.get(_class, Layout$Alignment.type) as Layout$Alignment;
+
+  static final _id_ALIGN_OPPOSITE = _class.staticFieldId(
+    r'ALIGN_OPPOSITE',
+    r'Landroid/text/Layout$Alignment;',
+  );
+
+  /// from: `static public final android.text.Layout$Alignment ALIGN_OPPOSITE`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Layout$Alignment get ALIGN_OPPOSITE =>
+      _id_ALIGN_OPPOSITE.get(_class, Layout$Alignment.type) as Layout$Alignment;
+
+  static final _id_values = _class.staticMethodId(
+    r'values',
+    r'()[Landroid/text/Layout$Alignment;',
+  );
+
+  static final _values =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `static public android.text.Layout$Alignment[] values()`
+  /// The returned object must be released after use, by calling the [release] method.
+  static jni$_.JArray<Layout$Alignment?>? values() {
+    final _$$classRef = _class.reference;
+    return _values(
+      _$$classRef.pointer,
+      _id_values.pointer,
+    ).object<jni$_.JArray<Layout$Alignment?>?>();
+  }
+
+  static final _id_valueOf = _class.staticMethodId(
+    r'valueOf',
+    r'(Ljava/lang/String;)Landroid/text/Layout$Alignment;',
+  );
+
+  static final _valueOf =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public android.text.Layout$Alignment valueOf(java.lang.String string)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Layout$Alignment? valueOf(jni$_.JString? string) {
+    final _$$classRef = _class.reference;
+    final _$string = string?.reference ?? jni$_.jNullReference;
+    return _valueOf(
+      _$$classRef.pointer,
+      _id_valueOf.pointer,
+      _$string.pointer,
+    ).object<Layout$Alignment?>();
+  }
+}
+
+final class $Layout$Alignment$Type$ extends jni$_.JType<Layout$Alignment> {
+  @jni$_.internal
+  const $Layout$Alignment$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/text/Layout$Alignment;';
+}
+
+/// from: `android.text.Layout$Builder`
+extension type Layout$Builder._(jni$_.JObject _$this) implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(r'android/text/Layout$Builder');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<Layout$Builder> type = $Layout$Builder$Type$();
+  static final _id_new$ = _class.constructorId(
+    r'(Ljava/lang/CharSequence;IILandroid/text/TextPaint;I)V',
+  );
+
+  static final _new$ =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void <init>(java.lang.CharSequence charSequence, int i, int i1, android.text.TextPaint textPaint, int i2)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory Layout$Builder(
+    CharSequence? charSequence,
+    core$_.int i,
+    core$_.int i1,
+    TextPaint? textPaint,
+    core$_.int i2,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$charSequence = charSequence?.reference ?? jni$_.jNullReference;
+    final _$textPaint = textPaint?.reference ?? jni$_.jNullReference;
+    return _new$(
+      _$$classRef.pointer,
+      _id_new$.pointer,
+      _$charSequence.pointer,
+      i,
+      i1,
+      _$textPaint.pointer,
+      i2,
+    ).object<Layout$Builder>();
+  }
+}
+
+extension Layout$Builder$$Methods on Layout$Builder {
+  static final _id_build = Layout$Builder._class.instanceMethodId(
+    r'build',
+    r'()Landroid/text/Layout;',
+  );
+
+  static final _build =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public android.text.Layout build()`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout? build() {
+    final _$$selfRef = reference;
+    return _build(
+      _$$selfRef.nonNullPointer,
+      _id_build.pointer,
+    ).object<Layout?>();
+  }
+
+  static final _id_setAlignment = Layout$Builder._class.instanceMethodId(
+    r'setAlignment',
+    r'(Landroid/text/Layout$Alignment;)Landroid/text/Layout$Builder;',
+  );
+
+  static final _setAlignment =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.text.Layout$Builder setAlignment(android.text.Layout$Alignment alignment)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Builder? setAlignment(Layout$Alignment? alignment) {
+    final _$$selfRef = reference;
+    final _$alignment = alignment?.reference ?? jni$_.jNullReference;
+    return _setAlignment(
+      _$$selfRef.nonNullPointer,
+      _id_setAlignment.pointer,
+      _$alignment.pointer,
+    ).object<Layout$Builder?>();
+  }
+
+  static final _id_setBreakStrategy = Layout$Builder._class.instanceMethodId(
+    r'setBreakStrategy',
+    r'(I)Landroid/text/Layout$Builder;',
+  );
+
+  static final _setBreakStrategy =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.text.Layout$Builder setBreakStrategy(int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Builder? setBreakStrategy(core$_.int i) {
+    final _$$selfRef = reference;
+    return _setBreakStrategy(
+      _$$selfRef.nonNullPointer,
+      _id_setBreakStrategy.pointer,
+      i,
+    ).object<Layout$Builder?>();
+  }
+
+  static final _id_setEllipsize = Layout$Builder._class.instanceMethodId(
+    r'setEllipsize',
+    r'(Landroid/text/TextUtils$TruncateAt;)Landroid/text/Layout$Builder;',
+  );
+
+  static final _setEllipsize =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.text.Layout$Builder setEllipsize(android.text.TextUtils$TruncateAt truncateAt)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Builder? setEllipsize(TextUtils$$TruncateAt? truncateAt) {
+    final _$$selfRef = reference;
+    final _$truncateAt = truncateAt?.reference ?? jni$_.jNullReference;
+    return _setEllipsize(
+      _$$selfRef.nonNullPointer,
+      _id_setEllipsize.pointer,
+      _$truncateAt.pointer,
+    ).object<Layout$Builder?>();
+  }
+
+  static final _id_setEllipsizedWidth = Layout$Builder._class.instanceMethodId(
+    r'setEllipsizedWidth',
+    r'(I)Landroid/text/Layout$Builder;',
+  );
+
+  static final _setEllipsizedWidth =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.text.Layout$Builder setEllipsizedWidth(int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Builder? setEllipsizedWidth(core$_.int i) {
+    final _$$selfRef = reference;
+    return _setEllipsizedWidth(
+      _$$selfRef.nonNullPointer,
+      _id_setEllipsizedWidth.pointer,
+      i,
+    ).object<Layout$Builder?>();
+  }
+
+  static final _id_setFallbackLineSpacingEnabled = Layout$Builder._class
+      .instanceMethodId(
+        r'setFallbackLineSpacingEnabled',
+        r'(Z)Landroid/text/Layout$Builder;',
+      );
+
+  static final _setFallbackLineSpacingEnabled =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.text.Layout$Builder setFallbackLineSpacingEnabled(boolean z)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Builder? setFallbackLineSpacingEnabled(core$_.bool z) {
+    final _$$selfRef = reference;
+    return _setFallbackLineSpacingEnabled(
+      _$$selfRef.nonNullPointer,
+      _id_setFallbackLineSpacingEnabled.pointer,
+      z ? 1 : 0,
+    ).object<Layout$Builder?>();
+  }
+
+  static final _id_setFontPaddingIncluded = Layout$Builder._class
+      .instanceMethodId(
+        r'setFontPaddingIncluded',
+        r'(Z)Landroid/text/Layout$Builder;',
+      );
+
+  static final _setFontPaddingIncluded =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.text.Layout$Builder setFontPaddingIncluded(boolean z)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Builder? setFontPaddingIncluded(core$_.bool z) {
+    final _$$selfRef = reference;
+    return _setFontPaddingIncluded(
+      _$$selfRef.nonNullPointer,
+      _id_setFontPaddingIncluded.pointer,
+      z ? 1 : 0,
+    ).object<Layout$Builder?>();
+  }
+
+  static final _id_setHyphenationFrequency = Layout$Builder._class
+      .instanceMethodId(
+        r'setHyphenationFrequency',
+        r'(I)Landroid/text/Layout$Builder;',
+      );
+
+  static final _setHyphenationFrequency =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.text.Layout$Builder setHyphenationFrequency(int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Builder? setHyphenationFrequency(core$_.int i) {
+    final _$$selfRef = reference;
+    return _setHyphenationFrequency(
+      _$$selfRef.nonNullPointer,
+      _id_setHyphenationFrequency.pointer,
+      i,
+    ).object<Layout$Builder?>();
+  }
+
+  static final _id_setJustificationMode = Layout$Builder._class
+      .instanceMethodId(
+        r'setJustificationMode',
+        r'(I)Landroid/text/Layout$Builder;',
+      );
+
+  static final _setJustificationMode =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.text.Layout$Builder setJustificationMode(int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Builder? setJustificationMode(core$_.int i) {
+    final _$$selfRef = reference;
+    return _setJustificationMode(
+      _$$selfRef.nonNullPointer,
+      _id_setJustificationMode.pointer,
+      i,
+    ).object<Layout$Builder?>();
+  }
+
+  static final _id_setLeftIndents = Layout$Builder._class.instanceMethodId(
+    r'setLeftIndents',
+    r'([I)Landroid/text/Layout$Builder;',
+  );
+
+  static final _setLeftIndents =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.text.Layout$Builder setLeftIndents(int[] is)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Builder? setLeftIndents(jni$_.JIntArray? is$) {
+    final _$$selfRef = reference;
+    final _$is$ = is$?.reference ?? jni$_.jNullReference;
+    return _setLeftIndents(
+      _$$selfRef.nonNullPointer,
+      _id_setLeftIndents.pointer,
+      _$is$.pointer,
+    ).object<Layout$Builder?>();
+  }
+
+  static final _id_setLineBreakConfig = Layout$Builder._class.instanceMethodId(
+    r'setLineBreakConfig',
+    r'(Landroid/graphics/text/LineBreakConfig;)Landroid/text/Layout$Builder;',
+  );
+
+  static final _setLineBreakConfig =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.text.Layout$Builder setLineBreakConfig(android.graphics.text.LineBreakConfig lineBreakConfig)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Builder? setLineBreakConfig(LineBreakConfig? lineBreakConfig) {
+    final _$$selfRef = reference;
+    final _$lineBreakConfig =
+        lineBreakConfig?.reference ?? jni$_.jNullReference;
+    return _setLineBreakConfig(
+      _$$selfRef.nonNullPointer,
+      _id_setLineBreakConfig.pointer,
+      _$lineBreakConfig.pointer,
+    ).object<Layout$Builder?>();
+  }
+
+  static final _id_setLineSpacingAmount = Layout$Builder._class
+      .instanceMethodId(
+        r'setLineSpacingAmount',
+        r'(F)Landroid/text/Layout$Builder;',
+      );
+
+  static final _setLineSpacingAmount =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public android.text.Layout$Builder setLineSpacingAmount(float f)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Builder? setLineSpacingAmount(core$_.double f) {
+    final _$$selfRef = reference;
+    return _setLineSpacingAmount(
+      _$$selfRef.nonNullPointer,
+      _id_setLineSpacingAmount.pointer,
+      f,
+    ).object<Layout$Builder?>();
+  }
+
+  static final _id_setLineSpacingMultiplier = Layout$Builder._class
+      .instanceMethodId(
+        r'setLineSpacingMultiplier',
+        r'(F)Landroid/text/Layout$Builder;',
+      );
+
+  static final _setLineSpacingMultiplier =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public android.text.Layout$Builder setLineSpacingMultiplier(float f)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Builder? setLineSpacingMultiplier(core$_.double f) {
+    final _$$selfRef = reference;
+    return _setLineSpacingMultiplier(
+      _$$selfRef.nonNullPointer,
+      _id_setLineSpacingMultiplier.pointer,
+      f,
+    ).object<Layout$Builder?>();
+  }
+
+  static final _id_setMaxLines = Layout$Builder._class.instanceMethodId(
+    r'setMaxLines',
+    r'(I)Landroid/text/Layout$Builder;',
+  );
+
+  static final _setMaxLines =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.text.Layout$Builder setMaxLines(int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Builder? setMaxLines(core$_.int i) {
+    final _$$selfRef = reference;
+    return _setMaxLines(
+      _$$selfRef.nonNullPointer,
+      _id_setMaxLines.pointer,
+      i,
+    ).object<Layout$Builder?>();
+  }
+
+  static final _id_setMinimumFontMetrics = Layout$Builder._class
+      .instanceMethodId(
+        r'setMinimumFontMetrics',
+        r'(Landroid/graphics/Paint$FontMetrics;)Landroid/text/Layout$Builder;',
+      );
+
+  static final _setMinimumFontMetrics =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.text.Layout$Builder setMinimumFontMetrics(android.graphics.Paint$FontMetrics fontMetrics)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Builder? setMinimumFontMetrics(Paint$FontMetrics? fontMetrics) {
+    final _$$selfRef = reference;
+    final _$fontMetrics = fontMetrics?.reference ?? jni$_.jNullReference;
+    return _setMinimumFontMetrics(
+      _$$selfRef.nonNullPointer,
+      _id_setMinimumFontMetrics.pointer,
+      _$fontMetrics.pointer,
+    ).object<Layout$Builder?>();
+  }
+
+  static final _id_setRightIndents = Layout$Builder._class.instanceMethodId(
+    r'setRightIndents',
+    r'([I)Landroid/text/Layout$Builder;',
+  );
+
+  static final _setRightIndents =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.text.Layout$Builder setRightIndents(int[] is)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Builder? setRightIndents(jni$_.JIntArray? is$) {
+    final _$$selfRef = reference;
+    final _$is$ = is$?.reference ?? jni$_.jNullReference;
+    return _setRightIndents(
+      _$$selfRef.nonNullPointer,
+      _id_setRightIndents.pointer,
+      _$is$.pointer,
+    ).object<Layout$Builder?>();
+  }
+
+  static final _id_setShiftDrawingOffsetForStartOverhang = Layout$Builder._class
+      .instanceMethodId(
+        r'setShiftDrawingOffsetForStartOverhang',
+        r'(Z)Landroid/text/Layout$Builder;',
+      );
+
+  static final _setShiftDrawingOffsetForStartOverhang =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.text.Layout$Builder setShiftDrawingOffsetForStartOverhang(boolean z)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Builder? setShiftDrawingOffsetForStartOverhang(core$_.bool z) {
+    final _$$selfRef = reference;
+    return _setShiftDrawingOffsetForStartOverhang(
+      _$$selfRef.nonNullPointer,
+      _id_setShiftDrawingOffsetForStartOverhang.pointer,
+      z ? 1 : 0,
+    ).object<Layout$Builder?>();
+  }
+
+  static final _id_setTextDirectionHeuristic = Layout$Builder._class
+      .instanceMethodId(
+        r'setTextDirectionHeuristic',
+        r'(Landroid/text/TextDirectionHeuristic;)Landroid/text/Layout$Builder;',
+      );
+
+  static final _setTextDirectionHeuristic =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.text.Layout$Builder setTextDirectionHeuristic(android.text.TextDirectionHeuristic textDirectionHeuristic)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Builder? setTextDirectionHeuristic(
+    TextDirectionHeuristic? textDirectionHeuristic,
+  ) {
+    final _$$selfRef = reference;
+    final _$textDirectionHeuristic =
+        textDirectionHeuristic?.reference ?? jni$_.jNullReference;
+    return _setTextDirectionHeuristic(
+      _$$selfRef.nonNullPointer,
+      _id_setTextDirectionHeuristic.pointer,
+      _$textDirectionHeuristic.pointer,
+    ).object<Layout$Builder?>();
+  }
+
+  static final _id_setUseBoundsForWidth = Layout$Builder._class
+      .instanceMethodId(
+        r'setUseBoundsForWidth',
+        r'(Z)Landroid/text/Layout$Builder;',
+      );
+
+  static final _setUseBoundsForWidth =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public android.text.Layout$Builder setUseBoundsForWidth(boolean z)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Builder? setUseBoundsForWidth(core$_.bool z) {
+    final _$$selfRef = reference;
+    return _setUseBoundsForWidth(
+      _$$selfRef.nonNullPointer,
+      _id_setUseBoundsForWidth.pointer,
+      z ? 1 : 0,
+    ).object<Layout$Builder?>();
+  }
+}
+
+final class $Layout$Builder$Type$ extends jni$_.JType<Layout$Builder> {
+  @jni$_.internal
+  const $Layout$Builder$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/text/Layout$Builder;';
+}
+
+/// from: `android.text.Layout$Directions`
+extension type Layout$Directions._(jni$_.JObject _$this)
+    implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(r'android/text/Layout$Directions');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<Layout$Directions> type = $Layout$Directions$Type$();
+}
+
+final class $Layout$Directions$Type$ extends jni$_.JType<Layout$Directions> {
+  @jni$_.internal
+  const $Layout$Directions$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/text/Layout$Directions;';
+}
+
+/// from: `android.text.Layout$TextInclusionStrategy`
+extension type Layout$TextInclusionStrategy._(jni$_.JObject _$this)
+    implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(
+    r'android/text/Layout$TextInclusionStrategy',
+  );
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<Layout$TextInclusionStrategy> type =
+      $Layout$TextInclusionStrategy$Type$();
+
+  /// Maps a specific port to the implemented interface.
+  static final core$_.Map<core$_.int, $Layout$TextInclusionStrategy> _$impls =
+      {};
+  static jni$_.JObjectPtr _$invoke(
+    core$_.int port,
+    jni$_.JObjectPtr descriptor,
+    jni$_.JObjectPtr args,
+  ) {
+    return _$invokeMethod(
+      port,
+      jni$_.MethodInvocation.fromAddresses(0, descriptor.address, args.address),
+    );
+  }
+
+  static final jni$_.Pointer<
+    jni$_.NativeFunction<
+      jni$_.JObjectPtr Function(jni$_.Int64, jni$_.JObjectPtr, jni$_.JObjectPtr)
+    >
+  >
+  _$invokePointer = jni$_.Pointer.fromFunction(_$invoke);
+
+  static jni$_.Pointer<jni$_.Void> _$invokeMethod(
+    core$_.int $p,
+    jni$_.MethodInvocation $i,
+  ) {
+    try {
+      final $d = $i.methodDescriptor.toDartString(releaseOriginal: true);
+      final $a = $i.args;
+      if ($d ==
+          r'isSegmentInside(Landroid/graphics/RectF;Landroid/graphics/RectF;)Z') {
+        final $r = _$impls[$p]!.isSegmentInside(
+          ($a![0] as RectF?),
+          ($a![1] as RectF?),
+        );
+        return $r.toJBoolean().reference.toPointer();
+      }
+    } catch (e) {
+      return jni$_.ProtectedJniExtensions.newDartException(e);
+    }
+    return jni$_.nullptr;
+  }
+
+  static void implementIn(
+    jni$_.JImplementer implementer,
+    $Layout$TextInclusionStrategy $impl,
+  ) {
+    late final jni$_.RawReceivePort $p;
+    $p = jni$_.RawReceivePort(($m) {
+      if ($m == null) {
+        _$impls.remove($p.sendPort.nativePort);
+        $p.close();
+        return;
+      }
+      final $i = jni$_.MethodInvocation.fromMessage($m);
+      final $r = _$invokeMethod($p.sendPort.nativePort, $i);
+      $i.args?.release();
+      jni$_.ProtectedJniExtensions.returnResult($i.result, $r);
+    });
+    implementer.add(
+      r'android.text.Layout$TextInclusionStrategy',
+      $p,
+      _$invokePointer,
+      [],
+    );
+    final $a = $p.sendPort.nativePort;
+    _$impls[$a] = $impl;
+  }
+
+  factory Layout$TextInclusionStrategy.implement(
+    $Layout$TextInclusionStrategy $impl,
+  ) {
+    final $i = jni$_.JImplementer();
+    implementIn($i, $impl);
+    return $i.implement<Layout$TextInclusionStrategy>();
+  }
+}
+
+extension Layout$TextInclusionStrategy$$Methods
+    on Layout$TextInclusionStrategy {
+  static final _id_isSegmentInside = Layout$TextInclusionStrategy._class
+      .instanceMethodId(
+        r'isSegmentInside',
+        r'(Landroid/graphics/RectF;Landroid/graphics/RectF;)Z',
+      );
+
+  static final _isSegmentInside =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public abstract boolean isSegmentInside(android.graphics.RectF rectF, android.graphics.RectF rectF1)`
+  core$_.bool isSegmentInside(RectF? rectF, RectF? rectF1) {
+    final _$$selfRef = reference;
+    final _$rectF = rectF?.reference ?? jni$_.jNullReference;
+    final _$rectF1 = rectF1?.reference ?? jni$_.jNullReference;
+    return _isSegmentInside(
+      _$$selfRef.nonNullPointer,
+      _id_isSegmentInside.pointer,
+      _$rectF.pointer,
+      _$rectF1.pointer,
+    ).boolean;
+  }
+}
+
+abstract base mixin class $Layout$TextInclusionStrategy {
+  factory $Layout$TextInclusionStrategy({
+    required core$_.bool Function(RectF? rectF, RectF? rectF1) isSegmentInside,
+  }) = _$Layout$TextInclusionStrategy;
+
+  core$_.bool isSegmentInside(RectF? rectF, RectF? rectF1);
+}
+
+final class _$Layout$TextInclusionStrategy with $Layout$TextInclusionStrategy {
+  _$Layout$TextInclusionStrategy({
+    required core$_.bool Function(RectF? rectF, RectF? rectF1) isSegmentInside,
+  }) : _isSegmentInside = isSegmentInside;
+
+  final core$_.bool Function(RectF? rectF, RectF? rectF1) _isSegmentInside;
+
+  core$_.bool isSegmentInside(RectF? rectF, RectF? rectF1) {
+    return _isSegmentInside(rectF, rectF1);
+  }
+}
+
+final class $Layout$TextInclusionStrategy$Type$
+    extends jni$_.JType<Layout$TextInclusionStrategy> {
+  @jni$_.internal
+  const $Layout$TextInclusionStrategy$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/text/Layout$TextInclusionStrategy;';
+}
+
+/// from: `android.text.Layout`
+extension type Layout._(jni$_.JObject _$this) implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(r'android/text/Layout');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<Layout> type = $Layout$Type$();
+
+  /// from: `static public final int BREAK_STRATEGY_BALANCED`
+  static const BREAK_STRATEGY_BALANCED = 2;
+
+  /// from: `static public final int BREAK_STRATEGY_HIGH_QUALITY`
+  static const BREAK_STRATEGY_HIGH_QUALITY = 1;
+
+  /// from: `static public final int BREAK_STRATEGY_SIMPLE`
+  static const BREAK_STRATEGY_SIMPLE = 0;
+
+  /// from: `static public final float DEFAULT_LINESPACING_ADDITION`
+  static const DEFAULT_LINESPACING_ADDITION = 0.0;
+
+  /// from: `static public final float DEFAULT_LINESPACING_MULTIPLIER`
+  static const DEFAULT_LINESPACING_MULTIPLIER = 1.0;
+
+  /// from: `static public final int DIR_LEFT_TO_RIGHT`
+  static const DIR_LEFT_TO_RIGHT = 1;
+
+  /// from: `static public final int DIR_RIGHT_TO_LEFT`
+  static const DIR_RIGHT_TO_LEFT = -1;
+
+  /// from: `static public final int HYPHENATION_FREQUENCY_FULL`
+  static const HYPHENATION_FREQUENCY_FULL = 2;
+
+  /// from: `static public final int HYPHENATION_FREQUENCY_FULL_FAST`
+  static const HYPHENATION_FREQUENCY_FULL_FAST = 4;
+
+  /// from: `static public final int HYPHENATION_FREQUENCY_NONE`
+  static const HYPHENATION_FREQUENCY_NONE = 0;
+
+  /// from: `static public final int HYPHENATION_FREQUENCY_NORMAL`
+  static const HYPHENATION_FREQUENCY_NORMAL = 1;
+
+  /// from: `static public final int HYPHENATION_FREQUENCY_NORMAL_FAST`
+  static const HYPHENATION_FREQUENCY_NORMAL_FAST = 3;
+  static final _id_INCLUSION_STRATEGY_ANY_OVERLAP = _class.staticFieldId(
+    r'INCLUSION_STRATEGY_ANY_OVERLAP',
+    r'Landroid/text/Layout$TextInclusionStrategy;',
+  );
+
+  /// from: `static public final android.text.Layout$TextInclusionStrategy INCLUSION_STRATEGY_ANY_OVERLAP`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Layout$TextInclusionStrategy? get INCLUSION_STRATEGY_ANY_OVERLAP =>
+      _id_INCLUSION_STRATEGY_ANY_OVERLAP.getNullable(
+            _class,
+            Layout$TextInclusionStrategy.type,
+          )
+          as Layout$TextInclusionStrategy?;
+
+  static final _id_INCLUSION_STRATEGY_CONTAINS_ALL = _class.staticFieldId(
+    r'INCLUSION_STRATEGY_CONTAINS_ALL',
+    r'Landroid/text/Layout$TextInclusionStrategy;',
+  );
+
+  /// from: `static public final android.text.Layout$TextInclusionStrategy INCLUSION_STRATEGY_CONTAINS_ALL`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Layout$TextInclusionStrategy? get INCLUSION_STRATEGY_CONTAINS_ALL =>
+      _id_INCLUSION_STRATEGY_CONTAINS_ALL.getNullable(
+            _class,
+            Layout$TextInclusionStrategy.type,
+          )
+          as Layout$TextInclusionStrategy?;
+
+  static final _id_INCLUSION_STRATEGY_CONTAINS_CENTER = _class.staticFieldId(
+    r'INCLUSION_STRATEGY_CONTAINS_CENTER',
+    r'Landroid/text/Layout$TextInclusionStrategy;',
+  );
+
+  /// from: `static public final android.text.Layout$TextInclusionStrategy INCLUSION_STRATEGY_CONTAINS_CENTER`
+  /// The returned object must be released after use, by calling the [release] method.
+  static Layout$TextInclusionStrategy? get INCLUSION_STRATEGY_CONTAINS_CENTER =>
+      _id_INCLUSION_STRATEGY_CONTAINS_CENTER.getNullable(
+            _class,
+            Layout$TextInclusionStrategy.type,
+          )
+          as Layout$TextInclusionStrategy?;
+
+  /// from: `static public final int JUSTIFICATION_MODE_INTER_CHARACTER`
+  static const JUSTIFICATION_MODE_INTER_CHARACTER = 2;
+
+  /// from: `static public final int JUSTIFICATION_MODE_INTER_WORD`
+  static const JUSTIFICATION_MODE_INTER_WORD = 1;
+
+  /// from: `static public final int JUSTIFICATION_MODE_NONE`
+  static const JUSTIFICATION_MODE_NONE = 0;
+  static final _id_getDesiredWidth = _class.staticMethodId(
+    r'getDesiredWidth',
+    r'(Ljava/lang/CharSequence;Landroid/text/TextPaint;)F',
+  );
+
+  static final _getDesiredWidth =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallStaticFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public float getDesiredWidth(java.lang.CharSequence charSequence, android.text.TextPaint textPaint)`
+  static core$_.double getDesiredWidth(
+    CharSequence? charSequence,
+    TextPaint? textPaint,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$charSequence = charSequence?.reference ?? jni$_.jNullReference;
+    final _$textPaint = textPaint?.reference ?? jni$_.jNullReference;
+    return _getDesiredWidth(
+      _$$classRef.pointer,
+      _id_getDesiredWidth.pointer,
+      _$charSequence.pointer,
+      _$textPaint.pointer,
+    ).float;
+  }
+
+  static final _id_getDesiredWidth$1 = _class.staticMethodId(
+    r'getDesiredWidth',
+    r'(Ljava/lang/CharSequence;IILandroid/text/TextPaint;)F',
+  );
+
+  static final _getDesiredWidth$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public float getDesiredWidth(java.lang.CharSequence charSequence, int i, int i1, android.text.TextPaint textPaint)`
+  static core$_.double getDesiredWidth$1(
+    CharSequence? charSequence,
+    core$_.int i,
+    core$_.int i1,
+    TextPaint? textPaint,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$charSequence = charSequence?.reference ?? jni$_.jNullReference;
+    final _$textPaint = textPaint?.reference ?? jni$_.jNullReference;
+    return _getDesiredWidth$1(
+      _$$classRef.pointer,
+      _id_getDesiredWidth$1.pointer,
+      _$charSequence.pointer,
+      i,
+      i1,
+      _$textPaint.pointer,
+    ).float;
+  }
+}
+
+extension Layout$$Methods on Layout {
+  static final _id_computeDrawingBoundingBox = Layout._class.instanceMethodId(
+    r'computeDrawingBoundingBox',
+    r'()Landroid/graphics/RectF;',
+  );
+
+  static final _computeDrawingBoundingBox =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public android.graphics.RectF computeDrawingBoundingBox()`
+  /// The returned object must be released after use, by calling the [release] method.
+  RectF? computeDrawingBoundingBox() {
+    final _$$selfRef = reference;
+    return _computeDrawingBoundingBox(
+      _$$selfRef.nonNullPointer,
+      _id_computeDrawingBoundingBox.pointer,
+    ).object<RectF?>();
+  }
+
+  static final _id_draw = Layout._class.instanceMethodId(
+    r'draw',
+    r'(Landroid/graphics/Canvas;)V',
+  );
+
+  static final _draw =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void draw(android.graphics.Canvas canvas)`
+  void draw(Canvas? canvas) {
+    final _$$selfRef = reference;
+    final _$canvas = canvas?.reference ?? jni$_.jNullReference;
+    _draw(
+      _$$selfRef.nonNullPointer,
+      _id_draw.pointer,
+      _$canvas.pointer,
+    ).check();
+  }
+
+  static final _id_draw$1 = Layout._class.instanceMethodId(
+    r'draw',
+    r'(Landroid/graphics/Canvas;Landroid/graphics/Path;Landroid/graphics/Paint;I)V',
+  );
+
+  static final _draw$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void draw(android.graphics.Canvas canvas, android.graphics.Path path, android.graphics.Paint paint, int i)`
+  void draw$1(Canvas? canvas, Path? path, Paint? paint, core$_.int i) {
+    final _$$selfRef = reference;
+    final _$canvas = canvas?.reference ?? jni$_.jNullReference;
+    final _$path = path?.reference ?? jni$_.jNullReference;
+    final _$paint = paint?.reference ?? jni$_.jNullReference;
+    _draw$1(
+      _$$selfRef.nonNullPointer,
+      _id_draw$1.pointer,
+      _$canvas.pointer,
+      _$path.pointer,
+      _$paint.pointer,
+      i,
+    ).check();
+  }
+
+  static final _id_draw$2 = Layout._class.instanceMethodId(
+    r'draw',
+    r'(Landroid/graphics/Canvas;Ljava/util/List;Ljava/util/List;Landroid/graphics/Path;Landroid/graphics/Paint;I)V',
+  );
+
+  static final _draw$2 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void draw(android.graphics.Canvas canvas, java.util.List<android.graphics.Path> list, java.util.List<android.graphics.Paint> list1, android.graphics.Path path, android.graphics.Paint paint, int i)`
+  void draw$2(
+    Canvas? canvas,
+    jni$_.JList<Path?>? list,
+    jni$_.JList<Paint?>? list1,
+    Path? path,
+    Paint? paint,
+    core$_.int i,
+  ) {
+    final _$$selfRef = reference;
+    final _$canvas = canvas?.reference ?? jni$_.jNullReference;
+    final _$list = list?.reference ?? jni$_.jNullReference;
+    final _$list1 = list1?.reference ?? jni$_.jNullReference;
+    final _$path = path?.reference ?? jni$_.jNullReference;
+    final _$paint = paint?.reference ?? jni$_.jNullReference;
+    _draw$2(
+      _$$selfRef.nonNullPointer,
+      _id_draw$2.pointer,
+      _$canvas.pointer,
+      _$list.pointer,
+      _$list1.pointer,
+      _$path.pointer,
+      _$paint.pointer,
+      i,
+    ).check();
+  }
+
+  static final _id_drawBackground = Layout._class.instanceMethodId(
+    r'drawBackground',
+    r'(Landroid/graphics/Canvas;)V',
+  );
+
+  static final _drawBackground =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void drawBackground(android.graphics.Canvas canvas)`
+  void drawBackground(Canvas? canvas) {
+    final _$$selfRef = reference;
+    final _$canvas = canvas?.reference ?? jni$_.jNullReference;
+    _drawBackground(
+      _$$selfRef.nonNullPointer,
+      _id_drawBackground.pointer,
+      _$canvas.pointer,
+    ).check();
+  }
+
+  static final _id_drawText = Layout._class.instanceMethodId(
+    r'drawText',
+    r'(Landroid/graphics/Canvas;)V',
+  );
+
+  static final _drawText =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void drawText(android.graphics.Canvas canvas)`
+  void drawText(Canvas? canvas) {
+    final _$$selfRef = reference;
+    final _$canvas = canvas?.reference ?? jni$_.jNullReference;
+    _drawText(
+      _$$selfRef.nonNullPointer,
+      _id_drawText.pointer,
+      _$canvas.pointer,
+    ).check();
+  }
+
+  static final _id_fillCharacterBounds = Layout._class.instanceMethodId(
+    r'fillCharacterBounds',
+    r'(II[FI)V',
+  );
+
+  static final _fillCharacterBounds =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Int32,
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Int32,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void fillCharacterBounds(int i, int i1, float[] fs, int i2)`
+  void fillCharacterBounds(
+    core$_.int i,
+    core$_.int i1,
+    jni$_.JFloatArray? fs,
+    core$_.int i2,
+  ) {
+    final _$$selfRef = reference;
+    final _$fs = fs?.reference ?? jni$_.jNullReference;
+    _fillCharacterBounds(
+      _$$selfRef.nonNullPointer,
+      _id_fillCharacterBounds.pointer,
+      i,
+      i1,
+      _$fs.pointer,
+      i2,
+    ).check();
+  }
+
+  static final _id_get$alignment = Layout._class.instanceMethodId(
+    r'getAlignment',
+    r'()Landroid/text/Layout$Alignment;',
+  );
+
+  static final _get$alignment =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final android.text.Layout$Alignment getAlignment()`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Alignment? get alignment {
+    final _$$selfRef = reference;
+    return _get$alignment(
+      _$$selfRef.nonNullPointer,
+      _id_get$alignment.pointer,
+    ).object<Layout$Alignment?>();
+  }
+
+  static final _id_get$bottomPadding = Layout._class.instanceMethodId(
+    r'getBottomPadding',
+    r'()I',
+  );
+
+  static final _get$bottomPadding =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public abstract int getBottomPadding()`
+  core$_.int get bottomPadding {
+    final _$$selfRef = reference;
+    return _get$bottomPadding(
+      _$$selfRef.nonNullPointer,
+      _id_get$bottomPadding.pointer,
+    ).integer;
+  }
+
+  static final _id_get$breakStrategy = Layout._class.instanceMethodId(
+    r'getBreakStrategy',
+    r'()I',
+  );
+
+  static final _get$breakStrategy =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final int getBreakStrategy()`
+  core$_.int get breakStrategy {
+    final _$$selfRef = reference;
+    return _get$breakStrategy(
+      _$$selfRef.nonNullPointer,
+      _id_get$breakStrategy.pointer,
+    ).integer;
+  }
+
+  static final _id_getCursorPath = Layout._class.instanceMethodId(
+    r'getCursorPath',
+    r'(ILandroid/graphics/Path;Ljava/lang/CharSequence;)V',
+  );
+
+  static final _getCursorPath =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void getCursorPath(int i, android.graphics.Path path, java.lang.CharSequence charSequence)`
+  void getCursorPath(core$_.int i, Path? path, CharSequence? charSequence) {
+    final _$$selfRef = reference;
+    final _$path = path?.reference ?? jni$_.jNullReference;
+    final _$charSequence = charSequence?.reference ?? jni$_.jNullReference;
+    _getCursorPath(
+      _$$selfRef.nonNullPointer,
+      _id_getCursorPath.pointer,
+      i,
+      _$path.pointer,
+      _$charSequence.pointer,
+    ).check();
+  }
+
+  static final _id_getEllipsisCount = Layout._class.instanceMethodId(
+    r'getEllipsisCount',
+    r'(I)I',
+  );
+
+  static final _getEllipsisCount =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public abstract int getEllipsisCount(int i)`
+  core$_.int getEllipsisCount(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getEllipsisCount(
+      _$$selfRef.nonNullPointer,
+      _id_getEllipsisCount.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getEllipsisStart = Layout._class.instanceMethodId(
+    r'getEllipsisStart',
+    r'(I)I',
+  );
+
+  static final _getEllipsisStart =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public abstract int getEllipsisStart(int i)`
+  core$_.int getEllipsisStart(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getEllipsisStart(
+      _$$selfRef.nonNullPointer,
+      _id_getEllipsisStart.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_get$ellipsize = Layout._class.instanceMethodId(
+    r'getEllipsize',
+    r'()Landroid/text/TextUtils$TruncateAt;',
+  );
+
+  static final _get$ellipsize =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final android.text.TextUtils$TruncateAt getEllipsize()`
+  /// The returned object must be released after use, by calling the [release] method.
+  TextUtils$$TruncateAt? get ellipsize {
+    final _$$selfRef = reference;
+    return _get$ellipsize(
+      _$$selfRef.nonNullPointer,
+      _id_get$ellipsize.pointer,
+    ).object<TextUtils$$TruncateAt?>();
+  }
+
+  static final _id_get$ellipsizedWidth = Layout._class.instanceMethodId(
+    r'getEllipsizedWidth',
+    r'()I',
+  );
+
+  static final _get$ellipsizedWidth =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public int getEllipsizedWidth()`
+  core$_.int get ellipsizedWidth {
+    final _$$selfRef = reference;
+    return _get$ellipsizedWidth(
+      _$$selfRef.nonNullPointer,
+      _id_get$ellipsizedWidth.pointer,
+    ).integer;
+  }
+
+  static final _id_get$height = Layout._class.instanceMethodId(
+    r'getHeight',
+    r'()I',
+  );
+
+  static final _get$height =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public int getHeight()`
+  core$_.int get height {
+    final _$$selfRef = reference;
+    return _get$height(
+      _$$selfRef.nonNullPointer,
+      _id_get$height.pointer,
+    ).integer;
+  }
+
+  static final _id_get$hyphenationFrequency = Layout._class.instanceMethodId(
+    r'getHyphenationFrequency',
+    r'()I',
+  );
+
+  static final _get$hyphenationFrequency =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final int getHyphenationFrequency()`
+  core$_.int get hyphenationFrequency {
+    final _$$selfRef = reference;
+    return _get$hyphenationFrequency(
+      _$$selfRef.nonNullPointer,
+      _id_get$hyphenationFrequency.pointer,
+    ).integer;
+  }
+
+  static final _id_get$justificationMode = Layout._class.instanceMethodId(
+    r'getJustificationMode',
+    r'()I',
+  );
+
+  static final _get$justificationMode =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final int getJustificationMode()`
+  core$_.int get justificationMode {
+    final _$$selfRef = reference;
+    return _get$justificationMode(
+      _$$selfRef.nonNullPointer,
+      _id_get$justificationMode.pointer,
+    ).integer;
+  }
+
+  static final _id_get$leftIndents = Layout._class.instanceMethodId(
+    r'getLeftIndents',
+    r'()[I',
+  );
+
+  static final _get$leftIndents =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final int[] getLeftIndents()`
+  /// The returned object must be released after use, by calling the [release] method.
+  jni$_.JIntArray? get leftIndents {
+    final _$$selfRef = reference;
+    return _get$leftIndents(
+      _$$selfRef.nonNullPointer,
+      _id_get$leftIndents.pointer,
+    ).object<jni$_.JIntArray?>();
+  }
+
+  static final _id_getLineAscent = Layout._class.instanceMethodId(
+    r'getLineAscent',
+    r'(I)I',
+  );
+
+  static final _getLineAscent =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public final int getLineAscent(int i)`
+  core$_.int getLineAscent(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineAscent(
+      _$$selfRef.nonNullPointer,
+      _id_getLineAscent.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getLineBaseline = Layout._class.instanceMethodId(
+    r'getLineBaseline',
+    r'(I)I',
+  );
+
+  static final _getLineBaseline =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public final int getLineBaseline(int i)`
+  core$_.int getLineBaseline(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineBaseline(
+      _$$selfRef.nonNullPointer,
+      _id_getLineBaseline.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getLineBottom = Layout._class.instanceMethodId(
+    r'getLineBottom',
+    r'(I)I',
+  );
+
+  static final _getLineBottom =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public final int getLineBottom(int i)`
+  core$_.int getLineBottom(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineBottom(
+      _$$selfRef.nonNullPointer,
+      _id_getLineBottom.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getLineBottom$1 = Layout._class.instanceMethodId(
+    r'getLineBottom',
+    r'(IZ)I',
+  );
+
+  static final _getLineBottom$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public int getLineBottom(int i, boolean z)`
+  core$_.int getLineBottom$1(core$_.int i, core$_.bool z) {
+    final _$$selfRef = reference;
+    return _getLineBottom$1(
+      _$$selfRef.nonNullPointer,
+      _id_getLineBottom$1.pointer,
+      i,
+      z ? 1 : 0,
+    ).integer;
+  }
+
+  static final _id_getLineBounds = Layout._class.instanceMethodId(
+    r'getLineBounds',
+    r'(ILandroid/graphics/Rect;)I',
+  );
+
+  static final _getLineBounds =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32, jni$_.Pointer<jni$_.Void>)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public int getLineBounds(int i, android.graphics.Rect rect)`
+  core$_.int getLineBounds(core$_.int i, Rect? rect) {
+    final _$$selfRef = reference;
+    final _$rect = rect?.reference ?? jni$_.jNullReference;
+    return _getLineBounds(
+      _$$selfRef.nonNullPointer,
+      _id_getLineBounds.pointer,
+      i,
+      _$rect.pointer,
+    ).integer;
+  }
+
+  static final _id_get$lineBreakConfig = Layout._class.instanceMethodId(
+    r'getLineBreakConfig',
+    r'()Landroid/graphics/text/LineBreakConfig;',
+  );
+
+  static final _get$lineBreakConfig =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public android.graphics.text.LineBreakConfig getLineBreakConfig()`
+  /// The returned object must be released after use, by calling the [release] method.
+  LineBreakConfig? get lineBreakConfig {
+    final _$$selfRef = reference;
+    return _get$lineBreakConfig(
+      _$$selfRef.nonNullPointer,
+      _id_get$lineBreakConfig.pointer,
+    ).object<LineBreakConfig?>();
+  }
+
+  static final _id_getLineContainsTab = Layout._class.instanceMethodId(
+    r'getLineContainsTab',
+    r'(I)Z',
+  );
+
+  static final _getLineContainsTab =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public abstract boolean getLineContainsTab(int i)`
+  core$_.bool getLineContainsTab(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineContainsTab(
+      _$$selfRef.nonNullPointer,
+      _id_getLineContainsTab.pointer,
+      i,
+    ).boolean;
+  }
+
+  static final _id_get$lineCount = Layout._class.instanceMethodId(
+    r'getLineCount',
+    r'()I',
+  );
+
+  static final _get$lineCount =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public abstract int getLineCount()`
+  core$_.int get lineCount {
+    final _$$selfRef = reference;
+    return _get$lineCount(
+      _$$selfRef.nonNullPointer,
+      _id_get$lineCount.pointer,
+    ).integer;
+  }
+
+  static final _id_getLineDescent = Layout._class.instanceMethodId(
+    r'getLineDescent',
+    r'(I)I',
+  );
+
+  static final _getLineDescent =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public abstract int getLineDescent(int i)`
+  core$_.int getLineDescent(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineDescent(
+      _$$selfRef.nonNullPointer,
+      _id_getLineDescent.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getLineDirections = Layout._class.instanceMethodId(
+    r'getLineDirections',
+    r'(I)Landroid/text/Layout$Directions;',
+  );
+
+  static final _getLineDirections =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public abstract android.text.Layout$Directions getLineDirections(int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Directions? getLineDirections(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineDirections(
+      _$$selfRef.nonNullPointer,
+      _id_getLineDirections.pointer,
+      i,
+    ).object<Layout$Directions?>();
+  }
+
+  static final _id_getLineEnd = Layout._class.instanceMethodId(
+    r'getLineEnd',
+    r'(I)I',
+  );
+
+  static final _getLineEnd =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public final int getLineEnd(int i)`
+  core$_.int getLineEnd(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineEnd(
+      _$$selfRef.nonNullPointer,
+      _id_getLineEnd.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getLineForOffset = Layout._class.instanceMethodId(
+    r'getLineForOffset',
+    r'(I)I',
+  );
+
+  static final _getLineForOffset =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public int getLineForOffset(int i)`
+  core$_.int getLineForOffset(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineForOffset(
+      _$$selfRef.nonNullPointer,
+      _id_getLineForOffset.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getLineForVertical = Layout._class.instanceMethodId(
+    r'getLineForVertical',
+    r'(I)I',
+  );
+
+  static final _getLineForVertical =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public int getLineForVertical(int i)`
+  core$_.int getLineForVertical(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineForVertical(
+      _$$selfRef.nonNullPointer,
+      _id_getLineForVertical.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getLineLeft = Layout._class.instanceMethodId(
+    r'getLineLeft',
+    r'(I)F',
+  );
+
+  static final _getLineLeft =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public float getLineLeft(int i)`
+  core$_.double getLineLeft(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineLeft(
+      _$$selfRef.nonNullPointer,
+      _id_getLineLeft.pointer,
+      i,
+    ).float;
+  }
+
+  static final _id_getLineLetterSpacingUnitCount = Layout._class
+      .instanceMethodId(r'getLineLetterSpacingUnitCount', r'(IZ)I');
+
+  static final _getLineLetterSpacingUnitCount =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public int getLineLetterSpacingUnitCount(int i, boolean z)`
+  core$_.int getLineLetterSpacingUnitCount(core$_.int i, core$_.bool z) {
+    final _$$selfRef = reference;
+    return _getLineLetterSpacingUnitCount(
+      _$$selfRef.nonNullPointer,
+      _id_getLineLetterSpacingUnitCount.pointer,
+      i,
+      z ? 1 : 0,
+    ).integer;
+  }
+
+  static final _id_getLineMax = Layout._class.instanceMethodId(
+    r'getLineMax',
+    r'(I)F',
+  );
+
+  static final _getLineMax =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public float getLineMax(int i)`
+  core$_.double getLineMax(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineMax(
+      _$$selfRef.nonNullPointer,
+      _id_getLineMax.pointer,
+      i,
+    ).float;
+  }
+
+  static final _id_getLineRight = Layout._class.instanceMethodId(
+    r'getLineRight',
+    r'(I)F',
+  );
+
+  static final _getLineRight =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public float getLineRight(int i)`
+  core$_.double getLineRight(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineRight(
+      _$$selfRef.nonNullPointer,
+      _id_getLineRight.pointer,
+      i,
+    ).float;
+  }
+
+  static final _id_get$lineSpacingAmount = Layout._class.instanceMethodId(
+    r'getLineSpacingAmount',
+    r'()F',
+  );
+
+  static final _get$lineSpacingAmount =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final float getLineSpacingAmount()`
+  core$_.double get lineSpacingAmount {
+    final _$$selfRef = reference;
+    return _get$lineSpacingAmount(
+      _$$selfRef.nonNullPointer,
+      _id_get$lineSpacingAmount.pointer,
+    ).float;
+  }
+
+  static final _id_get$lineSpacingMultiplier = Layout._class.instanceMethodId(
+    r'getLineSpacingMultiplier',
+    r'()F',
+  );
+
+  static final _get$lineSpacingMultiplier =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final float getLineSpacingMultiplier()`
+  core$_.double get lineSpacingMultiplier {
+    final _$$selfRef = reference;
+    return _get$lineSpacingMultiplier(
+      _$$selfRef.nonNullPointer,
+      _id_get$lineSpacingMultiplier.pointer,
+    ).float;
+  }
+
+  static final _id_getLineStart = Layout._class.instanceMethodId(
+    r'getLineStart',
+    r'(I)I',
+  );
+
+  static final _getLineStart =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public abstract int getLineStart(int i)`
+  core$_.int getLineStart(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineStart(
+      _$$selfRef.nonNullPointer,
+      _id_getLineStart.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getLineTop = Layout._class.instanceMethodId(
+    r'getLineTop',
+    r'(I)I',
+  );
+
+  static final _getLineTop =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public abstract int getLineTop(int i)`
+  core$_.int getLineTop(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineTop(
+      _$$selfRef.nonNullPointer,
+      _id_getLineTop.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getLineVisibleEnd = Layout._class.instanceMethodId(
+    r'getLineVisibleEnd',
+    r'(I)I',
+  );
+
+  static final _getLineVisibleEnd =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public int getLineVisibleEnd(int i)`
+  core$_.int getLineVisibleEnd(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineVisibleEnd(
+      _$$selfRef.nonNullPointer,
+      _id_getLineVisibleEnd.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getLineWidth = Layout._class.instanceMethodId(
+    r'getLineWidth',
+    r'(I)F',
+  );
+
+  static final _getLineWidth =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public float getLineWidth(int i)`
+  core$_.double getLineWidth(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getLineWidth(
+      _$$selfRef.nonNullPointer,
+      _id_getLineWidth.pointer,
+      i,
+    ).float;
+  }
+
+  static final _id_get$maxLines = Layout._class.instanceMethodId(
+    r'getMaxLines',
+    r'()I',
+  );
+
+  static final _get$maxLines =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final int getMaxLines()`
+  core$_.int get maxLines {
+    final _$$selfRef = reference;
+    return _get$maxLines(
+      _$$selfRef.nonNullPointer,
+      _id_get$maxLines.pointer,
+    ).integer;
+  }
+
+  static final _id_get$minimumFontMetrics = Layout._class.instanceMethodId(
+    r'getMinimumFontMetrics',
+    r'()Landroid/graphics/Paint$FontMetrics;',
+  );
+
+  static final _get$minimumFontMetrics =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public android.graphics.Paint$FontMetrics getMinimumFontMetrics()`
+  /// The returned object must be released after use, by calling the [release] method.
+  Paint$FontMetrics? get minimumFontMetrics {
+    final _$$selfRef = reference;
+    return _get$minimumFontMetrics(
+      _$$selfRef.nonNullPointer,
+      _id_get$minimumFontMetrics.pointer,
+    ).object<Paint$FontMetrics?>();
+  }
+
+  static final _id_getOffsetForHorizontal = Layout._class.instanceMethodId(
+    r'getOffsetForHorizontal',
+    r'(IF)I',
+  );
+
+  static final _getOffsetForHorizontal =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32, jni$_.Double)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public int getOffsetForHorizontal(int i, float f)`
+  core$_.int getOffsetForHorizontal(core$_.int i, core$_.double f) {
+    final _$$selfRef = reference;
+    return _getOffsetForHorizontal(
+      _$$selfRef.nonNullPointer,
+      _id_getOffsetForHorizontal.pointer,
+      i,
+      f,
+    ).integer;
+  }
+
+  static final _id_getOffsetToLeftOf = Layout._class.instanceMethodId(
+    r'getOffsetToLeftOf',
+    r'(I)I',
+  );
+
+  static final _getOffsetToLeftOf =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public int getOffsetToLeftOf(int i)`
+  core$_.int getOffsetToLeftOf(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getOffsetToLeftOf(
+      _$$selfRef.nonNullPointer,
+      _id_getOffsetToLeftOf.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getOffsetToRightOf = Layout._class.instanceMethodId(
+    r'getOffsetToRightOf',
+    r'(I)I',
+  );
+
+  static final _getOffsetToRightOf =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public int getOffsetToRightOf(int i)`
+  core$_.int getOffsetToRightOf(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getOffsetToRightOf(
+      _$$selfRef.nonNullPointer,
+      _id_getOffsetToRightOf.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_get$paint = Layout._class.instanceMethodId(
+    r'getPaint',
+    r'()Landroid/text/TextPaint;',
+  );
+
+  static final _get$paint =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final android.text.TextPaint getPaint()`
+  /// The returned object must be released after use, by calling the [release] method.
+  TextPaint? get paint {
+    final _$$selfRef = reference;
+    return _get$paint(
+      _$$selfRef.nonNullPointer,
+      _id_get$paint.pointer,
+    ).object<TextPaint?>();
+  }
+
+  static final _id_getParagraphAlignment = Layout._class.instanceMethodId(
+    r'getParagraphAlignment',
+    r'(I)Landroid/text/Layout$Alignment;',
+  );
+
+  static final _getParagraphAlignment =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public final android.text.Layout$Alignment getParagraphAlignment(int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  Layout$Alignment? getParagraphAlignment(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getParagraphAlignment(
+      _$$selfRef.nonNullPointer,
+      _id_getParagraphAlignment.pointer,
+      i,
+    ).object<Layout$Alignment?>();
+  }
+
+  static final _id_getParagraphDirection = Layout._class.instanceMethodId(
+    r'getParagraphDirection',
+    r'(I)I',
+  );
+
+  static final _getParagraphDirection =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public abstract int getParagraphDirection(int i)`
+  core$_.int getParagraphDirection(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getParagraphDirection(
+      _$$selfRef.nonNullPointer,
+      _id_getParagraphDirection.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getParagraphLeft = Layout._class.instanceMethodId(
+    r'getParagraphLeft',
+    r'(I)I',
+  );
+
+  static final _getParagraphLeft =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public final int getParagraphLeft(int i)`
+  core$_.int getParagraphLeft(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getParagraphLeft(
+      _$$selfRef.nonNullPointer,
+      _id_getParagraphLeft.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getParagraphRight = Layout._class.instanceMethodId(
+    r'getParagraphRight',
+    r'(I)I',
+  );
+
+  static final _getParagraphRight =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public final int getParagraphRight(int i)`
+  core$_.int getParagraphRight(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getParagraphRight(
+      _$$selfRef.nonNullPointer,
+      _id_getParagraphRight.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getPrimaryHorizontal = Layout._class.instanceMethodId(
+    r'getPrimaryHorizontal',
+    r'(I)F',
+  );
+
+  static final _getPrimaryHorizontal =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public float getPrimaryHorizontal(int i)`
+  core$_.double getPrimaryHorizontal(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getPrimaryHorizontal(
+      _$$selfRef.nonNullPointer,
+      _id_getPrimaryHorizontal.pointer,
+      i,
+    ).float;
+  }
+
+  static final _id_getRangeForRect = Layout._class.instanceMethodId(
+    r'getRangeForRect',
+    r'(Landroid/graphics/RectF;Landroid/text/SegmentFinder;Landroid/text/Layout$TextInclusionStrategy;)[I',
+  );
+
+  static final _getRangeForRect =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public int[] getRangeForRect(android.graphics.RectF rectF, android.text.SegmentFinder segmentFinder, android.text.Layout$TextInclusionStrategy textInclusionStrategy)`
+  /// The returned object must be released after use, by calling the [release] method.
+  jni$_.JIntArray? getRangeForRect(
+    RectF? rectF,
+    SegmentFinder? segmentFinder,
+    Layout$TextInclusionStrategy? textInclusionStrategy,
+  ) {
+    final _$$selfRef = reference;
+    final _$rectF = rectF?.reference ?? jni$_.jNullReference;
+    final _$segmentFinder = segmentFinder?.reference ?? jni$_.jNullReference;
+    final _$textInclusionStrategy =
+        textInclusionStrategy?.reference ?? jni$_.jNullReference;
+    return _getRangeForRect(
+      _$$selfRef.nonNullPointer,
+      _id_getRangeForRect.pointer,
+      _$rectF.pointer,
+      _$segmentFinder.pointer,
+      _$textInclusionStrategy.pointer,
+    ).object<jni$_.JIntArray?>();
+  }
+
+  static final _id_get$rightIndents = Layout._class.instanceMethodId(
+    r'getRightIndents',
+    r'()[I',
+  );
+
+  static final _get$rightIndents =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final int[] getRightIndents()`
+  /// The returned object must be released after use, by calling the [release] method.
+  jni$_.JIntArray? get rightIndents {
+    final _$$selfRef = reference;
+    return _get$rightIndents(
+      _$$selfRef.nonNullPointer,
+      _id_get$rightIndents.pointer,
+    ).object<jni$_.JIntArray?>();
+  }
+
+  static final _id_getSecondaryHorizontal = Layout._class.instanceMethodId(
+    r'getSecondaryHorizontal',
+    r'(I)F',
+  );
+
+  static final _getSecondaryHorizontal =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public float getSecondaryHorizontal(int i)`
+  core$_.double getSecondaryHorizontal(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getSecondaryHorizontal(
+      _$$selfRef.nonNullPointer,
+      _id_getSecondaryHorizontal.pointer,
+      i,
+    ).float;
+  }
+
+  static final _id_getSelectionPath = Layout._class.instanceMethodId(
+    r'getSelectionPath',
+    r'(IILandroid/graphics/Path;)V',
+  );
+
+  static final _getSelectionPath =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Int32, jni$_.Int32, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void getSelectionPath(int i, int i1, android.graphics.Path path)`
+  void getSelectionPath(core$_.int i, core$_.int i1, Path? path) {
+    final _$$selfRef = reference;
+    final _$path = path?.reference ?? jni$_.jNullReference;
+    _getSelectionPath(
+      _$$selfRef.nonNullPointer,
+      _id_getSelectionPath.pointer,
+      i,
+      i1,
+      _$path.pointer,
+    ).check();
+  }
+
+  static final _id_get$shiftDrawingOffsetForStartOverhang = Layout._class
+      .instanceMethodId(r'getShiftDrawingOffsetForStartOverhang', r'()Z');
+
+  static final _get$shiftDrawingOffsetForStartOverhang =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public boolean getShiftDrawingOffsetForStartOverhang()`
+  core$_.bool get shiftDrawingOffsetForStartOverhang {
+    final _$$selfRef = reference;
+    return _get$shiftDrawingOffsetForStartOverhang(
+      _$$selfRef.nonNullPointer,
+      _id_get$shiftDrawingOffsetForStartOverhang.pointer,
+    ).boolean;
+  }
+
+  static final _id_get$spacingAdd = Layout._class.instanceMethodId(
+    r'getSpacingAdd',
+    r'()F',
+  );
+
+  static final _get$spacingAdd =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final float getSpacingAdd()`
+  core$_.double get spacingAdd {
+    final _$$selfRef = reference;
+    return _get$spacingAdd(
+      _$$selfRef.nonNullPointer,
+      _id_get$spacingAdd.pointer,
+    ).float;
+  }
+
+  static final _id_get$spacingMultiplier = Layout._class.instanceMethodId(
+    r'getSpacingMultiplier',
+    r'()F',
+  );
+
+  static final _get$spacingMultiplier =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final float getSpacingMultiplier()`
+  core$_.double get spacingMultiplier {
+    final _$$selfRef = reference;
+    return _get$spacingMultiplier(
+      _$$selfRef.nonNullPointer,
+      _id_get$spacingMultiplier.pointer,
+    ).float;
+  }
+
+  static final _id_get$text = Layout._class.instanceMethodId(
+    r'getText',
+    r'()Ljava/lang/CharSequence;',
+  );
+
+  static final _get$text =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final java.lang.CharSequence getText()`
+  /// The returned object must be released after use, by calling the [release] method.
+  CharSequence? get text {
+    final _$$selfRef = reference;
+    return _get$text(
+      _$$selfRef.nonNullPointer,
+      _id_get$text.pointer,
+    ).object<CharSequence?>();
+  }
+
+  static final _id_get$textDirectionHeuristic = Layout._class.instanceMethodId(
+    r'getTextDirectionHeuristic',
+    r'()Landroid/text/TextDirectionHeuristic;',
+  );
+
+  static final _get$textDirectionHeuristic =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final android.text.TextDirectionHeuristic getTextDirectionHeuristic()`
+  /// The returned object must be released after use, by calling the [release] method.
+  TextDirectionHeuristic? get textDirectionHeuristic {
+    final _$$selfRef = reference;
+    return _get$textDirectionHeuristic(
+      _$$selfRef.nonNullPointer,
+      _id_get$textDirectionHeuristic.pointer,
+    ).object<TextDirectionHeuristic?>();
+  }
+
+  static final _id_get$topPadding = Layout._class.instanceMethodId(
+    r'getTopPadding',
+    r'()I',
+  );
+
+  static final _get$topPadding =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public abstract int getTopPadding()`
+  core$_.int get topPadding {
+    final _$$selfRef = reference;
+    return _get$topPadding(
+      _$$selfRef.nonNullPointer,
+      _id_get$topPadding.pointer,
+    ).integer;
+  }
+
+  static final _id_get$useBoundsForWidth = Layout._class.instanceMethodId(
+    r'getUseBoundsForWidth',
+    r'()Z',
+  );
+
+  static final _get$useBoundsForWidth =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public boolean getUseBoundsForWidth()`
+  core$_.bool get useBoundsForWidth {
+    final _$$selfRef = reference;
+    return _get$useBoundsForWidth(
+      _$$selfRef.nonNullPointer,
+      _id_get$useBoundsForWidth.pointer,
+    ).boolean;
+  }
+
+  static final _id_get$width = Layout._class.instanceMethodId(
+    r'getWidth',
+    r'()I',
+  );
+
+  static final _get$width =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final int getWidth()`
+  core$_.int get width {
+    final _$$selfRef = reference;
+    return _get$width(_$$selfRef.nonNullPointer, _id_get$width.pointer).integer;
+  }
+
+  static final _id_increaseWidthTo = Layout._class.instanceMethodId(
+    r'increaseWidthTo',
+    r'(I)V',
+  );
+
+  static final _increaseWidthTo =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public final void increaseWidthTo(int i)`
+  void increaseWidthTo(core$_.int i) {
+    final _$$selfRef = reference;
+    _increaseWidthTo(
+      _$$selfRef.nonNullPointer,
+      _id_increaseWidthTo.pointer,
+      i,
+    ).check();
+  }
+
+  static final _id_get$isFallbackLineSpacingEnabled = Layout._class
+      .instanceMethodId(r'isFallbackLineSpacingEnabled', r'()Z');
+
+  static final _get$isFallbackLineSpacingEnabled =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public boolean isFallbackLineSpacingEnabled()`
+  core$_.bool get isFallbackLineSpacingEnabled {
+    final _$$selfRef = reference;
+    return _get$isFallbackLineSpacingEnabled(
+      _$$selfRef.nonNullPointer,
+      _id_get$isFallbackLineSpacingEnabled.pointer,
+    ).boolean;
+  }
+
+  static final _id_get$isFontPaddingIncluded = Layout._class.instanceMethodId(
+    r'isFontPaddingIncluded',
+    r'()Z',
+  );
+
+  static final _get$isFontPaddingIncluded =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final boolean isFontPaddingIncluded()`
+  core$_.bool get isFontPaddingIncluded {
+    final _$$selfRef = reference;
+    return _get$isFontPaddingIncluded(
+      _$$selfRef.nonNullPointer,
+      _id_get$isFontPaddingIncluded.pointer,
+    ).boolean;
+  }
+
+  static final _id_isRtlCharAt = Layout._class.instanceMethodId(
+    r'isRtlCharAt',
+    r'(I)Z',
+  );
+
+  static final _isRtlCharAt =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public boolean isRtlCharAt(int i)`
+  core$_.bool isRtlCharAt(core$_.int i) {
+    final _$$selfRef = reference;
+    return _isRtlCharAt(
+      _$$selfRef.nonNullPointer,
+      _id_isRtlCharAt.pointer,
+      i,
+    ).boolean;
+  }
+}
+
+final class $Layout$Type$ extends jni$_.JType<Layout> {
+  @jni$_.internal
+  const $Layout$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/text/Layout;';
 }
 
 /// from: `android.media.ExifInterface`
@@ -23249,6 +29707,377 @@ final class $ByteArrayOutputStream$Type$
   String get signature => r'Ljava/io/ByteArrayOutputStream;';
 }
 
+/// from: `java.io.FileOutputStream`
+extension type FileOutputStream._(jni$_.JObject _$this)
+    implements OutputStream {
+  static final _class = jni$_.JClass.forName(r'java/io/FileOutputStream');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<FileOutputStream> type = $FileOutputStream$Type$();
+  static final _id_new$ = _class.constructorId(r'(Ljava/io/File;)V');
+
+  static final _new$ =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(java.io.File file)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory FileOutputStream(File? file) {
+    final _$$classRef = _class.reference;
+    final _$file = file?.reference ?? jni$_.jNullReference;
+    return _new$(
+      _$$classRef.pointer,
+      _id_new$.pointer,
+      _$file.pointer,
+    ).object<FileOutputStream>();
+  }
+
+  static final _id_new$1 = _class.constructorId(r'(Ljava/io/File;Z)V');
+
+  static final _new$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void <init>(java.io.File file, boolean z)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory FileOutputStream.new$1(File? file, core$_.bool z) {
+    final _$$classRef = _class.reference;
+    final _$file = file?.reference ?? jni$_.jNullReference;
+    return _new$1(
+      _$$classRef.pointer,
+      _id_new$1.pointer,
+      _$file.pointer,
+      z ? 1 : 0,
+    ).object<FileOutputStream>();
+  }
+
+  static final _id_new$2 = _class.constructorId(r'(Ljava/io/FileDescriptor;)V');
+
+  static final _new$2 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(java.io.FileDescriptor fileDescriptor)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory FileOutputStream.new$2(FileDescriptor? fileDescriptor) {
+    final _$$classRef = _class.reference;
+    final _$fileDescriptor = fileDescriptor?.reference ?? jni$_.jNullReference;
+    return _new$2(
+      _$$classRef.pointer,
+      _id_new$2.pointer,
+      _$fileDescriptor.pointer,
+    ).object<FileOutputStream>();
+  }
+
+  static final _id_new$3 = _class.constructorId(r'(Ljava/lang/String;)V');
+
+  static final _new$3 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(java.lang.String string)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory FileOutputStream.new$3(jni$_.JString? string) {
+    final _$$classRef = _class.reference;
+    final _$string = string?.reference ?? jni$_.jNullReference;
+    return _new$3(
+      _$$classRef.pointer,
+      _id_new$3.pointer,
+      _$string.pointer,
+    ).object<FileOutputStream>();
+  }
+
+  static final _id_new$4 = _class.constructorId(r'(Ljava/lang/String;Z)V');
+
+  static final _new$4 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void <init>(java.lang.String string, boolean z)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory FileOutputStream.new$4(jni$_.JString? string, core$_.bool z) {
+    final _$$classRef = _class.reference;
+    final _$string = string?.reference ?? jni$_.jNullReference;
+    return _new$4(
+      _$$classRef.pointer,
+      _id_new$4.pointer,
+      _$string.pointer,
+      z ? 1 : 0,
+    ).object<FileOutputStream>();
+  }
+}
+
+extension FileOutputStream$$Methods on FileOutputStream {
+  static final _id_close = FileOutputStream._class.instanceMethodId(
+    r'close',
+    r'()V',
+  );
+
+  static final _close =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public void close()`
+  void close() {
+    final _$$selfRef = reference;
+    _close(_$$selfRef.nonNullPointer, _id_close.pointer).check();
+  }
+
+  static final _id_get$channel = FileOutputStream._class.instanceMethodId(
+    r'getChannel',
+    r'()Ljava/nio/channels/FileChannel;',
+  );
+
+  static final _get$channel =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public java.nio.channels.FileChannel getChannel()`
+  /// The returned object must be released after use, by calling the [release] method.
+  FileChannel? get channel {
+    final _$$selfRef = reference;
+    return _get$channel(
+      _$$selfRef.nonNullPointer,
+      _id_get$channel.pointer,
+    ).object<FileChannel?>();
+  }
+
+  static final _id_get$fD = FileOutputStream._class.instanceMethodId(
+    r'getFD',
+    r'()Ljava/io/FileDescriptor;',
+  );
+
+  static final _get$fD =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public final java.io.FileDescriptor getFD()`
+  /// The returned object must be released after use, by calling the [release] method.
+  FileDescriptor? get fD {
+    final _$$selfRef = reference;
+    return _get$fD(
+      _$$selfRef.nonNullPointer,
+      _id_get$fD.pointer,
+    ).object<FileDescriptor?>();
+  }
+
+  static final _id_write = FileOutputStream._class.instanceMethodId(
+    r'write',
+    r'([B)V',
+  );
+
+  static final _write =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void write(byte[] bs)`
+  void write(jni$_.JByteArray? bs) {
+    final _$$selfRef = reference;
+    final _$bs = bs?.reference ?? jni$_.jNullReference;
+    _write(_$$selfRef.nonNullPointer, _id_write.pointer, _$bs.pointer).check();
+  }
+
+  static final _id_write$1 = FileOutputStream._class.instanceMethodId(
+    r'write',
+    r'([BII)V',
+  );
+
+  static final _write$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Int32, jni$_.Int32)
+                >,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void write(byte[] bs, int i, int i1)`
+  void write$1(jni$_.JByteArray? bs, core$_.int i, core$_.int i1) {
+    final _$$selfRef = reference;
+    final _$bs = bs?.reference ?? jni$_.jNullReference;
+    _write$1(
+      _$$selfRef.nonNullPointer,
+      _id_write$1.pointer,
+      _$bs.pointer,
+      i,
+      i1,
+    ).check();
+  }
+
+  static final _id_write$2 = FileOutputStream._class.instanceMethodId(
+    r'write',
+    r'(I)V',
+  );
+
+  static final _write$2 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void write(int i)`
+  void write$2(core$_.int i) {
+    final _$$selfRef = reference;
+    _write$2(_$$selfRef.nonNullPointer, _id_write$2.pointer, i).check();
+  }
+}
+
+final class $FileOutputStream$Type$ extends jni$_.JType<FileOutputStream> {
+  @jni$_.internal
+  const $FileOutputStream$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Ljava/io/FileOutputStream;';
+}
+
 /// from: `java.io.OutputStream`
 ///
 /// WARNING: OutputStream is a stub. To generate bindings for this class, include
@@ -23538,24 +30367,6 @@ final class $Path$Type$ extends jni$_.JType<Path> {
   @jni$_.internal
   @core$_.override
   String get signature => r'Landroid/graphics/Path;';
-}
-
-/// from: `android.graphics.RectF`
-///
-/// WARNING: RectF is a stub. To generate bindings for this class, include
-/// android.graphics.RectF in your config's classes list.
-///
-extension type RectF._(jni$_.JObject _$this) implements jni$_.JObject {
-  static const jni$_.JType<RectF> type = $RectF$Type$();
-}
-
-final class $RectF$Type$ extends jni$_.JType<RectF> {
-  @jni$_.internal
-  const $RectF$Type$();
-
-  @jni$_.internal
-  @core$_.override
-  String get signature => r'Landroid/graphics/RectF;';
 }
 
 /// from: `android.graphics.Shader`
@@ -24028,6 +30839,85 @@ final class $PrintWriter$Type$ extends jni$_.JType<PrintWriter> {
   String get signature => r'Ljava/io/PrintWriter;';
 }
 
+/// from: `android.text.TextUtils$TruncateAt`
+///
+/// WARNING: TextUtils$$TruncateAt is a stub. To generate bindings for this class, include
+/// android.text.TextUtils$TruncateAt in your config's classes list.
+///
+extension type TextUtils$$TruncateAt._(jni$_.JObject _$this)
+    implements jni$_.JObject {
+  static const jni$_.JType<TextUtils$$TruncateAt> type =
+      $TextUtils$$TruncateAt$Type$();
+}
+
+final class $TextUtils$$TruncateAt$Type$
+    extends jni$_.JType<TextUtils$$TruncateAt> {
+  @jni$_.internal
+  const $TextUtils$$TruncateAt$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/text/TextUtils$TruncateAt;';
+}
+
+/// from: `android.graphics.text.LineBreakConfig`
+///
+/// WARNING: LineBreakConfig is a stub. To generate bindings for this class, include
+/// android.graphics.text.LineBreakConfig in your config's classes list.
+///
+extension type LineBreakConfig._(jni$_.JObject _$this)
+    implements jni$_.JObject {
+  static const jni$_.JType<LineBreakConfig> type = $LineBreakConfig$Type$();
+}
+
+final class $LineBreakConfig$Type$ extends jni$_.JType<LineBreakConfig> {
+  @jni$_.internal
+  const $LineBreakConfig$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/graphics/text/LineBreakConfig;';
+}
+
+/// from: `android.text.SegmentFinder`
+///
+/// WARNING: SegmentFinder is a stub. To generate bindings for this class, include
+/// android.text.SegmentFinder in your config's classes list.
+///
+extension type SegmentFinder._(jni$_.JObject _$this) implements jni$_.JObject {
+  static const jni$_.JType<SegmentFinder> type = $SegmentFinder$Type$();
+}
+
+final class $SegmentFinder$Type$ extends jni$_.JType<SegmentFinder> {
+  @jni$_.internal
+  const $SegmentFinder$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/text/SegmentFinder;';
+}
+
+/// from: `android.text.TextDirectionHeuristic`
+///
+/// WARNING: TextDirectionHeuristic is a stub. To generate bindings for this class, include
+/// android.text.TextDirectionHeuristic in your config's classes list.
+///
+extension type TextDirectionHeuristic._(jni$_.JObject _$this)
+    implements jni$_.JObject {
+  static const jni$_.JType<TextDirectionHeuristic> type =
+      $TextDirectionHeuristic$Type$();
+}
+
+final class $TextDirectionHeuristic$Type$
+    extends jni$_.JType<TextDirectionHeuristic> {
+  @jni$_.internal
+  const $TextDirectionHeuristic$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/text/TextDirectionHeuristic;';
+}
+
 /// from: `java.nio.charset.Charset`
 ///
 /// WARNING: Charset is a stub. To generate bindings for this class, include
@@ -24044,4 +30934,22 @@ final class $Charset$Type$ extends jni$_.JType<Charset> {
   @jni$_.internal
   @core$_.override
   String get signature => r'Ljava/nio/charset/Charset;';
+}
+
+/// from: `java.nio.channels.FileChannel`
+///
+/// WARNING: FileChannel is a stub. To generate bindings for this class, include
+/// java.nio.channels.FileChannel in your config's classes list.
+///
+extension type FileChannel._(jni$_.JObject _$this) implements jni$_.JObject {
+  static const jni$_.JType<FileChannel> type = $FileChannel$Type$();
+}
+
+final class $FileChannel$Type$ extends jni$_.JType<FileChannel> {
+  @jni$_.internal
+  const $FileChannel$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Ljava/nio/channels/FileChannel;';
 }
