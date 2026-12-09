@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watermarker/watermarker.dart';
+import 'package:fast_watermark/fast_watermark.dart';
 
 void main() {
   group('WatermarkPoint', () {

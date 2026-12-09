@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watermarker/watermarker.dart';
+import 'package:fast_watermark/fast_watermark.dart';
 import 'package:watermarker_example/main.dart';
 
 void main() {

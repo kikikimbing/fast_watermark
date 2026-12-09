@@ -1,12 +1,12 @@
-# watermarker
+# fast_watermark
 
 Production-grade native image watermarking for Flutter on **Android** and **iOS** with **zero platform channels**, **zero Kotlin/Swift glue**, and **single-pass multi-layer compositing**.
 
-Built directly on [`package:jni`](https://pub.dev/packages/jni) / [`package:jni_flutter`](https://pub.dev/packages/jni_flutter) (Android `Bitmap` + `Canvas` + `StaticLayout`) and [`package:objective_c`](https://pub.dev/packages/objective_c) / `dart:ffi` (iOS `CoreGraphics` + `ImageIO`), `watermarker` keeps 48MP camera photos off the Dart isolate heap and streams files straight through OS hardware pipelines.
+Built directly on [`package:jni`](https://pub.dev/packages/jni) / [`package:jni_flutter`](https://pub.dev/packages/jni_flutter) (Android `Bitmap` + `Canvas` + `StaticLayout`) and [`package:objective_c`](https://pub.dev/packages/objective_c) / `dart:ffi` (iOS `CoreGraphics` + `ImageIO`), `fast_watermark` keeps 48MP camera photos off the Dart isolate heap and streams files straight through OS hardware pipelines.
 
-## Why `watermarker`?
+## Why `fast_watermark`?
 
-| Capability | `watermarker` | `watermark_kit` | `image_watermark` |
+| Capability | `fast_watermark` | `watermark_kit` | `image_watermark` |
 | --- | --- | --- | --- |
 | **Native Architecture** | Direct `jni` + `objective_c` FFI (zero method channels, zero Kotlin/Swift glue) | MethodChannel + Swift/Kotlin plugin | Pure-Dart `package:image` CPU decode/draw/encode |
 | **File-to-File Streaming** | `composeFile` & `composeBatch` (never loads 48MP bytes into Dart) | Partial / bytes-first | Bytes-only in Dart |
@@ -25,11 +25,17 @@ Built directly on [`package:jni`](https://pub.dev/packages/jni) / [`package:jni_
 
 ```yaml
 dependencies:
-  watermarker: ^0.0.1
+  fast_watermark: ^0.1.0
 ```
 
 ```sh
 flutter pub get
+```
+
+Import the package:
+
+```dart
+import 'package:fast_watermark/fast_watermark.dart';
 ```
 
 ## Quick Start

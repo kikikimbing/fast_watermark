@@ -1,5 +1,6 @@
-# Exclude local IDE, build, cache, and generated doc artifacts from published tarballs.
+# Exclude local IDE, CI, build, cache, and generated doc artifacts from published tarballs.
 .dart_tool/
+.github/
 .idea/
 .metadata
 *.iml

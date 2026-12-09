@@ -1,6 +1,8 @@
-name: watermarker
+name: fast_watermark
 description: "Add text and PNG/WebP image watermarks on Android and iOS using direct native interop (JNI and Objective-C) with preset or custom positioning."
-version: 0.0.1
+version: 0.1.0
+repository: https://github.com/kikikimbing/watermarker
+issue_tracker: https://github.com/kikikimbing/watermarker/issues
 
 topics:
   - watermark

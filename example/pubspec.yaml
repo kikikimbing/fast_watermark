@@ -33,7 +33,7 @@ dependencies:
   flutter:
     sdk: flutter
   image_picker: ^1.2.4
-  watermarker:
+  fast_watermark:
     path: ../
 
   # The following adds the Cupertino Icons font to your application.

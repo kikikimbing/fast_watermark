@@ -1,6 +1,6 @@
-## 0.0.1
+## 0.1.0
 
-* Initial release of `watermarker` for Android and iOS using direct native interop (`jni` / `jni_flutter` and `objective_c` / `ffi`, with zero platform channels).
+* Initial release of `fast_watermark` for Android and iOS using direct native interop (`jni` / `jni_flutter` and `objective_c` / `ffi`, with zero platform channels).
 * Added single-pass multi-layer compositing (`compose`, `composeFile`, `composeBatch`) supporting `TextWatermarkLayer`, `ImageWatermarkLayer`, and full-bleed rotated `TiledWatermarkLayer.text` / `TiledWatermarkLayer.image`.
 * Added production presets via `WatermarkPresets` (`kycTiled`, `infoCard`, and `brandStamp`).
 * Added text styling options (`WatermarkTextAlign`, `fontSizeFraction`, `maxWidthFraction`, `rotationDegrees`, `WatermarkBackgroundStyle` scrim pills, `WatermarkShadow`, and `WatermarkStroke`) and image rotation/backdrop support.

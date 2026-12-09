@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watermarker/watermarker.dart';
+import 'package:fast_watermark/fast_watermark.dart';
 
 final Uint8List _samplePngBytes = Uint8List.fromList(<int>[
   0x89,
