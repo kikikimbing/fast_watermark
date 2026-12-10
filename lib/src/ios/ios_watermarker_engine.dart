@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'dart:ui' show Color;
 
 import 'package:ffi/ffi.dart';
+import 'package:flutter/foundation.dart' show internal;
 import 'package:objective_c/objective_c.dart' as objc;
 
 import '../models/watermark_compose.dart';
@@ -116,6 +117,124 @@ class IosWatermarkerEngine implements WatermarkerEngine {
       );
     }
   }
+}
+
+/// Renders [layers] onto a transparent RGBA `CGImageRef` of size
+/// ([width], [height]) off the UI isolate and returns its `+1` retained pointer
+/// address.
+///
+/// The caller owns the returned `CGImageRef` and must release it with
+/// `CGImageRelease`.
+@internal
+Future<int> renderWatermarkOverlayCgImageAddress({
+  required int width,
+  required int height,
+  required List<WatermarkLayer> layers,
+  bool runInIsolate = true,
+}) async {
+  if (layers.isEmpty) {
+    throw const WatermarkerException(
+      'At least one watermark layer is required.',
+    );
+  }
+  if (width <= 0 || height <= 0) {
+    throw const WatermarkerException(
+      'Overlay dimensions must be positive on iOS.',
+    );
+  }
+
+  final layerDtos = layers.map(_LayerDto.fromLayer).toList(growable: false);
+
+  try {
+    if (runInIsolate) {
+      return await Isolate.run(
+        () => _renderOverlayCgImageAddressSync(width, height, layerDtos),
+      );
+    }
+    return _renderOverlayCgImageAddressSync(width, height, layerDtos);
+  } on WatermarkerException {
+    rethrow;
+  } catch (error) {
+    throw WatermarkerException(
+      'Failed to render watermark overlay on iOS.',
+      cause: error,
+    );
+  }
+}
+
+int _renderOverlayCgImageAddressSync(
+  int width,
+  int height,
+  List<_LayerDto> layers,
+) {
+  return objc.autoReleasePool<int>(() {
+    var colorSpace = CGColorSpaceCreateWithName(kCGColorSpaceDisplayP3);
+    if (colorSpace == ffi.nullptr) {
+      colorSpace = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+    }
+    if (colorSpace == ffi.nullptr) {
+      throw const WatermarkerException(
+        'Failed to resolve RGB color space for overlay on iOS.',
+      );
+    }
+
+    ffi.Pointer<CGContext> ctx = ffi.nullptr;
+    final clearRectPtr = calloc<objc.CGRect>()
+      ..ref.origin.x = 0.0
+      ..ref.origin.y = 0.0
+      ..ref.size.width = width.toDouble()
+      ..ref.size.height = height.toDouble();
+
+    try {
+      ctx = CGBitmapContextCreate(
+        ffi.nullptr,
+        width,
+        height,
+        8,
+        0,
+        colorSpace,
+        CGImageAlphaInfo.kCGImageAlphaPremultipliedLast.value,
+      );
+      if (ctx == ffi.nullptr) {
+        throw const WatermarkerException(
+          'Failed to create overlay bitmap graphics context on iOS.',
+        );
+      }
+
+      CGContextClearRect(ctx, clearRectPtr.ref);
+
+      final widthDouble = width.toDouble();
+      final heightDouble = height.toDouble();
+      CGContextTranslateCTM(ctx, 0.0, heightDouble);
+      CGContextScaleCTM(ctx, 1.0, -1.0);
+
+      UIGraphicsPushContext(ctx);
+      try {
+        _drawWatermarkLayers(
+          ctx: ctx,
+          layers: layers,
+          imageWidth: widthDouble,
+          imageHeight: heightDouble,
+        );
+      } finally {
+        UIGraphicsPopContext();
+      }
+
+      final overlayCgImage = CGBitmapContextCreateImage(ctx);
+      if (overlayCgImage == ffi.nullptr) {
+        throw const WatermarkerException(
+          'Failed to create overlay CGImage on iOS.',
+        );
+      }
+      return overlayCgImage.address;
+    } finally {
+      calloc.free(clearRectPtr);
+      if (ctx != ffi.nullptr) {
+        CGContextRelease(ctx);
+      }
+      CGColorSpaceRelease(colorSpace);
+    }
+  });
 }
 
 final class _RgbaColorDto {
@@ -692,39 +811,12 @@ Uint8List? _processImageSource({
     UIGraphicsPushContext(ctx);
     try {
       baseImage.drawInRect(baseRectPtr.ref);
-
-      for (final layer in layers) {
-        switch (layer) {
-          case _TextLayerDto():
-            _drawTextLayer(
-              ctx: ctx,
-              layer: layer,
-              imageWidth: widthDouble,
-              imageHeight: heightDouble,
-            );
-          case _ImageLayerDto():
-            _drawImageLayer(
-              ctx: ctx,
-              layer: layer,
-              imageWidth: widthDouble,
-              imageHeight: heightDouble,
-            );
-          case _TiledTextLayerDto():
-            _drawTiledTextLayer(
-              ctx: ctx,
-              layer: layer,
-              imageWidth: widthDouble,
-              imageHeight: heightDouble,
-            );
-          case _TiledImageLayerDto():
-            _drawTiledImageLayer(
-              ctx: ctx,
-              layer: layer,
-              imageWidth: widthDouble,
-              imageHeight: heightDouble,
-            );
-        }
-      }
+      _drawWatermarkLayers(
+        ctx: ctx,
+        layers: layers,
+        imageWidth: widthDouble,
+        imageHeight: heightDouble,
+      );
     } finally {
       UIGraphicsPopContext();
       calloc.free(baseRectPtr);
@@ -821,6 +913,46 @@ Uint8List? _processImageSource({
     }
     if (sourcePropsPtr != ffi.nullptr) {
       CFRelease(sourcePropsPtr.cast());
+    }
+  }
+}
+
+void _drawWatermarkLayers({
+  required ffi.Pointer<CGContext> ctx,
+  required List<_LayerDto> layers,
+  required double imageWidth,
+  required double imageHeight,
+}) {
+  for (final layer in layers) {
+    switch (layer) {
+      case _TextLayerDto():
+        _drawTextLayer(
+          ctx: ctx,
+          layer: layer,
+          imageWidth: imageWidth,
+          imageHeight: imageHeight,
+        );
+      case _ImageLayerDto():
+        _drawImageLayer(
+          ctx: ctx,
+          layer: layer,
+          imageWidth: imageWidth,
+          imageHeight: imageHeight,
+        );
+      case _TiledTextLayerDto():
+        _drawTiledTextLayer(
+          ctx: ctx,
+          layer: layer,
+          imageWidth: imageWidth,
+          imageHeight: imageHeight,
+        );
+      case _TiledImageLayerDto():
+        _drawTiledImageLayer(
+          ctx: ctx,
+          layer: layer,
+          imageWidth: imageWidth,
+          imageHeight: imageHeight,
+        );
     }
   }
 }

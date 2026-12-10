@@ -9,6 +9,122 @@ import 'package:objective_c/objective_c.dart' as objc;
 import 'package:ffi/ffi.dart' as pkg_ffi;
 
 const _$objcVersionCheck = objc.ObjCVersionCheck(9, 6);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'AVAssetExportPresetHEVCHighestQuality',
+)
+external ffi.Pointer<objc.ObjCObjectImpl>
+_AVAssetExportPresetHEVCHighestQuality;
+
+objc.NSString get AVAssetExportPresetHEVCHighestQuality =>
+    objc.NSString.fromPointer(
+      _AVAssetExportPresetHEVCHighestQuality,
+      retain: true,
+      release: true,
+    );
+
+set AVAssetExportPresetHEVCHighestQuality(objc.NSString value) {
+  objc.NSString.fromPointer(
+    _AVAssetExportPresetHEVCHighestQuality,
+    retain: false,
+    release: true,
+  ).ref.release();
+  final _$$ref = value.ref;
+  _AVAssetExportPresetHEVCHighestQuality = _$$ref.retainAndReturnPointer();
+}
+
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'AVAssetExportPresetHighestQuality',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _AVAssetExportPresetHighestQuality;
+
+objc.NSString get AVAssetExportPresetHighestQuality =>
+    objc.NSString.fromPointer(
+      _AVAssetExportPresetHighestQuality,
+      retain: true,
+      release: true,
+    );
+
+set AVAssetExportPresetHighestQuality(objc.NSString value) {
+  objc.NSString.fromPointer(
+    _AVAssetExportPresetHighestQuality,
+    retain: false,
+    release: true,
+  ).ref.release();
+  final _$$ref = value.ref;
+  _AVAssetExportPresetHighestQuality = _$$ref.retainAndReturnPointer();
+}
+
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'AVAssetExportPresetLowQuality',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _AVAssetExportPresetLowQuality;
+
+objc.NSString get AVAssetExportPresetLowQuality => objc.NSString.fromPointer(
+  _AVAssetExportPresetLowQuality,
+  retain: true,
+  release: true,
+);
+
+set AVAssetExportPresetLowQuality(objc.NSString value) {
+  objc.NSString.fromPointer(
+    _AVAssetExportPresetLowQuality,
+    retain: false,
+    release: true,
+  ).ref.release();
+  final _$$ref = value.ref;
+  _AVAssetExportPresetLowQuality = _$$ref.retainAndReturnPointer();
+}
+
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'AVAssetExportPresetMediumQuality',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _AVAssetExportPresetMediumQuality;
+
+objc.NSString get AVAssetExportPresetMediumQuality => objc.NSString.fromPointer(
+  _AVAssetExportPresetMediumQuality,
+  retain: true,
+  release: true,
+);
+
+set AVAssetExportPresetMediumQuality(objc.NSString value) {
+  objc.NSString.fromPointer(
+    _AVAssetExportPresetMediumQuality,
+    retain: false,
+    release: true,
+  ).ref.release();
+  final _$$ref = value.ref;
+  _AVAssetExportPresetMediumQuality = _$$ref.retainAndReturnPointer();
+}
+
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(symbol: 'AVFileTypeMPEG4')
+external final ffi.Pointer<objc.ObjCObjectImpl> _AVFileTypeMPEG4;
+
+objc.NSString get AVFileTypeMPEG4 =>
+    objc.NSString.fromPointer(_AVFileTypeMPEG4, retain: true, release: true);
+
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'AVFileTypeQuickTimeMovie',
+)
+external final ffi.Pointer<objc.ObjCObjectImpl> _AVFileTypeQuickTimeMovie;
+
+objc.NSString get AVFileTypeQuickTimeMovie => objc.NSString.fromPointer(
+  _AVFileTypeQuickTimeMovie,
+  retain: true,
+  release: true,
+);
+
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(symbol: 'AVMediaTypeAudio')
+external final ffi.Pointer<objc.ObjCObjectImpl> _AVMediaTypeAudio;
+
+objc.NSString get AVMediaTypeAudio =>
+    objc.NSString.fromPointer(_AVMediaTypeAudio, retain: true, release: true);
+
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(symbol: 'AVMediaTypeVideo')
+external final ffi.Pointer<objc.ObjCObjectImpl> _AVMediaTypeVideo;
+
+objc.NSString get AVMediaTypeVideo =>
+    objc.NSString.fromPointer(_AVMediaTypeVideo, retain: true, release: true);
+
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>()
 external void CFRelease(ffi.Pointer<ffi.Void> cf);
 
@@ -54,6 +170,9 @@ CGColorSpaceModel CGColorSpaceGetModel(ffi.Pointer<CGColorSpace> space) {
 
 @ffi.Native<ffi.Void Function(ffi.Pointer<CGColorSpace>)>()
 external void CGColorSpaceRelease(ffi.Pointer<CGColorSpace> space);
+
+@ffi.Native<ffi.Void Function(ffi.Pointer<CGContext>, objc.CGRect)>()
+external void CGContextClearRect(ffi.Pointer<CGContext> c, objc.CGRect rect);
 
 @ffi.Native<ffi.Void Function(ffi.Pointer<CGContext>)>()
 external void CGContextRelease(ffi.Pointer<CGContext> c);
@@ -137,6 +256,9 @@ external int CGImageGetWidth(ffi.Pointer<CGImage> image);
 @ffi.Native<ffi.Void Function(ffi.Pointer<CGImage>)>()
 external void CGImageRelease(ffi.Pointer<CGImage> image);
 
+@ffi.Native<ffi.Pointer<CGImage> Function(ffi.Pointer<CGImage>)>()
+external ffi.Pointer<CGImage> CGImageRetain(ffi.Pointer<CGImage> image);
+
 @ffi.Native<
   ffi.Pointer<__CFDictionary> Function(
     ffi.Pointer<CGImageSource>,
@@ -197,6 +319,12 @@ external ffi.Pointer<CGImageSource> CGImageSourceCreateWithURL(
   ffi.Pointer<__CFURL> url,
   ffi.Pointer<__CFDictionary> options,
 );
+
+@ffi.Native<CMTime Function(ffi.Int64, ffi.Int32)>()
+external CMTime CMTimeMake(int value, int timescale);
+
+@ffi.Native<CMTimeRange Function(CMTime, CMTime)>()
+external CMTimeRange CMTimeRangeMake(CMTime start, CMTime duration);
 
 @ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(symbol: 'NSFontAttributeName')
 external ffi.Pointer<objc.ObjCObjectImpl> _NSFontAttributeName;
@@ -363,6 +491,2479 @@ external ffi.Pointer<objc.CFString> kCGImageSourceCreateThumbnailWithTransform;
 @ffi.Native<ffi.Pointer<objc.CFString>>()
 external ffi.Pointer<objc.CFString> kCGImageSourceThumbnailMaxPixelSize;
 
+@ffi.Native<CMTime>()
+external final CMTime kCMTimeZero;
+
+/// An AVAsset is an abstract class that defines AVFoundation's model for timed audiovisual media.
+///
+/// Each asset contains a collection of tracks that are intended to be presented or processed together, each of a uniform media type, including but not limited to audio, video, text, closed captions, and subtitles.
+///
+/// AVAssets are often instantiated via its concrete subclass AVURLAsset with NSURLs that refer to audiovisual media resources, such as streams (including HTTP live streams), QuickTime movie files, MP3 files, and files of other types.
+///
+/// They can also be instantiated using other concrete subclasses that extend the basic model for audiovisual media in useful ways, as AVComposition does for temporal editing.
+///
+/// Properties of assets as a whole are defined by AVAsset. Additionally, references to instances of AVAssetTracks representing tracks of the collection can be obtained, so that each of these can be examined independently.
+///
+/// Because of the nature of timed audiovisual media, upon successful initialization of an AVAsset some or all of the values for its keys may not be immediately available. The value of any key can be requested at any time, and AVAsset will always return its value synchronously, although it may have to block the calling thread in order to do so.
+///
+/// In order to avoid blocking, clients can register their interest in particular keys and to become notified when their values become available. For further details, see AVAsynchronousKeyValueLoading.h. For clients who want to examine a subset of the tracks, metadata, and other parts of the asset, asynchronous methods like -loadTracksWithMediaType:completionHandler: can be used to load this information without blocking. When using these asynchronous methods, it is not necessary to load the associated property beforehand. Swift clients can also use the load(:) method to load properties in a type safe manner.
+///
+/// On platforms other than macOS, it is particularly important to avoid blocking. To preserve responsiveness, a synchronous request that blocks for too long (eg, a property request on an asset on a slow HTTP server) may lead to media services being reset.
+///
+/// To play an instance of AVAsset, initialize an instance of AVPlayerItem with it, use the AVPlayerItem to set up its presentation state (such as whether only a limited timeRange of the asset should be played, etc.), and provide the AVPlayerItem to an AVPlayer according to whether the items is to be played by itself or together with a collection of other items. Full details available in AVPlayerItem.h and AVPlayer.h.
+///
+/// AVAssets can also be inserted into AVMutableCompositions in order to assemble audiovisual constructs from one or more source assets.
+extension type AVAsset._(objc.ObjCObject object$)
+    implements
+        objc.ObjCObject,
+        objc.NSObject,
+        objc.NSCopying,
+        AVAsynchronousKeyValueLoading {
+  /// Constructs a [AVAsset] that points to the same underlying object as [other].
+  AVAsset.as(objc.ObjCObject other) : object$ = other {
+    objc.checkOsVersionInternal(
+      'AVAsset',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Constructs a [AVAsset] that wraps the given raw object pointer.
+  AVAsset.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal(
+      'AVAsset',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [AVAsset].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_AVAsset,
+        );
+}
+
+extension AVAsset$Methods on AVAsset {
+  /// Indicates the duration of the asset.
+  ///
+  /// If @"providesPreciseDurationAndTiming" is NO, a best-available estimate of the duration is returned. The degree of precision preferred for timing-related properties can be set at initialization time for assets initialized with URLs
+  ///
+  /// - Seealso: AVURLAssetPreferPreciseDurationAndTimingKey for AVURLAsset below.
+  CMTime get duration {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVAsset.duration',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ptr = pkg_ffi.calloc<CMTime>();
+    objc.useMsgSendVariants
+        ? _objc_msgSend_1f8hvjsStret($ptr, _$$ref.pointer, _sel_duration)
+        : $ptr.ref = _objc_msgSend_1f8hvjs(_$$ref.pointer, _sel_duration);
+    final $finalizable = $ptr.cast<ffi.Uint8>().asTypedList(
+      ffi.sizeOf<CMTime>(),
+      finalizer: pkg_ffi.calloc.nativeFree,
+    );
+    return ffi.Struct.create<CMTime>($finalizable);
+  }
+}
+
+/// AVAssetAsynchronousLoading
+extension AVAssetAsynchronousLoading on AVAsset {}
+
+/// AVAssetChapterInspection
+extension AVAssetChapterInspection on AVAsset {}
+
+/// AVAssetCompositionUtility
+extension AVAssetCompositionUtility on AVURLAsset {}
+
+/// An AVAssetExportSession creates a new timed media resource from the contents of an existing AVAsset in the form described by a specified export preset.
+///
+/// Prior to initializing an instance of AVAssetExportSession, you can invoke
+/// +allExportPresets to obtain the complete list of presets available. Use
+/// +exportPresetsCompatibleWithAsset: to obtain a list of presets that are compatible
+/// with a specific AVAsset.
+///
+/// To configure an export, initialize an AVAssetExportSession with an AVAsset that contains
+/// the source media, an AVAssetExportPreset, the output file type, (a UTI string from
+/// those defined in AVMediaFormat.h) and the output URL.
+///
+/// After configuration is complete, invoke exportAsynchronouslyWithCompletionHandler:
+/// to start the export process. This method returns immediately; the export is performed
+/// asynchronously. Invoke the -progress method to check on the progress. Note that in
+/// some cases, depending on the capabilities of the device, when multiple exports are
+/// attempted at the same time some may be queued until others have been completed. When
+/// this happens, the status of a queued export will indicate that it's "waiting".
+///
+/// Whether the export fails, completes, or is cancelled, the completion handler you
+/// supply to -exportAsynchronouslyWithCompletionHandler: will be called. Upon
+/// completion, the status property indicates whether the export has completed
+/// successfully. If it has failed, the value of the error property supplies additional
+/// information about the reason for the failure.
+extension type AVAssetExportSession._(objc.ObjCObject object$)
+    implements objc.ObjCObject, objc.NSObject {
+  /// Constructs a [AVAssetExportSession] that points to the same underlying object as [other].
+  AVAssetExportSession.as(objc.ObjCObject other) : object$ = other {
+    objc.checkOsVersionInternal(
+      'AVAssetExportSession',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Constructs a [AVAssetExportSession] that wraps the given raw object pointer.
+  AVAssetExportSession.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal(
+      'AVAssetExportSession',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [AVAssetExportSession].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_AVAssetExportSession,
+        );
+
+  /// Returns an instance of AVAssetExportSession for the specified source asset and preset.
+  ///
+  /// If the specified asset belongs to a mutable subclass of AVAsset, AVMutableComposition or AVMutableMovie, the results of any export-related operation are undefined if you mutate the asset after the operation commences. These operations include but are not limited to: 1) testing the compatibility of export presets with the asset, 2) calculating the maximum duration or estimated length of the output file, and 3) the export operation itself.
+  ///
+  /// - Parameter asset: An AVAsset object that is intended to be exported.
+  /// - Parameter presetName: An NSString specifying the name of the preset template for the export.
+  ///
+  /// - Returns: An instance of AVAssetExportSession.
+  static AVAssetExportSession? exportSessionWithAsset(
+    AVAsset asset, {
+    required objc.NSString presetName,
+  }) {
+    final _$$ref = asset.ref;
+    final _$$ref$1 = presetName.ref;
+    objc.checkOsVersionInternal(
+      'AVAssetExportSession.exportSessionWithAsset:presetName:',
+      iOS: (false, (4, 1, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_15qeuct(
+      _class_AVAssetExportSession,
+      _sel_exportSessionWithAsset_presetName_,
+      _$$ref.pointer,
+      _$$ref$1.pointer,
+    );
+    return $ret.address == 0
+        ? null
+        : AVAssetExportSession.fromPointer($ret, retain: true, release: true);
+  }
+}
+
+extension AVAssetExportSession$Methods on AVAssetExportSession {
+  /// Cancels the execution of an export session.
+  ///
+  /// Cancel can be invoked when the export is running.
+  void cancelExport() {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVAssetExportSession.cancelExport',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    _objc_msgSend_1pl9qdv(_$$ref.pointer, _sel_cancelExport);
+  }
+
+  /// Describes the error that occured if the export status is AVAssetExportSessionStatusFailed.
+  objc.NSError? get error {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVAssetExportSession.error',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_error);
+    return $ret.address == 0
+        ? null
+        : objc.NSError.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// Specifies the progress of the export on a scale from 0 to 1.0. A value of 0 means the export has not yet begun, A value of 1.0 means the export is complete. This property is not key-value observable.
+  double get progress {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVAssetExportSession.progress',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_2cgrxlFpret(_$$ref.pointer, _sel_progress)
+        : _objc_msgSend_2cgrxl(_$$ref.pointer, _sel_progress);
+  }
+
+  /// Indicates the type of file to be written by the export session.
+  ///
+  /// The value of this property must be set before you invoke -exportAsynchronouslyWithCompletionHandler:; otherwise -exportAsynchronouslyWithCompletionHandler: will raise an NSInternalInconsistencyException. Setting the value of this property to a file type that's not among the session's supported file types will result in an NSInvalidArgumentException. See supportedFileTypes.
+  set outputFileType(objc.NSString? value) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = value?.ref;
+    objc.checkOsVersionInternal(
+      'AVAssetExportSession.setOutputFileType:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    _objc_msgSend_xtuoz7(
+      _$$ref.pointer,
+      _sel_setOutputFileType_,
+      _$$ref$1?.pointer ?? ffi.nullptr,
+    );
+  }
+
+  /// Indicates the URL of the export session's output. You may use [[UTType typeWithIdentifier:outputFileType] preferredFilenameExtension] to obtain an appropriate path extension for the outputFileType you have specified. For more information, see <UniformTypeIdentifiers/UTType.h>.
+  set outputURL(objc.NSURL? value) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = value?.ref;
+    objc.checkOsVersionInternal(
+      'AVAssetExportSession.setOutputURL:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    _objc_msgSend_xtuoz7(
+      _$$ref.pointer,
+      _sel_setOutputURL_,
+      _$$ref$1?.pointer ?? ffi.nullptr,
+    );
+  }
+
+  /// Indicates that the output file should be optimized for network use, e.g. that a QuickTime movie file should support "fast start".
+  set shouldOptimizeForNetworkUse(bool value) {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVAssetExportSession.setShouldOptimizeForNetworkUse:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    _objc_msgSend_1s56lr9(
+      _$$ref.pointer,
+      _sel_setShouldOptimizeForNetworkUse_,
+      value,
+    );
+  }
+
+  /// Indicates the status of the export session.
+  AVAssetExportSessionStatus get status {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVAssetExportSession.status',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_195k4xu(_$$ref.pointer, _sel_status);
+    return AVAssetExportSessionStatus.fromValue($ret);
+  }
+}
+
+/// AVAssetExportSessionDurationAndLength
+extension AVAssetExportSessionDurationAndLength on AVAssetExportSession {}
+
+/// AVAssetExportSessionFileTypes
+extension AVAssetExportSessionFileTypes on AVAssetExportSession {
+  /// Indicates the types of files the target can write, according to the preset the target was initialized with.
+  ///
+  /// Does not perform an inspection of the AVAsset to determine whether its contents are compatible with the supported file types. If you need to make that determination before initiating the export, use - (void)determineCompatibleFileTypesWithCompletionHandler:(void (^)(NSArray *compatibleFileTypes))handler:.
+  objc.NSArray get supportedFileTypes {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVAssetExportSession.supportedFileTypes',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_supportedFileTypes);
+    return objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+}
+
+/// AVAssetExportSessionMediaProcessing
+extension AVAssetExportSessionMediaProcessing on AVAssetExportSession {
+  /// Indicates whether video composition is enabled for export and supplies the instructions for video composition. Ignored when export preset is AVAssetExportPresetPassthrough.
+  set videoComposition(AVVideoComposition? value) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = value?.ref;
+    objc.checkOsVersionInternal(
+      'AVAssetExportSession.setVideoComposition:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    _objc_msgSend_xtuoz7(
+      _$$ref.pointer,
+      _sel_setVideoComposition_,
+      _$$ref$1?.pointer ?? ffi.nullptr,
+    );
+  }
+}
+
+/// AVAssetExportSessionMetadata
+extension AVAssetExportSessionMetadata on AVAssetExportSession {}
+
+/// AVAssetExportSessionMultipass
+extension AVAssetExportSessionMultipass on AVAssetExportSession {}
+
+/// AVAssetExportSessionPresets
+extension AVAssetExportSessionPresets on AVAssetExportSession {}
+
+/// AVAssetExportSessionResumable
+extension AVAssetExportSessionResumable on AVAssetExportSession {}
+
+enum AVAssetExportSessionStatus {
+  AVAssetExportSessionStatusUnknown(0),
+  AVAssetExportSessionStatusWaiting(1),
+  AVAssetExportSessionStatusExporting(2),
+  AVAssetExportSessionStatusCompleted(3),
+  AVAssetExportSessionStatusFailed(4),
+  AVAssetExportSessionStatusCancelled(5);
+
+  final int value;
+  const AVAssetExportSessionStatus(this.value);
+
+  static AVAssetExportSessionStatus fromValue(int value) => switch (value) {
+    0 => AVAssetExportSessionStatusUnknown,
+    1 => AVAssetExportSessionStatusWaiting,
+    2 => AVAssetExportSessionStatusExporting,
+    3 => AVAssetExportSessionStatusCompleted,
+    4 => AVAssetExportSessionStatusFailed,
+    5 => AVAssetExportSessionStatusCancelled,
+    _ => throw ArgumentError(
+      'Unknown value for AVAssetExportSessionStatus: $value',
+    ),
+  };
+}
+
+/// AVAssetFragments
+extension AVAssetFragments on AVAsset {}
+
+/// AVAssetMediaSelection
+extension AVAssetMediaSelection on AVAsset {}
+
+/// AVAssetMetadataReading
+extension AVAssetMetadataReading on AVAsset {}
+
+/// AVAssetProtectedContent
+extension AVAssetProtectedContent on AVAsset {}
+
+/// AVAssetReferenceRestrictions
+extension AVAssetReferenceRestrictions on AVAsset {}
+
+/// AVAssetTrack
+extension type AVAssetTrack._(objc.ObjCObject object$)
+    implements
+        objc.ObjCObject,
+        objc.NSObject,
+        objc.NSCopying,
+        AVAsynchronousKeyValueLoading {
+  /// Constructs a [AVAssetTrack] that points to the same underlying object as [other].
+  AVAssetTrack.as(objc.ObjCObject other) : object$ = other {
+    assert(isA(object$));
+  }
+
+  /// Constructs a [AVAssetTrack] that wraps the given raw object pointer.
+  AVAssetTrack.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [AVAssetTrack].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_AVAssetTrack,
+        );
+}
+
+extension AVAssetTrack$Methods on AVAssetTrack {
+  /// Indicates the persistent unique identifier for this track of the asset
+  int get trackID {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVAssetTrack.trackID',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    return _objc_msgSend_1gcq84o(_$$ref.pointer, _sel_trackID);
+  }
+}
+
+/// AVAssetTrackBasicPropertiesAndCharacteristics
+extension AVAssetTrackBasicPropertiesAndCharacteristics on AVAssetTrack {}
+
+/// AVAssetTrackInspection
+extension AVAssetTrackInspection on AVAsset {
+  /// Provides an array of AVAssetTracks of the asset that present media of the specified media type.
+  ///
+  /// Becomes callable without blocking when the key @"tracks" has been loaded
+  ///
+  /// - Parameter mediaType: The media type according to which AVAsset filters its AVAssetTracks. (Media types are defined in AVMediaFormat.h.)
+  ///
+  /// - Returns: An NSArray of AVAssetTracks; may be empty if no tracks of the specified media type are available.
+  @Deprecated('Use loadTracksWithMediaType:completionHandler: instead')
+  objc.NSArray tracksWithMediaType(objc.NSString mediaType) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = mediaType.ref;
+    objc.checkOsVersionInternal(
+      'AVAsset.tracksWithMediaType:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_1sotr3r(
+      _$$ref.pointer,
+      _sel_tracksWithMediaType_,
+      _$$ref$1.pointer,
+    );
+    return objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+}
+
+/// AVAssetTrackLanguageProperties
+extension AVAssetTrackLanguageProperties on AVAssetTrack {}
+
+/// AVAssetTrackMetadataReading
+extension AVAssetTrackMetadataReading on AVAssetTrack {}
+
+/// AVAssetTrackPropertiesForAudibleCharacteristic
+extension AVAssetTrackPropertiesForAudibleCharacteristic on AVAssetTrack {}
+
+/// AVAssetTrackPropertiesForFrameBasedCharacteristic
+extension AVAssetTrackPropertiesForFrameBasedCharacteristic on AVAssetTrack {
+  /// For tracks that carry a full frame per media sample, indicates the frame rate of the track in units of frames per second.
+  ///
+  /// For field-based video tracks that carry one field per media sample, the value of this property is the field rate, not the frame rate.
+  double get nominalFrameRate {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVAssetTrack.nominalFrameRate',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_2cgrxlFpret(_$$ref.pointer, _sel_nominalFrameRate)
+        : _objc_msgSend_2cgrxl(_$$ref.pointer, _sel_nominalFrameRate);
+  }
+}
+
+/// AVAssetTrackPropertiesForVisualCharacteristic
+extension AVAssetTrackPropertiesForVisualCharacteristic on AVAssetTrack {
+  /// Indicates the natural dimensions of the media data referenced by the track as a CGSize
+  objc.CGSize get naturalSize {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVAssetTrack.naturalSize',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    return _objc_msgSend_1vdfken(_$$ref.pointer, _sel_naturalSize);
+  }
+
+  /// Indicates the transform specified in the track's storage container as the preferred transformation of the visual media data for display purposes; its value is often but not always CGAffineTransformIdentity
+  CGAffineTransform get preferredTransform {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVAssetTrack.preferredTransform',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ptr = pkg_ffi.calloc<CGAffineTransform>();
+    objc.useMsgSendVariants
+        ? _objc_msgSend_5qswvjStret(
+            $ptr,
+            _$$ref.pointer,
+            _sel_preferredTransform,
+          )
+        : $ptr.ref = _objc_msgSend_5qswvj(
+            _$$ref.pointer,
+            _sel_preferredTransform,
+          );
+    final $finalizable = $ptr.cast<ffi.Uint8>().asTypedList(
+      ffi.sizeOf<CGAffineTransform>(),
+      finalizer: pkg_ffi.calloc.nativeFree,
+    );
+    return ffi.Struct.create<CGAffineTransform>($finalizable);
+  }
+}
+
+/// AVAssetTrackSampleCursorProvision
+extension AVAssetTrackSampleCursorProvision on AVAssetTrack {}
+
+/// AVAssetTrackSegments
+extension AVAssetTrackSegments on AVAssetTrack {}
+
+/// AVAssetTrackTemporalProperties
+extension AVAssetTrackTemporalProperties on AVAssetTrack {
+  /// Indicates the timeRange of the track within the overall timeline of the asset; a track with CMTIME_COMPARE_INLINE(timeRange.start, >, kCMTimeZero) will initially present an empty interval.
+  CMTimeRange get timeRange {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVAssetTrack.timeRange',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ptr = pkg_ffi.calloc<CMTimeRange>();
+    objc.useMsgSendVariants
+        ? _objc_msgSend_rynxlpStret($ptr, _$$ref.pointer, _sel_timeRange)
+        : $ptr.ref = _objc_msgSend_rynxlp(_$$ref.pointer, _sel_timeRange);
+    final $finalizable = $ptr.cast<ffi.Uint8>().asTypedList(
+      ffi.sizeOf<CMTimeRange>(),
+      finalizer: pkg_ffi.calloc.nativeFree,
+    );
+    return ffi.Struct.create<CMTimeRange>($finalizable);
+  }
+}
+
+/// AVAssetTrackTrackAssociations
+extension AVAssetTrackTrackAssociations on AVAssetTrack {}
+
+/// AVAssetUsability
+extension AVAssetUsability on AVAsset {}
+
+/// AVAssetVariantInspection
+extension AVAssetVariantInspection on AVURLAsset {}
+
+/// AVAssetVideoCompositionUtility
+extension AVAssetVideoCompositionUtility on AVAsset {}
+
+/// WARNING: AVAsynchronousKeyValueLoading is a stub. To generate bindings for this class, include
+/// AVAsynchronousKeyValueLoading in your config's objc-protocols list.
+///
+/// AVAsynchronousKeyValueLoading
+extension type AVAsynchronousKeyValueLoading._(objc.ObjCProtocol object$)
+    implements objc.ObjCProtocol {
+  /// Constructs a [AVAsynchronousKeyValueLoading] that points to the same underlying object as [other].
+  AVAsynchronousKeyValueLoading.as(objc.ObjCObject other) : object$ = other;
+
+  /// Constructs a [AVAsynchronousKeyValueLoading] that wraps the given raw object pointer.
+  AVAsynchronousKeyValueLoading.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCProtocol(other, retain: retain, release: release);
+}
+
+/// AVComposition
+extension type AVComposition._(objc.ObjCObject object$)
+    implements objc.ObjCObject, AVAsset, objc.NSMutableCopying {
+  /// Constructs a [AVComposition] that points to the same underlying object as [other].
+  AVComposition.as(objc.ObjCObject other) : object$ = other {
+    objc.checkOsVersionInternal(
+      'AVComposition',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Constructs a [AVComposition] that wraps the given raw object pointer.
+  AVComposition.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal(
+      'AVComposition',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [AVComposition].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_AVComposition,
+        );
+
+  /// alloc
+  static AVComposition alloc() {
+    final $ret = _objc_msgSend_151sglz(_class_AVComposition, _sel_alloc);
+    return AVComposition.fromPointer($ret, retain: false, release: true);
+  }
+
+  /// allocWithZone:
+  static AVComposition allocWithZone(ffi.Pointer<objc.NSZone> zone) {
+    final $ret = _objc_msgSend_1cwp428(
+      _class_AVComposition,
+      _sel_allocWithZone_,
+      zone,
+    );
+    return AVComposition.fromPointer($ret, retain: false, release: true);
+  }
+
+  /// Returns an instance of AVAsset for inspection of a media resource.
+  ///
+  /// Returns a newly allocated instance of a subclass of AVAsset initialized with the specified URL.
+  ///
+  /// - Parameter URL: An instance of NSURL that references a media resource.
+  ///
+  /// - Returns: An instance of AVAsset.
+  static AVComposition assetWithURL(objc.NSURL URL) {
+    final _$$ref = URL.ref;
+    objc.checkOsVersionInternal(
+      'AVComposition.assetWithURL:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_1sotr3r(
+      _class_AVComposition,
+      _sel_assetWithURL_,
+      _$$ref.pointer,
+    );
+    return AVComposition.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// new
+  static AVComposition new$() {
+    final $ret = _objc_msgSend_151sglz(_class_AVComposition, _sel_new);
+    return AVComposition.fromPointer($ret, retain: false, release: true);
+  }
+
+  /// Returns a new instance of AVComposition constructed with the default `new` method.
+  AVComposition() : this.as(new$().object$);
+}
+
+extension AVComposition$Methods on AVComposition {
+  /// !
+  /// @property       URLAssetInitializationOptions
+  /// @abstract       Specifies the initialization options for the creation of AVURLAssets by the receiver, e.g. AVURLAssetPreferPreciseDurationAndTimingKey. The default behavior for creation of AVURLAssets by an AVComposition is equivalent to the behavior of +[AVURLAsset URLAssetWithURL:options:] when specifying no initialization options.
+  /// @discussion
+  /// AVCompositions create AVURLAssets internally for URLs specified by AVCompositionTrackSegments of AVCompositionTracks, as needed, whenever AVCompositionTrackSegments were originally added to a track via -[AVMutableCompositionTrack setSegments:] rather than by inserting timeranges of already existing AVAssets or AVAssetTracks.
+  /// The value of URLAssetInitializationOptions can be specified at the time an AVMutableComposition is created via +compositionWithURLAssetInitializationOptions:.
+  objc.NSDictionary get URLAssetInitializationOptions {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVComposition.URLAssetInitializationOptions',
+      iOS: (false, (9, 0, 0)),
+      macOS: (false, (10, 11, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(
+      _$$ref.pointer,
+      _sel_URLAssetInitializationOptions,
+    );
+    return objc.NSDictionary.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// init
+  AVComposition init() {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVComposition.init',
+      iOS: (false, (2, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(
+      _$$ref.retainAndReturnPointer(),
+      _sel_init,
+    );
+    return AVComposition.fromPointer($ret, retain: false, release: true);
+  }
+
+  /// !
+  /// @property       naturalSize
+  /// @abstract       Indicates the authored size of the visual portion of the composition.
+  objc.CGSize get naturalSize {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVComposition.naturalSize',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    return _objc_msgSend_1vdfken(_$$ref.pointer, _sel_naturalSize);
+  }
+
+  /// !
+  /// @property       tracks
+  /// @abstract       Provides the array of AVCompositionTracks contained by the composition.
+  objc.NSArray get tracks {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVComposition.tracks',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_tracks);
+    return objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+}
+
+/// AVCompositionTrack
+extension type AVCompositionTrack._(objc.ObjCObject object$)
+    implements objc.ObjCObject, AVAssetTrack {
+  /// Constructs a [AVCompositionTrack] that points to the same underlying object as [other].
+  AVCompositionTrack.as(objc.ObjCObject other) : object$ = other {
+    assert(isA(object$));
+  }
+
+  /// Constructs a [AVCompositionTrack] that wraps the given raw object pointer.
+  AVCompositionTrack.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [AVCompositionTrack].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_AVCompositionTrack,
+        );
+
+  /// alloc
+  static AVCompositionTrack alloc() {
+    final $ret = _objc_msgSend_151sglz(_class_AVCompositionTrack, _sel_alloc);
+    return AVCompositionTrack.fromPointer($ret, retain: false, release: true);
+  }
+
+  /// allocWithZone:
+  static AVCompositionTrack allocWithZone(ffi.Pointer<objc.NSZone> zone) {
+    final $ret = _objc_msgSend_1cwp428(
+      _class_AVCompositionTrack,
+      _sel_allocWithZone_,
+      zone,
+    );
+    return AVCompositionTrack.fromPointer($ret, retain: false, release: true);
+  }
+}
+
+extension AVCompositionTrack$Methods on AVCompositionTrack {
+  /// formatDescriptionReplacements
+  objc.NSArray get formatDescriptionReplacements {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVCompositionTrack.formatDescriptionReplacements',
+      iOS: (false, (13, 0, 0)),
+      macOS: (false, (10, 15, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(
+      _$$ref.pointer,
+      _sel_formatDescriptionReplacements,
+    );
+    return objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// segmentForTrackTime:
+  AVCompositionTrackSegment? segmentForTrackTime(CMTime trackTime) {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVCompositionTrack.segmentForTrackTime:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_1l5b37y(
+      _$$ref.pointer,
+      _sel_segmentForTrackTime_,
+      trackTime,
+    );
+    return $ret.address == 0
+        ? null
+        : AVCompositionTrackSegment.fromPointer(
+            $ret,
+            retain: true,
+            release: true,
+          );
+  }
+
+  /// segments
+  objc.NSArray get segments {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVCompositionTrack.segments',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_segments);
+    return objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+}
+
+/// WARNING: AVCompositionTrackSegment is a stub. To generate bindings for this class, include
+/// AVCompositionTrackSegment in your config's objc-interfaces list.
+///
+/// AVCompositionTrackSegment
+extension type AVCompositionTrackSegment._(objc.ObjCObject object$)
+    implements objc.ObjCObject {
+  /// Constructs a [AVCompositionTrackSegment] that points to the same underlying object as [other].
+  AVCompositionTrackSegment.as(objc.ObjCObject other) : object$ = other {}
+
+  /// Constructs a [AVCompositionTrackSegment] that wraps the given raw object pointer.
+  AVCompositionTrackSegment.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {}
+}
+
+/// WARNING: AVContentKeyRecipient is a stub. To generate bindings for this class, include
+/// AVContentKeyRecipient in your config's objc-protocols list.
+///
+/// AVContentKeyRecipient
+extension type AVContentKeyRecipient._(objc.ObjCProtocol object$)
+    implements objc.ObjCProtocol {
+  /// Constructs a [AVContentKeyRecipient] that points to the same underlying object as [other].
+  AVContentKeyRecipient.as(objc.ObjCObject other) : object$ = other;
+
+  /// Constructs a [AVContentKeyRecipient] that wraps the given raw object pointer.
+  AVContentKeyRecipient.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCProtocol(other, retain: retain, release: release);
+}
+
+/// AVMediaExtension
+extension AVMediaExtension on AVURLAsset {}
+
+/// AVMutableComposition
+extension type AVMutableComposition._(objc.ObjCObject object$)
+    implements objc.ObjCObject, AVComposition {
+  /// Constructs a [AVMutableComposition] that points to the same underlying object as [other].
+  AVMutableComposition.as(objc.ObjCObject other) : object$ = other {
+    objc.checkOsVersionInternal(
+      'AVMutableComposition',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Constructs a [AVMutableComposition] that wraps the given raw object pointer.
+  AVMutableComposition.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal(
+      'AVMutableComposition',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [AVMutableComposition].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_AVMutableComposition,
+        );
+
+  /// !
+  /// @method         composition
+  /// @abstract       Returns an empty AVMutableComposition.
+  static AVMutableComposition composition() {
+    objc.checkOsVersionInternal(
+      'AVMutableComposition.composition',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(
+      _class_AVMutableComposition,
+      _sel_composition,
+    );
+    return AVMutableComposition.fromPointer($ret, retain: true, release: true);
+  }
+}
+
+extension AVMutableComposition$Methods on AVMutableComposition {}
+
+/// AVMutableCompositionCompositionLevelEditing
+extension AVMutableCompositionCompositionLevelEditing on AVMutableComposition {}
+
+/// AVMutableCompositionTrack
+extension type AVMutableCompositionTrack._(objc.ObjCObject object$)
+    implements objc.ObjCObject, AVCompositionTrack {
+  /// Constructs a [AVMutableCompositionTrack] that points to the same underlying object as [other].
+  AVMutableCompositionTrack.as(objc.ObjCObject other) : object$ = other {
+    objc.checkOsVersionInternal(
+      'AVMutableCompositionTrack',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Constructs a [AVMutableCompositionTrack] that wraps the given raw object pointer.
+  AVMutableCompositionTrack.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal(
+      'AVMutableCompositionTrack',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [AVMutableCompositionTrack].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_AVMutableCompositionTrack,
+        );
+}
+
+extension AVMutableCompositionTrack$Methods on AVMutableCompositionTrack {
+  /// insertTimeRange:ofTrack:atTime:error:
+  bool insertTimeRange(
+    CMTimeRange timeRange, {
+    required AVAssetTrack ofTrack,
+    required CMTime atTime,
+  }) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = ofTrack.ref;
+    objc.checkOsVersionInternal(
+      'AVMutableCompositionTrack.insertTimeRange:ofTrack:atTime:error:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $err = pkg_ffi.calloc<ffi.Pointer<objc.ObjCObjectImpl>>();
+    try {
+      final $ret = _objc_msgSend_p2fczr(
+        _$$ref.pointer,
+        _sel_insertTimeRange_ofTrack_atTime_error_,
+        timeRange,
+        _$$ref$1.pointer,
+        atTime,
+        $err,
+      );
+      objc.NSErrorException.checkErrorPointer($err.value);
+      return $ret;
+    } finally {
+      pkg_ffi.calloc.free($err);
+    }
+  }
+
+  /// setPreferredTransform:
+  set preferredTransform(CGAffineTransform value) {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVMutableCompositionTrack.setPreferredTransform:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    _objc_msgSend_qgt66z(_$$ref.pointer, _sel_setPreferredTransform_, value);
+  }
+}
+
+/// AVMutableCompositionTrackFormatDescriptionReplacement
+extension AVMutableCompositionTrackFormatDescriptionReplacement
+    on AVMutableCompositionTrack {}
+
+/// AVMutableCompositionTrackInspection
+extension AVMutableCompositionTrackInspection on AVMutableComposition {}
+
+/// AVMutableCompositionTrackLevelEditing
+extension AVMutableCompositionTrackLevelEditing on AVMutableComposition {
+  /// !
+  /// @method         addMutableTrackWithMediaType:preferredTrackID:
+  /// @abstract       Adds an empty track to a mutable composition.
+  /// @param          mediaType
+  /// The media type of the new track.
+  /// @param          preferredTrackID
+  /// Specifies the preferred track ID for the new track. If you do not need to specify a preferred track ID, pass kCMPersistentTrackID_Invalid. Otherwise the preferred track ID will be used for the new track, provided that it is not currently in use and has not previously been used.
+  /// @result         An instance of AVMutableCompositionTrack representing the new track. Its actual trackID is available via its @"trackID" key.
+  /// @discussion
+  /// If the specified preferred track ID is not available, or kCMPersistentTrackID_Invalid was passed in, a unique track ID will be generated.
+  AVMutableCompositionTrack? addMutableTrackWithMediaType(
+    objc.NSString mediaType, {
+    required int preferredTrackID,
+  }) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = mediaType.ref;
+    objc.checkOsVersionInternal(
+      'AVMutableComposition.addMutableTrackWithMediaType:preferredTrackID:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_qeqja8(
+      _$$ref.pointer,
+      _sel_addMutableTrackWithMediaType_preferredTrackID_,
+      _$$ref$1.pointer,
+      preferredTrackID,
+    );
+    return $ret.address == 0
+        ? null
+        : AVMutableCompositionTrack.fromPointer(
+            $ret,
+            retain: true,
+            release: true,
+          );
+  }
+}
+
+/// AVMutableVideoComposition
+extension type AVMutableVideoComposition._(objc.ObjCObject object$)
+    implements objc.ObjCObject, AVVideoComposition {
+  /// Constructs a [AVMutableVideoComposition] that points to the same underlying object as [other].
+  AVMutableVideoComposition.as(objc.ObjCObject other) : object$ = other {
+    objc.checkOsVersionInternal(
+      'AVMutableVideoComposition',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Constructs a [AVMutableVideoComposition] that wraps the given raw object pointer.
+  AVMutableVideoComposition.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal(
+      'AVMutableVideoComposition',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [AVMutableVideoComposition].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_AVMutableVideoComposition,
+        );
+
+  /// Returns a new instance of AVMutableVideoComposition.
+  ///
+  /// The returned AVMutableVideoComposition will have a frameDuration of kCMTimeZero, a renderSize of {0.0, 0.0}, a nil array of instructions, and a nil animationTool.
+  static AVMutableVideoComposition videoComposition() {
+    objc.checkOsVersionInternal(
+      'AVMutableVideoComposition.videoComposition',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(
+      _class_AVMutableVideoComposition,
+      _sel_videoComposition,
+    );
+    return AVMutableVideoComposition.fromPointer(
+      $ret,
+      retain: true,
+      release: true,
+    );
+  }
+}
+
+extension AVMutableVideoComposition$Methods on AVMutableVideoComposition {
+  /// Indicates a special video composition tool for use of Core Animation; may be nil
+  set animationTool$1(AVVideoCompositionCoreAnimationTool? value) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = value?.ref;
+    objc.checkOsVersionInternal(
+      'AVMutableVideoComposition.setAnimationTool:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    _objc_msgSend_xtuoz7(
+      _$$ref.pointer,
+      _sel_setAnimationTool_,
+      _$$ref$1?.pointer ?? ffi.nullptr,
+    );
+  }
+
+  /// Indicates the interval which the video composition, when enabled, should render composed video frames
+  set frameDuration$1(CMTime value) {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVMutableVideoComposition.setFrameDuration:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    _objc_msgSend_1hznzoi(_$$ref.pointer, _sel_setFrameDuration_, value);
+  }
+
+  /// Indicates instructions for video composition via an NSArray of instances of classes implementing the AVVideoCompositionInstruction protocol.
+  ///
+  /// For the first instruction in the array, timeRange.start must be less than or equal to the earliest time for which playback or other processing will be attempted (note that this will typically be kCMTimeZero). For subsequent instructions, timeRange.start must be equal to the prior instruction's end time. The end time of the last instruction must be greater than or equal to the latest time for which playback or other processing will be attempted (note that this will often be the duration of the asset with which the instance of AVVideoComposition is associated).
+  set instructions$1(objc.NSArray value) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = value.ref;
+    objc.checkOsVersionInternal(
+      'AVMutableVideoComposition.setInstructions:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    _objc_msgSend_xtuoz7(
+      _$$ref.pointer,
+      _sel_setInstructions_,
+      _$$ref$1.pointer,
+    );
+  }
+
+  /// Indicates the size at which the video composition, when enabled, should render
+  set renderSize$1(objc.CGSize value) {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVMutableVideoComposition.setRenderSize:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    _objc_msgSend_13lgpwz(_$$ref.pointer, _sel_setRenderSize_, value);
+  }
+}
+
+/// Indicates the color space of the frames output from the video composition.
+///
+/// Collectively the properties colorPrimaries, colorYCbCrMatrix, and colorTransferFunction define the color space that the rendered frames will be tagged with. For custom video compositing these properties are also used to specify the required color space of the source frames.
+///
+/// For examples of common color spaces see AVVideoSettings.h.
+///
+/// How to preserve the color space of the source frames:
+///
+/// Decide which color space to be preserved by examining the source asset's video tracks. Copy the source track's primaries, matrix and transfer function into the video composition's colorPrimaries, colorYCbCrMatrix and colorTransferFunction respectively.
+///
+/// - When using custom video compositing
+/// Setting these properties will cause source frames to be converted into the specified color space and tagged as such. New frames allocated using -[AVVideoCompositionRenderContext newPixelBuffer] will also be tagged correctly.
+///
+/// - When using Core Image via videoCompositionWithAsset:options:applyingCIFiltersWithHandler:
+/// Setting these properties will cause source frames to be converted into the specified color space and tagged as such. The source frames provided as CIImages will have the appropriate CGColorSpace applied. The color space is preserved when the output CIImage is finally rendered internally.
+///
+/// - When using basic compositing (i.e. AVVideoCompositionLayerInstruction)
+/// Setting these properties will ensure that the internal compositor renders (or passes through) frames in specified color space and are tagged as such.
+extension AVMutableVideoCompositionColorimetery on AVMutableVideoComposition {}
+
+/// AVMutableVideoCompositionFiltering
+extension AVMutableVideoCompositionFiltering on AVMutableVideoComposition {}
+
+/// AVMutableVideoCompositionInstruction
+extension type AVMutableVideoCompositionInstruction._(objc.ObjCObject object$)
+    implements objc.ObjCObject, AVVideoCompositionInstruction {
+  /// Constructs a [AVMutableVideoCompositionInstruction] that points to the same underlying object as [other].
+  AVMutableVideoCompositionInstruction.as(objc.ObjCObject other)
+    : object$ = other {
+    objc.checkOsVersionInternal(
+      'AVMutableVideoCompositionInstruction',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Constructs a [AVMutableVideoCompositionInstruction] that wraps the given raw object pointer.
+  AVMutableVideoCompositionInstruction.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal(
+      'AVMutableVideoCompositionInstruction',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [AVMutableVideoCompositionInstruction].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_AVMutableVideoCompositionInstruction,
+        );
+
+  /// Returns a new instance of AVMutableVideoCompositionInstruction.
+  ///
+  /// The returned AVMutableVideoCompositionInstruction will have a timeRange of kCMTimeRangeInvalid, a NULL backgroundColor, and a nil array of layerInstructions.
+  static AVMutableVideoCompositionInstruction videoCompositionInstruction() {
+    objc.checkOsVersionInternal(
+      'AVMutableVideoCompositionInstruction.videoCompositionInstruction',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(
+      _class_AVMutableVideoCompositionInstruction,
+      _sel_videoCompositionInstruction,
+    );
+    return AVMutableVideoCompositionInstruction.fromPointer(
+      $ret,
+      retain: true,
+      release: true,
+    );
+  }
+}
+
+extension AVMutableVideoCompositionInstruction$Methods
+    on AVMutableVideoCompositionInstruction {
+  /// Provides an array of instances of AVVideoCompositionLayerInstruction that specify how video frames from source tracks should be layered and composed.
+  ///
+  /// Tracks are layered in the composition according to the top-to-bottom order of the layerInstructions array; the track with trackID of the first instruction in the array will be layered on top, with the track with the trackID of the second instruction immediately underneath, etc.
+  /// If this key is nil, the output will be a fill of the background color.
+  set layerInstructions$1(objc.NSArray value) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = value.ref;
+    objc.checkOsVersionInternal(
+      'AVMutableVideoCompositionInstruction.setLayerInstructions:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    _objc_msgSend_xtuoz7(
+      _$$ref.pointer,
+      _sel_setLayerInstructions_,
+      _$$ref$1.pointer,
+    );
+  }
+
+  /// Indicates the timeRange during which the instruction is effective. Note requirements for the timeRanges of instructions described in connection with AVVideoComposition's instructions key above.
+  set timeRange$1(CMTimeRange value) {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVMutableVideoCompositionInstruction.setTimeRange:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    _objc_msgSend_1k8xwk9(_$$ref.pointer, _sel_setTimeRange_, value);
+  }
+}
+
+/// AVMutableVideoCompositionLayerInstruction
+extension type AVMutableVideoCompositionLayerInstruction._(
+  objc.ObjCObject object$
+)
+    implements objc.ObjCObject, AVVideoCompositionLayerInstruction {
+  /// Constructs a [AVMutableVideoCompositionLayerInstruction] that points to the same underlying object as [other].
+  AVMutableVideoCompositionLayerInstruction.as(objc.ObjCObject other)
+    : object$ = other {
+    objc.checkOsVersionInternal(
+      'AVMutableVideoCompositionLayerInstruction',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Constructs a [AVMutableVideoCompositionLayerInstruction] that wraps the given raw object pointer.
+  AVMutableVideoCompositionLayerInstruction.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal(
+      'AVMutableVideoCompositionLayerInstruction',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [AVMutableVideoCompositionLayerInstruction].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_AVMutableVideoCompositionLayerInstruction,
+        );
+
+  /// Returns a new instance of AVMutableVideoCompositionLayerInstruction with no transform or opacity ramps and a trackID set to the specified track's trackID.
+  ///
+  /// - Parameter track: A reference to an AVAssetTrack.
+  static AVMutableVideoCompositionLayerInstruction
+  videoCompositionLayerInstructionWithAssetTrack(AVAssetTrack track) {
+    final _$$ref = track.ref;
+    objc.checkOsVersionInternal(
+      'AVMutableVideoCompositionLayerInstruction.videoCompositionLayerInstructionWithAssetTrack:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_1sotr3r(
+      _class_AVMutableVideoCompositionLayerInstruction,
+      _sel_videoCompositionLayerInstructionWithAssetTrack_,
+      _$$ref.pointer,
+    );
+    return AVMutableVideoCompositionLayerInstruction.fromPointer(
+      $ret,
+      retain: true,
+      release: true,
+    );
+  }
+}
+
+extension AVMutableVideoCompositionLayerInstruction$Methods
+    on AVMutableVideoCompositionLayerInstruction {
+  /// Sets a value of the transform at a time within the timeRange of the instruction.
+  ///
+  /// For purposes of spatial positioning of video frames, the origin is in the top-left corner, so
+  /// (a) positive translation values in an affine transform move a video frame right and down; and
+  /// (b) with an identity transform a video frame is positioned with its top-left corner in the top-left corner of the composited frame.
+  /// Video frames shall be interpreted at their display sizes (as described by CVImageBufferGetDisplaySize,
+  /// ie, taking pixel aspect ratio attachments into account) before any affine transform is applied.
+  ///
+  /// Sets a fixed transform to apply from the specified time until the next time at which a transform is set; this is the same as setting a flat ramp for that time range.
+  /// Before the first specified time for which a transform is set, the affine transform is held constant at the value of CGAffineTransformIdentity;
+  /// after the last time for which a transform is set, the affine transform is held constant at that last value;
+  ///
+  /// This method throws an exception if time is not numeric.
+  ///
+  /// - Parameter transform: The transform to be applied at the specified time. See the discussion below of how transforms are applied to video frames.
+  /// - Parameter time: A time value within the timeRange of the composition instruction.
+  void setTransform(CGAffineTransform transform, {required CMTime atTime}) {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVMutableVideoCompositionLayerInstruction.setTransform:atTime:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    _objc_msgSend_xc48t0(
+      _$$ref.pointer,
+      _sel_setTransform_atTime_,
+      transform,
+      atTime,
+    );
+  }
+}
+
+/// AVURLAsset provides access to the AVAsset model for timed audiovisual media referenced by URL.
+///
+/// Note that although instances of AVURLAsset are immutable, values for its keys may not be immediately available without blocking. See the discussion of the class AVAsset above regarding the availability of values for keys and the use of AVAsynchronousKeyValueLoading.
+///
+/// Once an AVURLAsset's value for a key is available, it will not change. AVPlayerItem provides access to information that can change dynamically during playback; see AVPlayerItem.duration and AVPlayerItem.tracks.
+///
+/// AVURLAssets can be initialized with NSURLs that refer to audiovisual media resources, such as streams (including HTTP live streams), QuickTime movie files, MP3 files, and files of other types.
+///
+/// Subclasses of this type that are used from Swift must fulfill the requirements of a Sendable type.
+extension type AVURLAsset._(objc.ObjCObject object$)
+    implements objc.ObjCObject, AVAsset {
+  /// Constructs a [AVURLAsset] that points to the same underlying object as [other].
+  AVURLAsset.as(objc.ObjCObject other) : object$ = other {
+    objc.checkOsVersionInternal(
+      'AVURLAsset',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Constructs a [AVURLAsset] that wraps the given raw object pointer.
+  AVURLAsset.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal(
+      'AVURLAsset',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [AVURLAsset].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_AVURLAsset,
+        );
+
+  /// Returns an instance of AVURLAsset for inspection of a media resource.
+  ///
+  /// - Parameter URL: An instance of NSURL that references a media resource.
+  /// - Parameter options: An instance of NSDictionary that contains keys for specifying options for the initialization of the AVURLAsset. See AVURLAssetPreferPreciseDurationAndTimingKey and AVURLAssetReferenceRestrictionsKey above.
+  ///
+  /// - Returns: An instance of AVURLAsset.
+  static AVURLAsset URLAssetWithURL(
+    objc.NSURL URL, {
+    objc.NSDictionary? options,
+  }) {
+    final _$$ref = URL.ref;
+    final _$$ref$1 = options?.ref;
+    objc.checkOsVersionInternal(
+      'AVURLAsset.URLAssetWithURL:options:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_15qeuct(
+      _class_AVURLAsset,
+      _sel_URLAssetWithURL_options_,
+      _$$ref.pointer,
+      _$$ref$1?.pointer ?? ffi.nullptr,
+    );
+    return AVURLAsset.fromPointer($ret, retain: true, release: true);
+  }
+}
+
+extension AVURLAsset$Methods on AVURLAsset {}
+
+/// AVURLAssetCache
+extension AVURLAssetCache on AVURLAsset {}
+
+/// AVURLAssetContentKeyEligibility
+extension AVURLAssetContentKeyEligibility on AVURLAsset {}
+
+/// AVURLAssets can be shared through any interface that supports passing NSItemProviders. Note that only AVURLAssets with file URLs can be added to NSItemProviders. Attempting to share assets with non file URLs will result in an error.
+///
+/// AVURLAssets can be retrieved from NSItemProviders by directly requesting an AVURLAsset through -[NSItemProvider loadObjectOfClass:completionHandler:]. Requesting data representations of AVURLAssets is not supported. File representations of AVURLAssets will be sent without copying the underlying media and the receiver will be extended readonly sandbox access to the sender's original URL until the AVURLAsset is deallocated. Use of NSFileCoordinator and NSFilePresenter is recommended for both the sender and receive to coordinate possible changes in the file's state once sharing has been completed.
+extension AVURLAssetNSItemProvider on AVURLAsset {}
+
+/// AVURLAssetURLHandling
+extension AVURLAssetURLHandling on AVURLAsset {}
+
+/// An AVVideoComposition object represents an immutable video composition.
+///
+/// A video composition describes, for any time in the aggregate time range of its instructions, the number and IDs of video tracks that are to be used in order to produce a composed video frame corresponding to that time. When AVFoundation's built-in video compositor is used, the instructions an AVVideoComposition contain can specify a spatial transformation, an opacity value, and a cropping rectangle for each video source, and these can vary over time via simple linear ramping functions.
+///
+/// A client can implement their own custom video compositor by implementing the AVVideoCompositing protocol; a custom video compositor is provided with pixel buffers for each of its video sources during playback and other operations and can perform arbitrary graphical operations on them in order to produce visual output.
+///
+/// Subclasses of this type that are used from Swift must fulfill the requirements of a Sendable type.
+extension type AVVideoComposition._(objc.ObjCObject object$)
+    implements
+        objc.ObjCObject,
+        objc.NSObject,
+        objc.NSCopying,
+        objc.NSMutableCopying {
+  /// Constructs a [AVVideoComposition] that points to the same underlying object as [other].
+  AVVideoComposition.as(objc.ObjCObject other) : object$ = other {
+    objc.checkOsVersionInternal(
+      'AVVideoComposition',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Constructs a [AVVideoComposition] that wraps the given raw object pointer.
+  AVVideoComposition.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal(
+      'AVVideoComposition',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [AVVideoComposition].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_AVVideoComposition,
+        );
+}
+
+extension AVVideoComposition$Methods on AVVideoComposition {
+  /// Indicates a special video composition tool for use of Core Animation; may be nil
+  AVVideoCompositionCoreAnimationTool? get animationTool {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoComposition.animationTool',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_animationTool);
+    return $ret.address == 0
+        ? null
+        : AVVideoCompositionCoreAnimationTool.fromPointer(
+            $ret,
+            retain: true,
+            release: true,
+          );
+  }
+
+  /// Indicates the interval which the video composition, when enabled, should render composed video frames
+  CMTime get frameDuration {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoComposition.frameDuration',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ptr = pkg_ffi.calloc<CMTime>();
+    objc.useMsgSendVariants
+        ? _objc_msgSend_1f8hvjsStret($ptr, _$$ref.pointer, _sel_frameDuration)
+        : $ptr.ref = _objc_msgSend_1f8hvjs(_$$ref.pointer, _sel_frameDuration);
+    final $finalizable = $ptr.cast<ffi.Uint8>().asTypedList(
+      ffi.sizeOf<CMTime>(),
+      finalizer: pkg_ffi.calloc.nativeFree,
+    );
+    return ffi.Struct.create<CMTime>($finalizable);
+  }
+
+  /// Indicates instructions for video composition via an NSArray of instances of classes implementing the AVVideoCompositionInstruction protocol. For the first instruction in the array, timeRange.start must be less than or equal to the earliest time for which playback or other processing will be attempted (note that this will typically be kCMTimeZero). For subsequent instructions, timeRange.start must be equal to the prior instruction's end time. The end time of the last instruction must be greater than or equal to the latest time for which playback or other processing will be attempted (note that this will often be the duration of the asset with which the instance of AVVideoComposition is associated).
+  objc.NSArray get instructions {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoComposition.instructions',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_instructions);
+    return objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// Indicates the size at which the video composition, when enabled, should render
+  objc.CGSize get renderSize {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoComposition.renderSize',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    return _objc_msgSend_1vdfken(_$$ref.pointer, _sel_renderSize);
+  }
+}
+
+/// Indicates the color space of the frames output from the video composition.
+///
+/// Collectively the properties colorPrimaries, colorYCbCrMatrix, and colorTransferFunction define the color space that the rendered frames will be tagged with. For custom video compositing these properties are also used to specify the required color space of the source frames.
+///
+/// For examples of common color spaces see AVVideoSettings.h.
+///
+/// How to preserve the color space of the source frames:
+///
+/// Decide which color space to be preserved by examining the source asset's video tracks. Copy the source track's primaries, matrix and transfer function into the video composition's colorPrimaries, colorYCbCrMatrix and colorTransferFunction respectively.
+///
+/// - When using custom video compositing
+/// Setting these properties will cause source frames to be converted into the specified color space and tagged as such. New frames allocated using -[AVVideoCompositionRenderContext newPixelBuffer] will also be tagged correctly.
+///
+/// - When using Core Image via videoCompositionWithAsset:options:applyingCIFiltersWithHandler:
+/// Setting these properties will cause source frames to be converted into the specified color space and tagged as such. The source frames provided as CIImages will have the appropriate CGColorSpace applied. The color space is preserved when the output CIImage is finally rendered internally.
+///
+/// - When using basic compositing (i.e. AVVideoCompositionLayerInstruction)
+/// Setting these properties will ensure that the internal compositor renders (or passes through) frames in specified color space and are tagged as such.
+extension AVVideoCompositionColorimetery on AVVideoComposition {}
+
+/// A tool for using Core Animation in a video composition.
+///
+/// Instances of AVVideoCompositionCoreAnimationTool are for use with offline rendering (AVAssetExportSession and AVAssetReader), not with AVPlayer.
+/// To synchronize real-time playback with other CoreAnimation layers, use AVSynchronizedLayer.
+///
+/// Any animations will be interpreted on the video's timeline, not real-time, so
+/// (a) set animation beginTimes to small positive value such as AVCoreAnimationBeginTimeAtZero rather than 0,
+/// because CoreAnimation will replace a value of 0 with CACurrentMediaTime();
+/// (b) set removedOnCompletion to NO on animations so they are not automatically removed;
+/// (c) do not use layers associated with UIViews.
+///
+/// Subclasses of this type that are used from Swift must fulfill the requirements of a Sendable type.
+extension type AVVideoCompositionCoreAnimationTool._(objc.ObjCObject object$)
+    implements objc.ObjCObject, objc.NSObject {
+  /// Constructs a [AVVideoCompositionCoreAnimationTool] that points to the same underlying object as [other].
+  AVVideoCompositionCoreAnimationTool.as(objc.ObjCObject other)
+    : object$ = other {
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionCoreAnimationTool',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Constructs a [AVVideoCompositionCoreAnimationTool] that wraps the given raw object pointer.
+  AVVideoCompositionCoreAnimationTool.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionCoreAnimationTool',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [AVVideoCompositionCoreAnimationTool].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_AVVideoCompositionCoreAnimationTool,
+        );
+
+  /// Compose the composited video frames with the Core Animation layer
+  ///
+  /// Place composited video frames in videoLayer and render animationLayer
+  /// to produce the final frame. Normally videoLayer should be in animationLayer's sublayer tree.
+  /// The animationLayer should not come from, or be added to, another layer tree.
+  /// Be aware that on iOS, CALayers backing a UIView usually have their content flipped (as defined by the
+  /// -contentsAreFlipped method). It may be required to insert a CALayer with its geometryFlipped property set
+  /// to YES in the layer hierarchy to get the same result when attaching a CALayer to a AVVideoCompositionCoreAnimationTool
+  /// as when using it to back a UIView.
+  static AVVideoCompositionCoreAnimationTool
+  videoCompositionCoreAnimationToolWithPostProcessingAsVideoLayer(
+    CALayer videoLayer, {
+    required CALayer inLayer,
+  }) {
+    final _$$ref = videoLayer.ref;
+    final _$$ref$1 = inLayer.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionCoreAnimationTool.videoCompositionCoreAnimationToolWithPostProcessingAsVideoLayer:inLayer:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_15qeuct(
+      _class_AVVideoCompositionCoreAnimationTool,
+      _sel_videoCompositionCoreAnimationToolWithPostProcessingAsVideoLayer_inLayer_,
+      _$$ref.pointer,
+      _$$ref$1.pointer,
+    );
+    return AVVideoCompositionCoreAnimationTool.fromPointer(
+      $ret,
+      retain: true,
+      release: true,
+    );
+  }
+}
+
+extension AVVideoCompositionCoreAnimationTool$Methods
+    on AVVideoCompositionCoreAnimationTool {}
+
+/// AVVideoCompositionFiltering
+extension AVVideoCompositionFiltering on AVVideoComposition {}
+
+/// An AVVideoCompositionInstruction object represents an operation to be performed by a compositor.
+///
+/// An AVVideoComposition object maintains an array of instructions to perform its composition. This class is not intended to be subclassed; instead, conform to AVVideoCompositionInstructionProtocol ("AVVideoCompositionInstruction" in Objective-C). Subclasses of this type that are used from Swift must fulfill the requirements of a Sendable type.
+extension type AVVideoCompositionInstruction._(objc.ObjCObject object$)
+    implements
+        objc.ObjCObject,
+        objc.NSObject,
+        objc.NSSecureCoding,
+        objc.NSCopying,
+        objc.NSMutableCopying,
+        AVVideoCompositionInstruction$1 {
+  /// Constructs a [AVVideoCompositionInstruction] that points to the same underlying object as [other].
+  AVVideoCompositionInstruction.as(objc.ObjCObject other) : object$ = other {
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionInstruction',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Constructs a [AVVideoCompositionInstruction] that wraps the given raw object pointer.
+  AVVideoCompositionInstruction.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionInstruction',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [AVVideoCompositionInstruction].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_AVVideoCompositionInstruction,
+        );
+
+  /// alloc
+  static AVVideoCompositionInstruction alloc() {
+    final $ret = _objc_msgSend_151sglz(
+      _class_AVVideoCompositionInstruction,
+      _sel_alloc,
+    );
+    return AVVideoCompositionInstruction.fromPointer(
+      $ret,
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// allocWithZone:
+  static AVVideoCompositionInstruction allocWithZone(
+    ffi.Pointer<objc.NSZone> zone,
+  ) {
+    final $ret = _objc_msgSend_1cwp428(
+      _class_AVVideoCompositionInstruction,
+      _sel_allocWithZone_,
+      zone,
+    );
+    return AVVideoCompositionInstruction.fromPointer(
+      $ret,
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// new
+  static AVVideoCompositionInstruction new$() {
+    final $ret = _objc_msgSend_151sglz(
+      _class_AVVideoCompositionInstruction,
+      _sel_new,
+    );
+    return AVVideoCompositionInstruction.fromPointer(
+      $ret,
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// supportsSecureCoding
+  static bool getSupportsSecureCoding() {
+    return _objc_msgSend_91o635(
+      _class_AVVideoCompositionInstruction,
+      _sel_supportsSecureCoding,
+    );
+  }
+
+  /// Pass-through initializer, for internal use in AVFoundation only
+  static AVVideoCompositionInstruction
+  videoCompositionInstructionWithInstruction(
+    AVVideoCompositionInstruction instruction,
+  ) {
+    final _$$ref = instruction.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionInstruction.videoCompositionInstructionWithInstruction:',
+      iOS: (true, null),
+      macOS: (true, null),
+    );
+    final $ret = _objc_msgSend_1sotr3r(
+      _class_AVVideoCompositionInstruction,
+      _sel_videoCompositionInstructionWithInstruction_,
+      _$$ref.pointer,
+    );
+    return AVVideoCompositionInstruction.fromPointer(
+      $ret,
+      retain: true,
+      release: true,
+    );
+  }
+
+  /// Returns a new instance of AVVideoCompositionInstruction constructed with the default `new` method.
+  AVVideoCompositionInstruction() : this.as(new$().object$);
+}
+
+extension AVVideoCompositionInstruction$Methods
+    on AVVideoCompositionInstruction {
+  /// Indicates the background color of the composition.
+  ///
+  /// Solid BGRA colors only are supported; patterns and other color refs that are not supported will be ignored.
+  /// - If the background color is not specified the video compositor will use a default backgroundColor of opaque black.
+  /// - If the rendered pixel buffer does not have alpha, the alpha value of the backgroundColor will be ignored.
+  ffi.Pointer<CGColor> get backgroundColor {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionInstruction.backgroundColor',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    return _objc_msgSend_2u9jmz(_$$ref.pointer, _sel_backgroundColor);
+  }
+
+  /// containsTweening
+  bool get containsTweening {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionInstruction.containsTweening',
+      iOS: (false, (7, 0, 0)),
+      macOS: (false, (10, 9, 0)),
+    );
+    return _objc_msgSend_91o635(_$$ref.pointer, _sel_containsTweening);
+  }
+
+  /// enablePostProcessing
+  bool get enablePostProcessing {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionInstruction.enablePostProcessing',
+      iOS: (false, (7, 0, 0)),
+      macOS: (false, (10, 9, 0)),
+    );
+    return _objc_msgSend_91o635(_$$ref.pointer, _sel_enablePostProcessing);
+  }
+
+  /// encodeWithCoder:
+  void encodeWithCoder(objc.NSCoder coder) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = coder.ref;
+    _objc_msgSend_xtuoz7(
+      _$$ref.pointer,
+      _sel_encodeWithCoder_,
+      _$$ref$1.pointer,
+    );
+  }
+
+  /// init
+  AVVideoCompositionInstruction init() {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionInstruction.init',
+      iOS: (false, (2, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(
+      _$$ref.retainAndReturnPointer(),
+      _sel_init,
+    );
+    return AVVideoCompositionInstruction.fromPointer(
+      $ret,
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// initWithCoder:
+  AVVideoCompositionInstruction? initWithCoder(objc.NSCoder coder) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = coder.ref;
+    final $ret = _objc_msgSend_1sotr3r(
+      _$$ref.retainAndReturnPointer(),
+      _sel_initWithCoder_,
+      _$$ref$1.pointer,
+    );
+    return $ret.address == 0
+        ? null
+        : AVVideoCompositionInstruction.fromPointer(
+            $ret,
+            retain: false,
+            release: true,
+          );
+  }
+
+  /// Provides an array of instances of AVVideoCompositionLayerInstruction that specify how video frames from source tracks should be layered and composed.
+  ///
+  /// Tracks are layered in the composition according to the top-to-bottom order of the layerInstructions array; the track with trackID of the first instruction in the array will be layered on top, with the track with the trackID of the second instruction immediately underneath, etc. If this key is nil, the output will be a fill of the background color.
+  objc.NSArray get layerInstructions {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionInstruction.layerInstructions',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_layerInstructions);
+    return objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// passthroughTrackID
+  int get passthroughTrackID {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionInstruction.passthroughTrackID',
+      iOS: (false, (7, 0, 0)),
+      macOS: (false, (10, 9, 0)),
+    );
+    return _objc_msgSend_1gcq84o(_$$ref.pointer, _sel_passthroughTrackID);
+  }
+
+  /// List of track IDs for which sample data should be presented to the compositor for this instruction.
+  objc.NSArray get requiredSourceSampleDataTrackIDs {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionInstruction.requiredSourceSampleDataTrackIDs',
+      iOS: (false, (15, 0, 0)),
+      macOS: (false, (12, 0, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(
+      _$$ref.pointer,
+      _sel_requiredSourceSampleDataTrackIDs,
+    );
+    return objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// requiredSourceTrackIDs
+  objc.NSArray? get requiredSourceTrackIDs {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionInstruction.requiredSourceTrackIDs',
+      iOS: (false, (7, 0, 0)),
+      macOS: (false, (10, 9, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(
+      _$$ref.pointer,
+      _sel_requiredSourceTrackIDs,
+    );
+    return $ret.address == 0
+        ? null
+        : objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// timeRange
+  CMTimeRange get timeRange {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionInstruction.timeRange',
+      iOS: (false, (7, 0, 0)),
+      macOS: (false, (10, 9, 0)),
+    );
+    final $ptr = pkg_ffi.calloc<CMTimeRange>();
+    objc.useMsgSendVariants
+        ? _objc_msgSend_rynxlpStret($ptr, _$$ref.pointer, _sel_timeRange)
+        : $ptr.ref = _objc_msgSend_rynxlp(_$$ref.pointer, _sel_timeRange);
+    final $finalizable = $ptr.cast<ffi.Uint8>().asTypedList(
+      ffi.sizeOf<CMTimeRange>(),
+      finalizer: pkg_ffi.calloc.nativeFree,
+    );
+    return ffi.Struct.create<CMTimeRange>($finalizable);
+  }
+}
+
+/// WARNING: AVVideoCompositionInstruction$1 is a stub. To generate bindings for this class, include
+/// AVVideoCompositionInstruction in your config's objc-protocols list.
+///
+/// AVVideoCompositionInstruction
+extension type AVVideoCompositionInstruction$1._(objc.ObjCProtocol object$)
+    implements objc.ObjCProtocol, objc.NSObjectProtocol {
+  /// Constructs a [AVVideoCompositionInstruction$1] that points to the same underlying object as [other].
+  AVVideoCompositionInstruction$1.as(objc.ObjCObject other) : object$ = other;
+
+  /// Constructs a [AVVideoCompositionInstruction$1] that wraps the given raw object pointer.
+  AVVideoCompositionInstruction$1.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCProtocol(other, retain: retain, release: release);
+}
+
+/// An AVVideoCompositionLayerInstruction object represents the transform, opacity, and cropping ramps to apply to a given track. Subclasses of this type that are used from Swift must fulfill the requirements of a Sendable type.
+extension type AVVideoCompositionLayerInstruction._(objc.ObjCObject object$)
+    implements
+        objc.ObjCObject,
+        objc.NSObject,
+        objc.NSSecureCoding,
+        objc.NSCopying,
+        objc.NSMutableCopying {
+  /// Constructs a [AVVideoCompositionLayerInstruction] that points to the same underlying object as [other].
+  AVVideoCompositionLayerInstruction.as(objc.ObjCObject other)
+    : object$ = other {
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionLayerInstruction',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Constructs a [AVVideoCompositionLayerInstruction] that wraps the given raw object pointer.
+  AVVideoCompositionLayerInstruction.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionLayerInstruction',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [AVVideoCompositionLayerInstruction].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_AVVideoCompositionLayerInstruction,
+        );
+
+  /// alloc
+  static AVVideoCompositionLayerInstruction alloc() {
+    final $ret = _objc_msgSend_151sglz(
+      _class_AVVideoCompositionLayerInstruction,
+      _sel_alloc,
+    );
+    return AVVideoCompositionLayerInstruction.fromPointer(
+      $ret,
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// allocWithZone:
+  static AVVideoCompositionLayerInstruction allocWithZone(
+    ffi.Pointer<objc.NSZone> zone,
+  ) {
+    final $ret = _objc_msgSend_1cwp428(
+      _class_AVVideoCompositionLayerInstruction,
+      _sel_allocWithZone_,
+      zone,
+    );
+    return AVVideoCompositionLayerInstruction.fromPointer(
+      $ret,
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// new
+  static AVVideoCompositionLayerInstruction new$() {
+    final $ret = _objc_msgSend_151sglz(
+      _class_AVVideoCompositionLayerInstruction,
+      _sel_new,
+    );
+    return AVVideoCompositionLayerInstruction.fromPointer(
+      $ret,
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// supportsSecureCoding
+  static bool getSupportsSecureCoding() {
+    return _objc_msgSend_91o635(
+      _class_AVVideoCompositionLayerInstruction,
+      _sel_supportsSecureCoding,
+    );
+  }
+
+  /// Pass-through initializer, for internal use in AVFoundation only
+  static AVVideoCompositionLayerInstruction
+  videoCompositionLayerInstructionWithLayerInstruction(
+    AVVideoCompositionLayerInstruction instruction,
+  ) {
+    final _$$ref = instruction.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionLayerInstruction.videoCompositionLayerInstructionWithLayerInstruction:',
+      iOS: (true, null),
+      macOS: (true, null),
+    );
+    final $ret = _objc_msgSend_1sotr3r(
+      _class_AVVideoCompositionLayerInstruction,
+      _sel_videoCompositionLayerInstructionWithLayerInstruction_,
+      _$$ref.pointer,
+    );
+    return AVVideoCompositionLayerInstruction.fromPointer(
+      $ret,
+      retain: true,
+      release: true,
+    );
+  }
+
+  /// Returns a new instance of AVVideoCompositionLayerInstruction constructed with the default `new` method.
+  AVVideoCompositionLayerInstruction() : this.as(new$().object$);
+}
+
+extension AVVideoCompositionLayerInstruction$Methods
+    on AVVideoCompositionLayerInstruction {
+  /// encodeWithCoder:
+  void encodeWithCoder(objc.NSCoder coder) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = coder.ref;
+    _objc_msgSend_xtuoz7(
+      _$$ref.pointer,
+      _sel_encodeWithCoder_,
+      _$$ref$1.pointer,
+    );
+  }
+
+  /// Obtains the crop rectangle ramp that includes the specified time.
+  ///
+  /// - Parameter time: If a ramp with a timeRange that contains the specified time has been set, information about the effective ramp for that time is supplied. Otherwise, information about the first ramp that starts after the specified time is supplied.
+  /// - Parameter startCropRectangle: A pointer to a CGRect to receive the starting crop rectangle value for the crop rectangle ramp. May be NULL.
+  /// - Parameter endCropRecrangle: A pointer to a CGRect to receive the ending crop rectangle value for the crop rectangle ramp. May be NULL.
+  /// - Parameter timeRange: A pointer to a CMTimeRange to receive the timeRange of the crop rectangle ramp. May be NULL.
+  ///
+  /// - Returns: An indication of success. NO will be returned if the specified time is beyond the duration of the last crop rectangle ramp that has been set.
+  bool getCropRectangleRampForTime(
+    CMTime time, {
+    required ffi.Pointer<objc.CGRect> startCropRectangle,
+    required ffi.Pointer<objc.CGRect> endCropRectangle,
+    required ffi.Pointer<CMTimeRange> timeRange,
+  }) {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionLayerInstruction.getCropRectangleRampForTime:startCropRectangle:endCropRectangle:timeRange:',
+      iOS: (false, (7, 0, 0)),
+      macOS: (false, (10, 9, 0)),
+    );
+    return _objc_msgSend_tbyky(
+      _$$ref.pointer,
+      _sel_getCropRectangleRampForTime_startCropRectangle_endCropRectangle_timeRange_,
+      time,
+      startCropRectangle,
+      endCropRectangle,
+      timeRange,
+    );
+  }
+
+  /// Obtains the opacity ramp that includes the specified time.
+  ///
+  /// - Parameter time: If a ramp with a timeRange that contains the specified time has been set, information about the effective ramp for that time is supplied. Otherwise, information about the first ramp that starts after the specified time is supplied.
+  /// - Parameter startOpacity: A pointer to a float to receive the starting opacity value for the opacity ramp. May be NULL.
+  /// - Parameter endOpacity: A pointer to a float to receive the ending opacity value for the opacity ramp. May be NULL.
+  /// - Parameter timeRange: A pointer to a CMTimeRange to receive the timeRange of the opacity ramp. May be NULL.
+  ///
+  /// - Returns: An indication of success. NO will be returned if the specified time is beyond the duration of the last opacity ramp that has been set.
+  bool getOpacityRampForTime(
+    CMTime time, {
+    required ffi.Pointer<ffi.Float> startOpacity,
+    required ffi.Pointer<ffi.Float> endOpacity,
+    required ffi.Pointer<CMTimeRange> timeRange,
+  }) {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionLayerInstruction.getOpacityRampForTime:startOpacity:endOpacity:timeRange:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    return _objc_msgSend_19tgdag(
+      _$$ref.pointer,
+      _sel_getOpacityRampForTime_startOpacity_endOpacity_timeRange_,
+      time,
+      startOpacity,
+      endOpacity,
+      timeRange,
+    );
+  }
+
+  /// Obtains the transform ramp that includes the specified time.
+  ///
+  /// - Parameter time: If a ramp with a timeRange that contains the specified time has been set, information about the effective ramp for that time is supplied. Otherwise, information about the first ramp that starts after the specified time is supplied.
+  /// - Parameter startTransform: A pointer to a float to receive the starting transform value for the transform ramp. May be NULL.
+  /// - Parameter endTransform: A pointer to a float to receive the ending transform value for the transform ramp. May be NULL.
+  /// - Parameter timeRange: A pointer to a CMTimeRange to receive the timeRange of the transform ramp. May be NULL.
+  ///
+  /// - Returns: An indication of success. NO will be returned if the specified time is beyond the duration of the last transform ramp that has been set.
+  bool getTransformRampForTime(
+    CMTime time, {
+    required ffi.Pointer<CGAffineTransform> startTransform,
+    required ffi.Pointer<CGAffineTransform> endTransform,
+    required ffi.Pointer<CMTimeRange> timeRange,
+  }) {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionLayerInstruction.getTransformRampForTime:startTransform:endTransform:timeRange:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    return _objc_msgSend_nxywtc(
+      _$$ref.pointer,
+      _sel_getTransformRampForTime_startTransform_endTransform_timeRange_,
+      time,
+      startTransform,
+      endTransform,
+      timeRange,
+    );
+  }
+
+  /// init
+  AVVideoCompositionLayerInstruction init() {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionLayerInstruction.init',
+      iOS: (false, (2, 0, 0)),
+      macOS: (false, (10, 0, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(
+      _$$ref.retainAndReturnPointer(),
+      _sel_init,
+    );
+    return AVVideoCompositionLayerInstruction.fromPointer(
+      $ret,
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// initWithCoder:
+  AVVideoCompositionLayerInstruction? initWithCoder(objc.NSCoder coder) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = coder.ref;
+    final $ret = _objc_msgSend_1sotr3r(
+      _$$ref.retainAndReturnPointer(),
+      _sel_initWithCoder_,
+      _$$ref$1.pointer,
+    );
+    return $ret.address == 0
+        ? null
+        : AVVideoCompositionLayerInstruction.fromPointer(
+            $ret,
+            retain: false,
+            release: true,
+          );
+  }
+
+  /// Indicates the trackID of the source track to which the compositor will apply the instruction.
+  int get trackID {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'AVVideoCompositionLayerInstruction.trackID',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    return _objc_msgSend_1gcq84o(_$$ref.pointer, _sel_trackID);
+  }
+}
+
+/// AVVideoCompositionValidation
+extension AVVideoCompositionValidation on AVVideoComposition {}
+
+/// CALayer
+extension type CALayer._(objc.ObjCObject object$)
+    implements
+        objc.ObjCObject,
+        objc.NSObject,
+        objc.NSSecureCoding,
+        CAMediaTiming {
+  /// Constructs a [CALayer] that points to the same underlying object as [other].
+  CALayer.as(objc.ObjCObject other) : object$ = other {
+    assert(isA(object$));
+  }
+
+  /// Constructs a [CALayer] that wraps the given raw object pointer.
+  CALayer.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [CALayer].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_CALayer,
+        );
+
+  /// Layer creation and initialization.
+  static CALayer layer() {
+    objc.checkOsVersionInternal(
+      'CALayer.layer',
+      iOS: (false, (2, 0, 0)),
+      macOS: (false, (10, 5, 0)),
+    );
+    final $ret = _objc_msgSend_151sglz(_class_CALayer, _sel_layer);
+    return CALayer.fromPointer($ret, retain: true, release: true);
+  }
+}
+
+extension CALayer$Methods on CALayer {
+  /// addSublayer:
+  void addSublayer(CALayer layer) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = layer.ref;
+    objc.checkOsVersionInternal(
+      'CALayer.addSublayer:',
+      iOS: (false, (2, 0, 0)),
+      macOS: (false, (10, 5, 0)),
+    );
+    _objc_msgSend_xtuoz7(_$$ref.pointer, _sel_addSublayer_, _$$ref$1.pointer);
+  }
+
+  /// Layer content properties and methods.
+  set contents(objc.ObjCObject? value) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = value?.ref;
+    objc.checkOsVersionInternal(
+      'CALayer.setContents:',
+      iOS: (false, (2, 0, 0)),
+      macOS: (false, (10, 5, 0)),
+    );
+    _objc_msgSend_xtuoz7(
+      _$$ref.pointer,
+      _sel_setContents_,
+      _$$ref$1?.pointer ?? ffi.nullptr,
+    );
+  }
+
+  /// setContentsScale:
+  set contentsScale(double value) {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'CALayer.setContentsScale:',
+      iOS: (false, (4, 0, 0)),
+      macOS: (false, (10, 7, 0)),
+    );
+    _objc_msgSend_hwm8nu(_$$ref.pointer, _sel_setContentsScale_, value);
+  }
+
+  /// setFrame:
+  set frame(objc.CGRect value) {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'CALayer.setFrame:',
+      iOS: (false, (2, 0, 0)),
+      macOS: (false, (10, 5, 0)),
+    );
+    _objc_msgSend_1okkq16(_$$ref.pointer, _sel_setFrame_, value);
+  }
+
+  /// setGeometryFlipped:
+  set isGeometryFlipped(bool value) {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal(
+      'CALayer.setGeometryFlipped:',
+      iOS: (false, (2, 0, 0)),
+      macOS: (false, (10, 5, 0)),
+    );
+    _objc_msgSend_1s56lr9(_$$ref.pointer, _sel_setGeometryFlipped_, value);
+  }
+}
+
+/// WARNING: CAMediaTiming is a stub. To generate bindings for this class, include
+/// CAMediaTiming in your config's objc-protocols list.
+///
+/// CAMediaTiming
+extension type CAMediaTiming._(objc.ObjCProtocol object$)
+    implements objc.ObjCProtocol {
+  /// Constructs a [CAMediaTiming] that points to the same underlying object as [other].
+  CAMediaTiming.as(objc.ObjCObject other) : object$ = other;
+
+  /// Constructs a [CAMediaTiming] that wraps the given raw object pointer.
+  CAMediaTiming.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCProtocol(other, retain: retain, release: release);
+}
+
+/// CATransaction
+extension type CATransaction._(objc.ObjCObject object$)
+    implements objc.ObjCObject, objc.NSObject {
+  /// Constructs a [CATransaction] that points to the same underlying object as [other].
+  CATransaction.as(objc.ObjCObject other) : object$ = other {
+    objc.checkOsVersionInternal(
+      'CATransaction',
+      iOS: (false, (2, 0, 0)),
+      macOS: (false, (10, 5, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Constructs a [CATransaction] that wraps the given raw object pointer.
+  CATransaction.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    objc.checkOsVersionInternal(
+      'CATransaction',
+      iOS: (false, (2, 0, 0)),
+      macOS: (false, (10, 5, 0)),
+    );
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [CATransaction].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_CATransaction,
+        );
+
+  /// begin
+  static void begin() {
+    objc.checkOsVersionInternal(
+      'CATransaction.begin',
+      iOS: (false, (2, 0, 0)),
+      macOS: (false, (10, 5, 0)),
+    );
+    _objc_msgSend_1pl9qdv(_class_CATransaction, _sel_begin);
+  }
+
+  /// commit
+  static void commit() {
+    objc.checkOsVersionInternal(
+      'CATransaction.commit',
+      iOS: (false, (2, 0, 0)),
+      macOS: (false, (10, 5, 0)),
+    );
+    _objc_msgSend_1pl9qdv(_class_CATransaction, _sel_commit);
+  }
+
+  /// setDisableActions:
+  static void setDisableActions(bool flag) {
+    objc.checkOsVersionInternal(
+      'CATransaction.setDisableActions:',
+      iOS: (false, (2, 0, 0)),
+      macOS: (false, (10, 5, 0)),
+    );
+    _objc_msgSend_1s56lr9(_class_CATransaction, _sel_setDisableActions_, flag);
+  }
+}
+
+extension CATransaction$Methods on CATransaction {}
+
+final class CGAffineTransform extends ffi.Struct {
+  @ffi.Double()
+  external double a;
+
+  @ffi.Double()
+  external double b;
+
+  @ffi.Double()
+  external double c;
+
+  @ffi.Double()
+  external double d;
+
+  @ffi.Double()
+  external double tx;
+
+  @ffi.Double()
+  external double ty;
+
+  static ffi.Pointer<CGAffineTransform> $allocate(
+    ffi.Allocator $allocator, {
+    required double a,
+    required double b,
+    required double c,
+    required double d,
+    required double tx,
+    required double ty,
+  }) => $allocator<CGAffineTransform>()
+    ..ref.a = a
+    ..ref.b = b
+    ..ref.c = c
+    ..ref.d = d
+    ..ref.tx = tx
+    ..ref.ty = ty;
+}
+
 sealed class CGBitmapInfo {
   static const kCGBitmapAlphaInfoMask = 31;
   static const kCGBitmapComponentInfoMask = 3840;
@@ -444,6 +3045,8 @@ enum CGBlendMode {
   };
 }
 
+final class CGColor extends ffi.Opaque {}
+
 final class CGColorSpace extends ffi.Opaque {}
 
 enum CGColorSpaceModel {
@@ -507,6 +3110,69 @@ enum CGImageAlphaInfo {
 final class CGImageDestination extends ffi.Opaque {}
 
 final class CGImageSource extends ffi.Opaque {}
+
+/// !
+/// @typedef	CMTime
+/// @abstract	Rational time value represented as int64/int32.
+@ffi.Packed(4)
+final class CMTime extends ffi.Struct {
+  @ffi.Int64()
+  external int value;
+
+  @ffi.Int32()
+  external int timescale;
+
+  @ffi.Uint32()
+  external int flags;
+
+  @ffi.Int64()
+  external int epoch;
+
+  static ffi.Pointer<CMTime> $allocate(
+    ffi.Allocator $allocator, {
+    required int value,
+    required int timescale,
+    required int flags,
+    required int epoch,
+  }) => $allocator<CMTime>()
+    ..ref.value = value
+    ..ref.timescale = timescale
+    ..ref.flags = flags
+    ..ref.epoch = epoch;
+}
+
+/// !
+/// @enum		CMTimeFlags
+/// @abstract	Flag bits for a CMTime.
+/// @constant	kCMTimeFlags_Valid Must be set, or the CMTime is considered invalid.
+/// Allows simple clearing (eg. with calloc or memset) for initialization
+/// of arrays of CMTime structs to "invalid". This flag must be set, even
+/// if other flags are set as well.
+/// @constant	kCMTimeFlags_HasBeenRounded Set whenever a CMTime value is rounded, or is derived from another rounded CMTime.
+/// @constant	kCMTimeFlags_PositiveInfinity Set if the CMTime is +inf.	"Implied value" flag (other struct fields are ignored).
+/// @constant	kCMTimeFlags_NegativeInfinity Set if the CMTime is -inf.	"Implied value" flag (other struct fields are ignored).
+/// @constant	kCMTimeFlags_Indefinite Set if the CMTime is indefinite/unknown. Example of usage: duration of a live broadcast.
+/// "Implied value" flag (other struct fields are ignored).
+sealed class CMTimeFlags {
+  static const kCMTimeFlags_Valid = 1;
+  static const kCMTimeFlags_HasBeenRounded = 2;
+  static const kCMTimeFlags_PositiveInfinity = 4;
+  static const kCMTimeFlags_NegativeInfinity = 8;
+  static const kCMTimeFlags_Indefinite = 16;
+  static const kCMTimeFlags_ImpliedValueFlagsMask = 28;
+}
+
+/// !
+/// @typedef	CMTimeRange
+/// @abstract	A time range represented as two CMTime structures.
+final class CMTimeRange extends ffi.Struct {
+  external CMTime start;
+
+  external CMTime duration;
+}
+
+/// DynamicColors
+extension DynamicColors on UIColor {}
 
 /// NSExtendedStringDrawing
 extension NSExtendedStringDrawing on objc.NSString {
@@ -576,6 +3242,9 @@ extension NSExtendedStringDrawing on objc.NSString {
     );
   }
 }
+
+/// NSItemProvider
+extension NSItemProvider on UIImage {}
 
 /// Constants that specify what happens when a line is too long for a container.
 enum NSLineBreakMode {
@@ -1603,6 +4272,12 @@ enum NSWritingDirection {
   };
 }
 
+/// PreconfiguredSystemImages
+extension PreconfiguredSystemImages on UIImage {}
+
+/// ProminenceSupport
+extension ProminenceSupport on UIColor {}
+
 /// UIBezierPath
 extension type UIBezierPath._(objc.ObjCObject object$)
     implements
@@ -1726,6 +4401,9 @@ extension UIColor$Methods on UIColor {
     _objc_msgSend_1pl9qdv(_$$ref.pointer, _sel_setFill);
   }
 }
+
+/// UIColorNamedColors
+extension UIColorNamedColors on UIColor {}
 
 /// UIFont
 extension type UIFont._(objc.ObjCObject object$)
@@ -1901,6 +4579,9 @@ extension UIImage$Methods on UIImage {
   }
 }
 
+/// UIImageDeprecated
+extension UIImageDeprecated on UIImage {}
+
 enum UIImageOrientation {
   UIImageOrientationUp(0),
   UIImageOrientationDown(1),
@@ -1927,6 +4608,29 @@ enum UIImageOrientation {
   };
 }
 
+/// WARNING: UIItemProviderPresentationSizeProviding is a stub. To generate bindings for this class, include
+/// UIItemProviderPresentationSizeProviding in your config's objc-protocols list.
+///
+/// UIItemProviderPresentationSizeProviding
+extension type UIItemProviderPresentationSizeProviding._(
+  objc.ObjCProtocol object$
+)
+    implements objc.ObjCProtocol, objc.NSObjectProtocol {
+  /// Constructs a [UIItemProviderPresentationSizeProviding] that points to the same underlying object as [other].
+  UIItemProviderPresentationSizeProviding.as(objc.ObjCObject other)
+    : object$ = other;
+
+  /// Constructs a [UIItemProviderPresentationSizeProviding] that wraps the given raw object pointer.
+  UIItemProviderPresentationSizeProviding.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCProtocol(other, retain: retain, release: release);
+}
+
+/// UINSItemProvider
+extension UINSItemProvider on UIColor {}
+
 final class __CFBoolean extends ffi.Opaque {}
 
 final class __CFData extends ffi.Opaque {}
@@ -1935,6 +4639,177 @@ final class __CFDictionary extends ffi.Opaque {}
 
 final class __CFURL extends ffi.Opaque {}
 
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(symbol: 'OBJC_CLASS_\$_AVAsset')
+external ffi.Pointer<objc.ObjCObjectImpl> _class_AVAsset_raw;
+final _class_AVAsset = objc.getClass(
+  "AVAsset",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_AVAsset_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_AVAssetExportSession',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class_AVAssetExportSession_raw;
+final _class_AVAssetExportSession = objc.getClass(
+  "AVAssetExportSession",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_AVAssetExportSession_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_AVAssetTrack',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class_AVAssetTrack_raw;
+final _class_AVAssetTrack = objc.getClass(
+  "AVAssetTrack",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_AVAssetTrack_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_AVComposition',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class_AVComposition_raw;
+final _class_AVComposition = objc.getClass(
+  "AVComposition",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_AVComposition_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_AVCompositionTrack',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class_AVCompositionTrack_raw;
+final _class_AVCompositionTrack = objc.getClass(
+  "AVCompositionTrack",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_AVCompositionTrack_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_AVMutableComposition',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class_AVMutableComposition_raw;
+final _class_AVMutableComposition = objc.getClass(
+  "AVMutableComposition",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_AVMutableComposition_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_AVMutableCompositionTrack',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class_AVMutableCompositionTrack_raw;
+final _class_AVMutableCompositionTrack = objc.getClass(
+  "AVMutableCompositionTrack",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_AVMutableCompositionTrack_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_AVMutableVideoComposition',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class_AVMutableVideoComposition_raw;
+final _class_AVMutableVideoComposition = objc.getClass(
+  "AVMutableVideoComposition",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_AVMutableVideoComposition_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_AVMutableVideoCompositionInstruction',
+)
+external ffi.Pointer<objc.ObjCObjectImpl>
+_class_AVMutableVideoCompositionInstruction_raw;
+final _class_AVMutableVideoCompositionInstruction = objc.getClass(
+  "AVMutableVideoCompositionInstruction",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_AVMutableVideoCompositionInstruction_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_AVMutableVideoCompositionLayerInstruction',
+)
+external ffi.Pointer<objc.ObjCObjectImpl>
+_class_AVMutableVideoCompositionLayerInstruction_raw;
+final _class_AVMutableVideoCompositionLayerInstruction = objc.getClass(
+  "AVMutableVideoCompositionLayerInstruction",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_AVMutableVideoCompositionLayerInstruction_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_AVURLAsset',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class_AVURLAsset_raw;
+final _class_AVURLAsset = objc.getClass(
+  "AVURLAsset",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_AVURLAsset_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_AVVideoComposition',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class_AVVideoComposition_raw;
+final _class_AVVideoComposition = objc.getClass(
+  "AVVideoComposition",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_AVVideoComposition_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_AVVideoCompositionCoreAnimationTool',
+)
+external ffi.Pointer<objc.ObjCObjectImpl>
+_class_AVVideoCompositionCoreAnimationTool_raw;
+final _class_AVVideoCompositionCoreAnimationTool = objc.getClass(
+  "AVVideoCompositionCoreAnimationTool",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_AVVideoCompositionCoreAnimationTool_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_AVVideoCompositionInstruction',
+)
+external ffi.Pointer<objc.ObjCObjectImpl>
+_class_AVVideoCompositionInstruction_raw;
+final _class_AVVideoCompositionInstruction = objc.getClass(
+  "AVVideoCompositionInstruction",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_AVVideoCompositionInstruction_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_AVVideoCompositionLayerInstruction',
+)
+external ffi.Pointer<objc.ObjCObjectImpl>
+_class_AVVideoCompositionLayerInstruction_raw;
+final _class_AVVideoCompositionLayerInstruction = objc.getClass(
+  "AVVideoCompositionLayerInstruction",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_AVVideoCompositionLayerInstruction_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(symbol: 'OBJC_CLASS_\$_CALayer')
+external ffi.Pointer<objc.ObjCObjectImpl> _class_CALayer_raw;
+final _class_CALayer = objc.getClass(
+  "CALayer",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_CALayer_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_CATransaction',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class_CATransaction_raw;
+final _class_CATransaction = objc.getClass(
+  "CATransaction",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_CATransaction_raw,
+  ).cast(),
+);
 @ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
   symbol: 'OBJC_CLASS_\$_NSMutableParagraphStyle',
 )
@@ -2054,6 +4929,25 @@ final _objc_msgSend_151sglz = objc.msgSendPointer
         ffi.Pointer<objc.ObjCSelector>,
       )
     >();
+final _objc_msgSend_15qeuct = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Pointer<objc.ObjCObjectImpl> Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+        )
+      >
+    >()
+    .asFunction<
+      ffi.Pointer<objc.ObjCObjectImpl> Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+      )
+    >();
 final _objc_msgSend_16go90j = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -2092,6 +4986,21 @@ final _objc_msgSend_18r320v = objc.msgSendPointer
         ffi.Pointer<objc.ObjCObjectImpl>,
       )
     >();
+final _objc_msgSend_195k4xu = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Long Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      int Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
 final _objc_msgSend_19nvye5 = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -2107,6 +5016,29 @@ final _objc_msgSend_19nvye5 = objc.msgSendPointer
         ffi.Pointer<objc.ObjCObjectImpl>,
         ffi.Pointer<objc.ObjCSelector>,
         ffi.Pointer<objc.ObjCObjectImpl>,
+      )
+    >();
+final _objc_msgSend_19tgdag = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Bool Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          CMTime,
+          ffi.Pointer<ffi.Float>,
+          ffi.Pointer<ffi.Float>,
+          ffi.Pointer<CMTimeRange>,
+        )
+      >
+    >()
+    .asFunction<
+      bool Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        CMTime,
+        ffi.Pointer<ffi.Float>,
+        ffi.Pointer<ffi.Float>,
+        ffi.Pointer<CMTimeRange>,
       )
     >();
 final _objc_msgSend_1cwp428 = objc.msgSendPointer
@@ -2149,6 +5081,53 @@ final _objc_msgSend_1dr66uk = objc.msgSendPointer
         ffi.Pointer<objc.ObjCObjectImpl>,
       )
     >();
+final _objc_msgSend_1f8hvjs = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        CMTime Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      CMTime Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_1f8hvjsStret = objc.msgSendStretPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<CMTime>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<CMTime>,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_1gcq84o = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Int32 Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      int Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
 final _objc_msgSend_1ggt4c3 = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -2170,6 +5149,23 @@ final _objc_msgSend_1ggt4c3 = objc.msgSendPointer
         double,
       )
     >();
+final _objc_msgSend_1hznzoi = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          CMTime,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        CMTime,
+      )
+    >();
 final _objc_msgSend_1k439hd = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -2189,6 +5185,23 @@ final _objc_msgSend_1k439hd = objc.msgSendPointer
         double,
       )
     >();
+final _objc_msgSend_1k8xwk9 = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          CMTimeRange,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        CMTimeRange,
+      )
+    >();
 final _objc_msgSend_1kdet46 = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -2204,6 +5217,23 @@ final _objc_msgSend_1kdet46 = objc.msgSendPointer
         ffi.Pointer<objc.ObjCObjectImpl>,
         ffi.Pointer<objc.ObjCSelector>,
         int,
+      )
+    >();
+final _objc_msgSend_1l5b37y = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Pointer<objc.ObjCObjectImpl> Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          CMTime,
+        )
+      >
+    >()
+    .asFunction<
+      ffi.Pointer<objc.ObjCObjectImpl> Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        CMTime,
       )
     >();
 final _objc_msgSend_1okkq16 = objc.msgSendPointer
@@ -2251,6 +5281,23 @@ final _objc_msgSend_1pl9qdv = objc.msgSendPointer
       void Function(
         ffi.Pointer<objc.ObjCObjectImpl>,
         ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_1s56lr9 = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Bool,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        bool,
       )
     >();
 final _objc_msgSend_1sotr3r = objc.msgSendPointer
@@ -2341,6 +5388,53 @@ final _objc_msgSend_2cgrxlFpret = objc.msgSendFpretPointer
     >()
     .asFunction<
       double Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_2u9jmz = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Pointer<CGColor> Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      ffi.Pointer<CGColor> Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_5qswvj = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        CGAffineTransform Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      CGAffineTransform Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_5qswvjStret = objc.msgSendStretPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<CGAffineTransform>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<CGAffineTransform>,
         ffi.Pointer<objc.ObjCObjectImpl>,
         ffi.Pointer<objc.ObjCSelector>,
       )
@@ -2491,6 +5585,29 @@ final _objc_msgSend_k8g3uStret = objc.msgSendStretPointer
         ffi.Pointer<objc.ObjCObjectImpl>,
       )
     >();
+final _objc_msgSend_nxywtc = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Bool Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          CMTime,
+          ffi.Pointer<CGAffineTransform>,
+          ffi.Pointer<CGAffineTransform>,
+          ffi.Pointer<CMTimeRange>,
+        )
+      >
+    >()
+    .asFunction<
+      bool Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        CMTime,
+        ffi.Pointer<CGAffineTransform>,
+        ffi.Pointer<CGAffineTransform>,
+        ffi.Pointer<CMTimeRange>,
+      )
+    >();
 final _objc_msgSend_oa8mke = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -2506,6 +5623,29 @@ final _objc_msgSend_oa8mke = objc.msgSendPointer
         ffi.Pointer<objc.ObjCObjectImpl>,
         ffi.Pointer<objc.ObjCSelector>,
         double,
+      )
+    >();
+final _objc_msgSend_p2fczr = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Bool Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          CMTimeRange,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          CMTime,
+          ffi.Pointer<ffi.Pointer<objc.ObjCObjectImpl>>,
+        )
+      >
+    >()
+    .asFunction<
+      bool Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        CMTimeRange,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        CMTime,
+        ffi.Pointer<ffi.Pointer<objc.ObjCObjectImpl>>,
       )
     >();
 final _objc_msgSend_q2wq4h = objc.msgSendPointer
@@ -2529,6 +5669,116 @@ final _objc_msgSend_q2wq4h = objc.msgSendPointer
         double,
         double,
         double,
+      )
+    >();
+final _objc_msgSend_qeqja8 = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Pointer<objc.ObjCObjectImpl> Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Int32,
+        )
+      >
+    >()
+    .asFunction<
+      ffi.Pointer<objc.ObjCObjectImpl> Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        int,
+      )
+    >();
+final _objc_msgSend_qgt66z = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          CGAffineTransform,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        CGAffineTransform,
+      )
+    >();
+final _objc_msgSend_rynxlp = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        CMTimeRange Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      CMTimeRange Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_rynxlpStret = objc.msgSendStretPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<CMTimeRange>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<CMTimeRange>,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_tbyky = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Bool Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          CMTime,
+          ffi.Pointer<objc.CGRect>,
+          ffi.Pointer<objc.CGRect>,
+          ffi.Pointer<CMTimeRange>,
+        )
+      >
+    >()
+    .asFunction<
+      bool Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        CMTime,
+        ffi.Pointer<objc.CGRect>,
+        ffi.Pointer<objc.CGRect>,
+        ffi.Pointer<CMTimeRange>,
+      )
+    >();
+final _objc_msgSend_xc48t0 = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          CGAffineTransform,
+          CMTime,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        CGAffineTransform,
+        CMTime,
       )
     >();
 final _objc_msgSend_xtuoz7 = objc.msgSendPointer
@@ -2563,15 +5813,28 @@ final _objc_msgSend_ybsdio = objc.msgSendPointer
         ffi.Pointer<objc.ObjCSelector>,
       )
     >();
+late final _sel_URLAssetInitializationOptions = objc.registerName(
+  "URLAssetInitializationOptions",
+);
+late final _sel_URLAssetWithURL_options_ = objc.registerName(
+  "URLAssetWithURL:options:",
+);
+late final _sel_addMutableTrackWithMediaType_preferredTrackID_ = objc
+    .registerName("addMutableTrackWithMediaType:preferredTrackID:");
+late final _sel_addSublayer_ = objc.registerName("addSublayer:");
 late final _sel_alignment = objc.registerName("alignment");
 late final _sel_alloc = objc.registerName("alloc");
 late final _sel_allocWithZone_ = objc.registerName("allocWithZone:");
 late final _sel_allowsDefaultTighteningForTruncation = objc.registerName(
   "allowsDefaultTighteningForTruncation",
 );
+late final _sel_animationTool = objc.registerName("animationTool");
+late final _sel_assetWithURL_ = objc.registerName("assetWithURL:");
+late final _sel_backgroundColor = objc.registerName("backgroundColor");
 late final _sel_baseWritingDirection = objc.registerName(
   "baseWritingDirection",
 );
+late final _sel_begin = objc.registerName("begin");
 late final _sel_bezierPathWithRoundedRect_cornerRadius_ = objc.registerName(
   "bezierPathWithRoundedRect:cornerRadius:",
 );
@@ -2580,9 +5843,13 @@ late final _sel_boldSystemFontOfSize_ = objc.registerName(
 );
 late final _sel_boundingRectWithSize_options_attributes_context_ = objc
     .registerName("boundingRectWithSize:options:attributes:context:");
+late final _sel_cancelExport = objc.registerName("cancelExport");
 late final _sel_colorWithRed_green_blue_alpha_ = objc.registerName(
   "colorWithRed:green:blue:alpha:",
 );
+late final _sel_commit = objc.registerName("commit");
+late final _sel_composition = objc.registerName("composition");
+late final _sel_containsTweening = objc.registerName("containsTweening");
 late final _sel_defaultParagraphStyle = objc.registerName(
   "defaultParagraphStyle",
 );
@@ -2600,9 +5867,31 @@ late final _sel_drawInRect_withAttributes_ = objc.registerName(
 late final _sel_drawWithRect_options_attributes_context_ = objc.registerName(
   "drawWithRect:options:attributes:context:",
 );
+late final _sel_duration = objc.registerName("duration");
+late final _sel_enablePostProcessing = objc.registerName(
+  "enablePostProcessing",
+);
 late final _sel_encodeWithCoder_ = objc.registerName("encodeWithCoder:");
+late final _sel_error = objc.registerName("error");
+late final _sel_exportSessionWithAsset_presetName_ = objc.registerName(
+  "exportSessionWithAsset:presetName:",
+);
 late final _sel_fill = objc.registerName("fill");
 late final _sel_firstLineHeadIndent = objc.registerName("firstLineHeadIndent");
+late final _sel_formatDescriptionReplacements = objc.registerName(
+  "formatDescriptionReplacements",
+);
+late final _sel_frameDuration = objc.registerName("frameDuration");
+late final _sel_getCropRectangleRampForTime_startCropRectangle_endCropRectangle_timeRange_ =
+    objc.registerName(
+      "getCropRectangleRampForTime:startCropRectangle:endCropRectangle:timeRange:",
+    );
+late final _sel_getOpacityRampForTime_startOpacity_endOpacity_timeRange_ = objc
+    .registerName("getOpacityRampForTime:startOpacity:endOpacity:timeRange:");
+late final _sel_getTransformRampForTime_startTransform_endTransform_timeRange_ =
+    objc.registerName(
+      "getTransformRampForTime:startTransform:endTransform:timeRange:",
+    );
 late final _sel_headIndent = objc.registerName("headIndent");
 late final _sel_hyphenationFactor = objc.registerName("hyphenationFactor");
 late final _sel_imageWithCGImage_scale_orientation_ = objc.registerName(
@@ -2611,32 +5900,83 @@ late final _sel_imageWithCGImage_scale_orientation_ = objc.registerName(
 late final _sel_imageWithData_ = objc.registerName("imageWithData:");
 late final _sel_init = objc.registerName("init");
 late final _sel_initWithCoder_ = objc.registerName("initWithCoder:");
+late final _sel_insertTimeRange_ofTrack_atTime_error_ = objc.registerName(
+  "insertTimeRange:ofTrack:atTime:error:",
+);
+late final _sel_instructions = objc.registerName("instructions");
 late final _sel_isKindOfClass_ = objc.registerName("isKindOfClass:");
+late final _sel_layer = objc.registerName("layer");
+late final _sel_layerInstructions = objc.registerName("layerInstructions");
 late final _sel_lineBreakMode = objc.registerName("lineBreakMode");
 late final _sel_lineBreakStrategy = objc.registerName("lineBreakStrategy");
 late final _sel_lineHeightMultiple = objc.registerName("lineHeightMultiple");
 late final _sel_lineSpacing = objc.registerName("lineSpacing");
 late final _sel_maximumLineHeight = objc.registerName("maximumLineHeight");
 late final _sel_minimumLineHeight = objc.registerName("minimumLineHeight");
+late final _sel_naturalSize = objc.registerName("naturalSize");
 late final _sel_new = objc.registerName("new");
+late final _sel_nominalFrameRate = objc.registerName("nominalFrameRate");
 late final _sel_paragraphSpacing = objc.registerName("paragraphSpacing");
 late final _sel_paragraphSpacingBefore = objc.registerName(
   "paragraphSpacingBefore",
 );
+late final _sel_passthroughTrackID = objc.registerName("passthroughTrackID");
+late final _sel_preferredTransform = objc.registerName("preferredTransform");
+late final _sel_progress = objc.registerName("progress");
+late final _sel_renderSize = objc.registerName("renderSize");
+late final _sel_requiredSourceSampleDataTrackIDs = objc.registerName(
+  "requiredSourceSampleDataTrackIDs",
+);
+late final _sel_requiredSourceTrackIDs = objc.registerName(
+  "requiredSourceTrackIDs",
+);
 late final _sel_scale = objc.registerName("scale");
+late final _sel_segmentForTrackTime_ = objc.registerName(
+  "segmentForTrackTime:",
+);
+late final _sel_segments = objc.registerName("segments");
 late final _sel_setAlignment_ = objc.registerName("setAlignment:");
+late final _sel_setAnimationTool_ = objc.registerName("setAnimationTool:");
+late final _sel_setContentsScale_ = objc.registerName("setContentsScale:");
+late final _sel_setContents_ = objc.registerName("setContents:");
+late final _sel_setDisableActions_ = objc.registerName("setDisableActions:");
 late final _sel_setFill = objc.registerName("setFill");
+late final _sel_setFrameDuration_ = objc.registerName("setFrameDuration:");
+late final _sel_setFrame_ = objc.registerName("setFrame:");
+late final _sel_setGeometryFlipped_ = objc.registerName("setGeometryFlipped:");
+late final _sel_setInstructions_ = objc.registerName("setInstructions:");
+late final _sel_setLayerInstructions_ = objc.registerName(
+  "setLayerInstructions:",
+);
 late final _sel_setLineBreakMode_ = objc.registerName("setLineBreakMode:");
+late final _sel_setOutputFileType_ = objc.registerName("setOutputFileType:");
+late final _sel_setOutputURL_ = objc.registerName("setOutputURL:");
+late final _sel_setPreferredTransform_ = objc.registerName(
+  "setPreferredTransform:",
+);
+late final _sel_setRenderSize_ = objc.registerName("setRenderSize:");
 late final _sel_setShadowBlurRadius_ = objc.registerName(
   "setShadowBlurRadius:",
 );
 late final _sel_setShadowColor_ = objc.registerName("setShadowColor:");
 late final _sel_setShadowOffset_ = objc.registerName("setShadowOffset:");
+late final _sel_setShouldOptimizeForNetworkUse_ = objc.registerName(
+  "setShouldOptimizeForNetworkUse:",
+);
+late final _sel_setTimeRange_ = objc.registerName("setTimeRange:");
+late final _sel_setTransform_atTime_ = objc.registerName(
+  "setTransform:atTime:",
+);
+late final _sel_setVideoComposition_ = objc.registerName(
+  "setVideoComposition:",
+);
 late final _sel_shadowBlurRadius = objc.registerName("shadowBlurRadius");
 late final _sel_shadowColor = objc.registerName("shadowColor");
 late final _sel_shadowOffset = objc.registerName("shadowOffset");
 late final _sel_size = objc.registerName("size");
 late final _sel_sizeWithAttributes_ = objc.registerName("sizeWithAttributes:");
+late final _sel_status = objc.registerName("status");
+late final _sel_supportedFileTypes = objc.registerName("supportedFileTypes");
 late final _sel_supportsSecureCoding = objc.registerName(
   "supportsSecureCoding",
 );
@@ -2645,8 +5985,29 @@ late final _sel_tabStops = objc.registerName("tabStops");
 late final _sel_tailIndent = objc.registerName("tailIndent");
 late final _sel_textBlocks = objc.registerName("textBlocks");
 late final _sel_textLists = objc.registerName("textLists");
+late final _sel_timeRange = objc.registerName("timeRange");
+late final _sel_trackID = objc.registerName("trackID");
+late final _sel_tracks = objc.registerName("tracks");
+late final _sel_tracksWithMediaType_ = objc.registerName(
+  "tracksWithMediaType:",
+);
 late final _sel_usesDefaultHyphenation = objc.registerName(
   "usesDefaultHyphenation",
 );
+late final _sel_videoComposition = objc.registerName("videoComposition");
+late final _sel_videoCompositionCoreAnimationToolWithPostProcessingAsVideoLayer_inLayer_ =
+    objc.registerName(
+      "videoCompositionCoreAnimationToolWithPostProcessingAsVideoLayer:inLayer:",
+    );
+late final _sel_videoCompositionInstruction = objc.registerName(
+  "videoCompositionInstruction",
+);
+late final _sel_videoCompositionInstructionWithInstruction_ = objc.registerName(
+  "videoCompositionInstructionWithInstruction:",
+);
+late final _sel_videoCompositionLayerInstructionWithAssetTrack_ = objc
+    .registerName("videoCompositionLayerInstructionWithAssetTrack:");
+late final _sel_videoCompositionLayerInstructionWithLayerInstruction_ = objc
+    .registerName("videoCompositionLayerInstructionWithLayerInstruction:");
 typedef instancetype = ffi.Pointer<objc.ObjCObjectImpl>;
 typedef Dartinstancetype = objc.ObjCObject;

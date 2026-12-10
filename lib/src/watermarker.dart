@@ -1,21 +1,29 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'android/android_video_watermarker_engine.dart';
 import 'android/android_watermarker_engine.dart';
+import 'ios/ios_video_watermarker_engine.dart';
 import 'ios/ios_watermarker_engine.dart';
+import 'models/video_watermark_options.dart';
 import 'models/watermark_compose.dart';
 import 'models/watermark_options.dart';
+import 'video_watermarker_engine.dart';
 import 'watermark_image_format.dart';
 import 'watermarker_engine.dart';
 
 /// High-level API for adding text, PNG/WebP image, or multi-layer watermarks
-/// using direct native interop on Android and iOS.
+/// to images and videos using direct native interop on Android and iOS.
 class Watermarker {
-  /// Creates a [Watermarker] instance, optionally overriding the native [engine]
-  /// (useful for testing).
-  Watermarker({WatermarkerEngine? engine}) : _engine = engine;
+  /// Creates a [Watermarker] instance, optionally overriding the native image
+  /// [engine] or [videoEngine] (useful for testing).
+  Watermarker({WatermarkerEngine? engine, VideoWatermarkerEngine? videoEngine})
+    : _engine = engine,
+      _videoEngine = videoEngine;
 
   final WatermarkerEngine? _engine;
+  final VideoWatermarkerEngine? _videoEngine;
 
   WatermarkerEngine _resolveEngine() {
     final override = _engine;
@@ -27,6 +35,22 @@ class Watermarker {
     }
     if (Platform.isIOS) {
       return IosWatermarkerEngine();
+    }
+    throw UnsupportedError(
+      'Watermarker currently only supports Android and iOS.',
+    );
+  }
+
+  VideoWatermarkerEngine _resolveVideoEngine() {
+    final override = _videoEngine;
+    if (override != null) {
+      return override;
+    }
+    if (Platform.isAndroid) {
+      return AndroidVideoWatermarkerEngine();
+    }
+    if (Platform.isIOS) {
+      return IosVideoWatermarkerEngine();
     }
     throw UnsupportedError(
       'Watermarker currently only supports Android and iOS.',
@@ -244,6 +268,262 @@ class Watermarker {
       outputs.add(file);
     }
     return outputs;
+  }
+
+  /// Starts an asynchronous hardware-accelerated video watermark export reading
+  /// from [inputPath], compositing [layers] onto every frame, and writing to
+  /// [outputPath].
+  ///
+  /// Returns a [VideoWatermarkTask] with a broadcast [VideoWatermarkTask.progress]
+  /// stream, completion [VideoWatermarkTask.result], and [VideoWatermarkTask.cancel].
+  VideoWatermarkTask startComposeVideo({
+    required String inputPath,
+    required String outputPath,
+    required List<WatermarkLayer> layers,
+    VideoWatermarkOptions options = const VideoWatermarkOptions(),
+    VideoWatermarkCancelToken? cancelToken,
+  }) {
+    _validateVideoPaths(inputPath, outputPath);
+    if (layers.isEmpty) {
+      throw ArgumentError.value(
+        layers,
+        'layers',
+        'At least one watermark layer is required.',
+      );
+    }
+    for (final layer in layers) {
+      layer.validate();
+    }
+    options.validate();
+
+    if (cancelToken?.isCancelled ?? false) {
+      return VideoWatermarkTask(
+        progress: const Stream<VideoWatermarkProgress>.empty(),
+        result: Future<VideoWatermarkResult>.error(
+          const VideoWatermarkCancelledException(),
+        ),
+        onCancel: () async {},
+      );
+    }
+
+    final engine = _resolveVideoEngine();
+    final progressController =
+        StreamController<VideoWatermarkProgress>.broadcast();
+    final resultCompleter = Completer<VideoWatermarkResult>();
+    VideoWatermarkTask? activeTask;
+    var cancelled = false;
+
+    Future<void> cancelExport() async {
+      if (cancelled) return;
+      cancelled = true;
+      final task = activeTask;
+      if (task != null) {
+        await task.cancel();
+      } else if (!resultCompleter.isCompleted) {
+        resultCompleter.completeError(const VideoWatermarkCancelledException());
+        if (!progressController.isClosed) {
+          await progressController.close();
+        }
+      }
+    }
+
+    cancelToken?.attach(cancelExport);
+
+    () async {
+      StreamSubscription<VideoWatermarkProgress>? progressSub;
+      try {
+        final inputFile = File(inputPath);
+        if (!await inputFile.exists()) {
+          throw FileSystemException(
+            'Input video file does not exist.',
+            inputPath,
+          );
+        }
+        if (cancelled) {
+          throw const VideoWatermarkCancelledException();
+        }
+
+        final outputFile = File(outputPath);
+        await outputFile.parent.create(recursive: true);
+        if (cancelled) {
+          throw const VideoWatermarkCancelledException();
+        }
+
+        final task = engine.startComposeVideo(
+          inputPath: inputPath,
+          outputPath: outputPath,
+          layers: List<WatermarkLayer>.unmodifiable(layers),
+          options: options,
+        );
+        activeTask = task;
+
+        progressSub = task.progress.listen(
+          (event) {
+            if (!progressController.isClosed) {
+              progressController.add(event);
+            }
+          },
+          onError: (Object error, StackTrace stackTrace) {
+            if (!progressController.isClosed) {
+              progressController.addError(error, stackTrace);
+            }
+          },
+        );
+
+        final res = await task.result;
+        if (!resultCompleter.isCompleted) {
+          resultCompleter.complete(res);
+        }
+      } catch (error, stackTrace) {
+        if (!resultCompleter.isCompleted) {
+          resultCompleter.completeError(error, stackTrace);
+        }
+      } finally {
+        await progressSub?.cancel();
+        if (!progressController.isClosed) {
+          await progressController.close();
+        }
+      }
+    }();
+
+    return VideoWatermarkTask(
+      progress: progressController.stream,
+      result: resultCompleter.future,
+      onCancel: cancelExport,
+    );
+  }
+
+  /// Composites one or more [layers] onto the video at [inputPath] and writes
+  /// the watermarked video to [outputPath].
+  Future<VideoWatermarkResult> composeVideo({
+    required String inputPath,
+    required String outputPath,
+    required List<WatermarkLayer> layers,
+    VideoWatermarkOptions options = const VideoWatermarkOptions(),
+    void Function(VideoWatermarkProgress progress)? onProgress,
+    VideoWatermarkCancelToken? cancelToken,
+  }) async {
+    final task = startComposeVideo(
+      inputPath: inputPath,
+      outputPath: outputPath,
+      layers: layers,
+      options: options,
+      cancelToken: cancelToken,
+    );
+    StreamSubscription<VideoWatermarkProgress>? subscription;
+    if (onProgress != null) {
+      subscription = task.progress.listen(onProgress);
+    }
+    try {
+      return await task.result;
+    } finally {
+      await subscription?.cancel();
+    }
+  }
+
+  /// Adds a text watermark [text] onto the video at [inputPath] and writes the
+  /// watermarked video to [outputPath].
+  Future<VideoWatermarkResult> addTextWatermarkToVideo({
+    required String inputPath,
+    required String outputPath,
+    required String text,
+    TextWatermarkOptions textOptions = const TextWatermarkOptions(),
+    VideoWatermarkOptions videoOptions = const VideoWatermarkOptions(),
+    void Function(VideoWatermarkProgress progress)? onProgress,
+    VideoWatermarkCancelToken? cancelToken,
+  }) {
+    if (text.trim().isEmpty) {
+      throw ArgumentError.value(
+        text,
+        'text',
+        'Watermark text must not be empty or whitespace.',
+      );
+    }
+    textOptions.validate();
+    return composeVideo(
+      inputPath: inputPath,
+      outputPath: outputPath,
+      layers: <WatermarkLayer>[textOptions.toLayer(text)],
+      options: videoOptions,
+      onProgress: onProgress,
+      cancelToken: cancelToken,
+    );
+  }
+
+  /// Composites a PNG or WebP [watermarkBytes] image onto the video at
+  /// [inputPath] and writes the watermarked video to [outputPath].
+  Future<VideoWatermarkResult> addImageWatermarkToVideo({
+    required String inputPath,
+    required String outputPath,
+    required Uint8List watermarkBytes,
+    ImageWatermarkOptions imageOptions = const ImageWatermarkOptions(),
+    VideoWatermarkOptions videoOptions = const VideoWatermarkOptions(),
+    void Function(VideoWatermarkProgress progress)? onProgress,
+    VideoWatermarkCancelToken? cancelToken,
+  }) {
+    _validateWatermarkImageBytes(watermarkBytes);
+    imageOptions.validate();
+    return composeVideo(
+      inputPath: inputPath,
+      outputPath: outputPath,
+      layers: <WatermarkLayer>[imageOptions.toLayer(watermarkBytes)],
+      options: videoOptions,
+      onProgress: onProgress,
+      cancelToken: cancelToken,
+    );
+  }
+
+  /// Reads a PNG or WebP watermark from [watermarkFilePath], composites it onto
+  /// the video at [inputPath], and writes the result to [outputPath].
+  Future<VideoWatermarkResult> addImageWatermarkFileToVideo({
+    required String inputPath,
+    required String watermarkFilePath,
+    required String outputPath,
+    ImageWatermarkOptions imageOptions = const ImageWatermarkOptions(),
+    VideoWatermarkOptions videoOptions = const VideoWatermarkOptions(),
+    void Function(VideoWatermarkProgress progress)? onProgress,
+    VideoWatermarkCancelToken? cancelToken,
+  }) async {
+    _validateVideoPaths(inputPath, outputPath);
+    imageOptions.validate();
+    videoOptions.validate();
+    final watermarkBytes = await _readRequiredFileBytes(
+      watermarkFilePath,
+      'Watermark image file does not exist.',
+    );
+    _validateWatermarkImageBytes(watermarkBytes);
+    return composeVideo(
+      inputPath: inputPath,
+      outputPath: outputPath,
+      layers: <WatermarkLayer>[imageOptions.toLayer(watermarkBytes)],
+      options: videoOptions,
+      onProgress: onProgress,
+      cancelToken: cancelToken,
+    );
+  }
+
+  void _validateVideoPaths(String inputPath, String outputPath) {
+    if (inputPath.trim().isEmpty) {
+      throw ArgumentError.value(
+        inputPath,
+        'inputPath',
+        'Input video path must not be empty.',
+      );
+    }
+    if (outputPath.trim().isEmpty) {
+      throw ArgumentError.value(
+        outputPath,
+        'outputPath',
+        'Output video path must not be empty.',
+      );
+    }
+    if (File(inputPath).absolute.path == File(outputPath).absolute.path) {
+      throw ArgumentError.value(
+        outputPath,
+        'outputPath',
+        'Output video path must differ from input video path.',
+      );
+    }
   }
 
   void _validateWatermarkImageBytes(Uint8List watermarkBytes) {

@@ -73,6 +73,12 @@ Future<void> main() async {
       '$sdkPath/System/Library/Frameworks/ImageIO.framework/Headers';
   final coreFoundationHeadersDir =
       '$sdkPath/System/Library/Frameworks/CoreFoundation.framework/Headers';
+  final avFoundationHeadersDir =
+      '$sdkPath/System/Library/Frameworks/AVFoundation.framework/Headers';
+  final coreMediaHeadersDir =
+      '$sdkPath/System/Library/Frameworks/CoreMedia.framework/Headers';
+  final quartzCoreHeadersDir =
+      '$sdkPath/System/Library/Frameworks/QuartzCore.framework/Headers';
 
   final compilerOptions = <String>[
     '-target',
@@ -91,6 +97,21 @@ Future<void> main() async {
     'UIBezierPath',
     'NSShadow',
     'NSMutableParagraphStyle',
+    // AVFoundation
+    'AVAsset',
+    'AVURLAsset',
+    'AVAssetTrack',
+    'AVMutableComposition',
+    'AVMutableCompositionTrack',
+    'AVVideoComposition',
+    'AVMutableVideoComposition',
+    'AVMutableVideoCompositionInstruction',
+    'AVMutableVideoCompositionLayerInstruction',
+    'AVVideoCompositionCoreAnimationTool',
+    'AVAssetExportSession',
+    // QuartzCore
+    'CALayer',
+    'CATransaction',
   };
   const includedInterfaceMethods = <String, Set<String>>{
     'UIImage': {
@@ -124,6 +145,69 @@ Future<void> main() async {
       'lineBreakMode',
       'setLineBreakMode:',
     },
+    'AVAsset': {'duration', 'tracksWithMediaType:'},
+    'AVURLAsset': {'URLAssetWithURL:options:'},
+    'AVAssetTrack': {
+      'trackID',
+      'naturalSize',
+      'preferredTransform',
+      'nominalFrameRate',
+      'timeRange',
+    },
+    'AVMutableComposition': {
+      'composition',
+      'addMutableTrackWithMediaType:preferredTrackID:',
+    },
+    'AVMutableCompositionTrack': {
+      'insertTimeRange:ofTrack:atTime:error:',
+      'setPreferredTransform:',
+    },
+    'AVVideoComposition': {
+      'renderSize',
+      'frameDuration',
+      'instructions',
+      'animationTool',
+    },
+    'AVMutableVideoComposition': {
+      'videoComposition',
+      'setRenderSize:',
+      'setFrameDuration:',
+      'setInstructions:',
+      'setAnimationTool:',
+    },
+    'AVMutableVideoCompositionInstruction': {
+      'videoCompositionInstruction',
+      'setTimeRange:',
+      'setLayerInstructions:',
+    },
+    'AVMutableVideoCompositionLayerInstruction': {
+      'videoCompositionLayerInstructionWithAssetTrack:',
+      'setTransform:atTime:',
+    },
+    'AVVideoCompositionCoreAnimationTool': {
+      'videoCompositionCoreAnimationToolWithPostProcessingAsVideoLayer:inLayer:',
+    },
+    'AVAssetExportSession': {
+      'exportSessionWithAsset:presetName:',
+      'supportedFileTypes',
+      'setOutputURL:',
+      'setOutputFileType:',
+      'setShouldOptimizeForNetworkUse:',
+      'setVideoComposition:',
+      'status',
+      'progress',
+      'error',
+      'cancelExport',
+    },
+    'CALayer': {
+      'layer',
+      'setFrame:',
+      'setContents:',
+      'setContentsScale:',
+      'setGeometryFlipped:',
+      'addSublayer:',
+    },
+    'CATransaction': {'begin', 'commit', 'setDisableActions:'},
   };
   const includedCategoryMethods = <String, Set<String>>{
     'NSStringDrawing': {'sizeWithAttributes:', 'drawInRect:withAttributes:'},
@@ -147,10 +231,12 @@ Future<void> main() async {
     'CGContextTranslateCTM',
     'CGContextScaleCTM',
     'CGContextRotateCTM',
+    'CGContextClearRect',
     'CGContextRelease',
     'CGImageGetWidth',
     'CGImageGetHeight',
     'CGImageGetColorSpace',
+    'CGImageRetain',
     'CGImageRelease',
     // ImageIO
     'CGImageSourceCreateWithURL',
@@ -164,6 +250,14 @@ Future<void> main() async {
     'CGImageDestinationFinalize',
     // CoreFoundation
     'CFRelease',
+    // CoreMedia
+    'CMTimeMake',
+    'CMTimeRangeMake',
+  };
+  const includedEnums = {
+    'CGImageAlphaInfo',
+    'AVAssetExportSessionStatus',
+    'CMTimeFlags',
   };
   const includedGlobals = {
     // UIKit
@@ -188,6 +282,17 @@ Future<void> main() async {
     'kCGImagePropertyPixelHeight',
     // CoreFoundation
     'kCFBooleanTrue',
+    // CoreMedia
+    'kCMTimeZero',
+    // AVFoundation
+    'AVMediaTypeVideo',
+    'AVMediaTypeAudio',
+    'AVFileTypeMPEG4',
+    'AVFileTypeQuickTimeMovie',
+    'AVAssetExportPresetLowQuality',
+    'AVAssetExportPresetMediumQuality',
+    'AVAssetExportPresetHighestQuality',
+    'AVAssetExportPresetHEVCHighestQuality',
   };
 
   final generator = FfiGenerator(
@@ -214,6 +319,17 @@ Future<void> main() async {
         Uri.file('$coreGraphicsHeadersDir/CoreGraphics.h'),
         Uri.file('$imageIOHeadersDir/ImageIO.h'),
         Uri.file('$coreFoundationHeadersDir/CoreFoundation.h'),
+        Uri.file('$avFoundationHeadersDir/AVAsset.h'),
+        Uri.file('$avFoundationHeadersDir/AVAssetTrack.h'),
+        Uri.file('$avFoundationHeadersDir/AVComposition.h'),
+        Uri.file('$avFoundationHeadersDir/AVCompositionTrack.h'),
+        Uri.file('$avFoundationHeadersDir/AVVideoComposition.h'),
+        Uri.file('$avFoundationHeadersDir/AVAssetExportSession.h'),
+        Uri.file('$avFoundationHeadersDir/AVMediaFormat.h'),
+        Uri.file('$coreMediaHeadersDir/CMTime.h'),
+        Uri.file('$coreMediaHeadersDir/CMTimeRange.h'),
+        Uri.file('$quartzCoreHeadersDir/CALayer.h'),
+        Uri.file('$quartzCoreHeadersDir/CATransaction.h'),
       ],
       include: (header) {
         final path = header.toFilePath();
@@ -222,7 +338,12 @@ Future<void> main() async {
             path.contains('/UIFoundation.framework/') ||
             path.contains('/CoreGraphics.framework/') ||
             path.contains('/ImageIO.framework/') ||
-            path.contains('/CoreFoundation.framework/');
+            path.contains('/CoreFoundation.framework/') ||
+            path.contains('/AVFoundation.framework/') ||
+            path.contains('/AVFCore.framework/') ||
+            path.contains('/CoreMedia.framework/') ||
+            path.contains('/QuartzCore.framework/') ||
+            path.contains('/CoreVideo.framework/');
       },
       compilerOptions: compilerOptions,
     ),
@@ -231,18 +352,20 @@ Future<void> main() async {
       Visitor(
         enumClass: (node) {
           node.silenceWarning = true;
-          if (node.originalName == 'CGImageAlphaInfo') {
+          if (includedEnums.contains(node.originalName)) {
             node.isIncluded = true;
           }
         },
         objCInterface: (node) {
+          node.includeCategories = false;
           if (includedInterfaces.contains(node.originalName)) {
             node.isIncluded = true;
-            node.includeCategories = false;
           }
         },
         objCCategory: (node) {
-          if (node.interface.originalName == 'NSString' &&
+          if (includedInterfaces.contains(node.interface.originalName)) {
+            node.isIncluded = true;
+          } else if (node.interface.originalName == 'NSString' &&
               includedCategoryMethods.containsKey(node.originalName)) {
             node.isIncluded = true;
           }
@@ -254,12 +377,18 @@ Future<void> main() async {
             final allowed = includedInterfaceMethods[parent.originalName];
             node.isIncluded =
                 allowed != null && allowed.contains(node.selector);
-          } else if (parent is ObjCCategory &&
-              parent.interface.originalName == 'NSString' &&
-              includedCategoryMethods.containsKey(parent.originalName)) {
-            final allowed = includedCategoryMethods[parent.originalName];
-            node.isIncluded =
-                allowed != null && allowed.contains(node.selector);
+          } else if (parent is ObjCCategory) {
+            if (includedInterfaces.contains(parent.interface.originalName)) {
+              final allowed =
+                  includedInterfaceMethods[parent.interface.originalName];
+              node.isIncluded =
+                  allowed != null && allowed.contains(node.selector);
+            } else if (parent.interface.originalName == 'NSString' &&
+                includedCategoryMethods.containsKey(parent.originalName)) {
+              final allowed = includedCategoryMethods[parent.originalName];
+              node.isIncluded =
+                  allowed != null && allowed.contains(node.selector);
+            }
           }
         },
         func: (node) {

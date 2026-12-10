@@ -33,6 +33,7 @@ dependencies:
   flutter:
     sdk: flutter
   image_picker: ^1.2.4
+  video_player: ^2.14.1
   fast_watermark:
     path: ../
 

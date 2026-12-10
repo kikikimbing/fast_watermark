@@ -1,15 +1,15 @@
 name: fast_watermark
-description: "Add text and PNG/WebP image watermarks on Android and iOS using direct native interop (JNI and Objective-C) with preset or custom positioning."
-version: 0.1.0
+description: "Add text, PNG/WebP logo, and tiled watermarks to images and videos on Android and iOS using direct native interop (JNI, Media3, Objective-C, AVFoundation)."
+version: 0.2.0
 repository: https://github.com/kikikimbing/fast_watermark
 issue_tracker: https://github.com/kikikimbing/fast_watermark/issues
 
 topics:
   - watermark
   - image
+  - video
   - native-interop
   - ffi
-  - jni
 
 environment:
   sdk: ^3.10.0
@@ -33,3 +33,9 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   jnigen: ^1.1.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        ffiPlugin: true

@@ -202,6 +202,78 @@ class AndroidWatermarkerEngine implements WatermarkerEngine {
   }
 }
 
+/// Isolate-sendable snapshot of [WatermarkLayer] entries for Android native
+/// bitmap rendering.
+final class SendableWatermarkLayers {
+  const SendableWatermarkLayers._(this._layers);
+
+  /// Converts [layers] (which may reference non-sendable `dart:ui` colors) into
+  /// an isolate-safe snapshot.
+  factory SendableWatermarkLayers.fromLayers(List<WatermarkLayer> layers) =>
+      SendableWatermarkLayers._(_toSendableLayers(layers));
+
+  final List<_SendableLayer> _layers;
+}
+
+/// Renders [layers] onto a transparent `ARGB_8888` [Bitmap] of size
+/// ([width], [height]), registering JNI allocations with [arena].
+///
+/// The returned [Bitmap] is also registered with [arena] for JNI reference
+/// cleanup, while pixel ownership/recycling remains with the caller.
+Bitmap renderWatermarkOverlayBitmap({
+  required int width,
+  required int height,
+  required List<WatermarkLayer> layers,
+  required Arena arena,
+}) {
+  return renderSendableWatermarkOverlayBitmap(
+    width: width,
+    height: height,
+    layers: SendableWatermarkLayers.fromLayers(layers),
+    arena: arena,
+  );
+}
+
+/// Renders pre-converted isolate-sendable [layers] onto a transparent
+/// `ARGB_8888` [Bitmap] of size ([width], [height]), registering JNI
+/// allocations with [arena].
+Bitmap renderSendableWatermarkOverlayBitmap({
+  required int width,
+  required int height,
+  required SendableWatermarkLayers layers,
+  required Arena arena,
+}) {
+  if (width <= 0 || height <= 0) {
+    throw const WatermarkerException(
+      'Overlay bitmap dimensions must be positive on Android.',
+    );
+  }
+  final argb8888 = Bitmap$Config.ARGB_8888..releasedBy(arena);
+  final overlayBitmap = Bitmap.createBitmap$10(width, height, argb8888);
+  if (overlayBitmap == null) {
+    throw const WatermarkerException(
+      'Failed to allocate watermark overlay bitmap on Android.',
+    );
+  }
+  overlayBitmap.releasedBy(arena);
+  try {
+    overlayBitmap.eraseColor(0);
+    _composeLayersOntoBitmap(overlayBitmap, layers._layers, arena);
+    return overlayBitmap;
+  } catch (error) {
+    if (!overlayBitmap.isReleased) {
+      overlayBitmap.recycle();
+    }
+    if (error is WatermarkerException) {
+      rethrow;
+    }
+    throw WatermarkerException(
+      'Failed to render watermark overlay bitmap on Android.',
+      cause: error,
+    );
+  }
+}
+
 List<_SendableLayer> _toSendableLayers(List<WatermarkLayer> layers) {
   return List<_SendableLayer>.unmodifiable(
     layers.map(

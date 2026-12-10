@@ -102,6 +102,28 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(find.text('Pick Logo (PNG / WebP)'), findsOneWidget);
+
+      // Switch to Video media mode.
+      await tester.ensureVisible(find.text('Video'));
+      await tester.tap(find.text('Video'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+
+      expect(find.text('Photo'), findsOneWidget);
+      expect(find.text('Video'), findsOneWidget);
+      expect(find.text('Record Video'), findsOneWidget);
+      expect(find.text('Pick Video'), findsOneWidget);
+      expect(find.text('H.264'), findsOneWidget);
+      expect(find.text('HEVC'), findsOneWidget);
+      expect(find.text('High'), findsOneWidget);
+      expect(find.text('Medium'), findsOneWidget);
+      expect(find.text('Low'), findsOneWidget);
+      expect(find.text('1280 px'), findsOneWidget);
+      expect(find.text('1920 px'), findsOneWidget);
+      expect(find.text('720 px'), findsOneWidget);
+      expect(find.text('Keep Audio'), findsOneWidget);
+      expect(find.text('Original Video'), findsOneWidget);
+      expect(find.text('Watermarked Video'), findsOneWidget);
     },
   );
 }

@@ -1,14 +1,18 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:video_player/video_player.dart';
 import 'package:fast_watermark/fast_watermark.dart';
 
 void main() {
   runApp(const WatermarkerExampleApp());
 }
+
+enum _MediaMode { photo, video }
 
 enum _WatermarkMode { text, image, kycTiled, infoCard }
 
@@ -30,8 +34,8 @@ class WatermarkerExampleApp extends StatelessWidget {
   }
 }
 
-/// Home page demonstrating image selection, watermark presets, pipeline
-/// options, latency measurement, and before/after previews.
+/// Home page demonstrating image and video selection, watermark presets,
+/// pipeline options, latency/progress measurement, and before/after previews.
 class WatermarkerHomePage extends StatefulWidget {
   /// Creates the [WatermarkerHomePage].
   const WatermarkerHomePage({super.key});
@@ -62,6 +66,13 @@ const List<({String label, int? value})> _maxDimensionOptions = [
   (label: '800 px', value: 800),
 ];
 
+const List<({String label, int? value})> _videoMaxDimensionOptions = [
+  (label: 'Original', value: null),
+  (label: '1280 px', value: 1280),
+  (label: '1920 px', value: 1920),
+  (label: '720 px', value: 720),
+];
+
 class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
   final Watermarker _watermarker = Watermarker();
   final ImagePicker _imagePicker = ImagePicker();
@@ -78,6 +89,9 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
         'Job ID: POD-84920',
   );
 
+  _MediaMode _mediaMode = _MediaMode.photo;
+
+  // Photo state.
   Uint8List? _originalBytes;
   Uint8List? _watermarkImageBytes;
   Uint8List? _watermarkedBytes;
@@ -86,6 +100,17 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
   String? _watermarkFileName;
   String? _errorMessage;
   bool _isProcessing = false;
+
+  // Video state.
+  String? _originalVideoPath;
+  String? _selectedVideoFileName;
+  String? _watermarkedVideoPath;
+  VideoWatermarkResult? _watermarkedVideoResult;
+  VideoWatermarkTask? _activeVideoTask;
+  StreamSubscription<VideoWatermarkProgress>? _videoProgressSub;
+  VideoWatermarkProgress? _videoProgress;
+  VideoPlayerController? _originalVideoController;
+  VideoPlayerController? _watermarkedVideoController;
 
   _WatermarkMode _watermarkMode = _WatermarkMode.text;
   _PositionMode _positionMode = _PositionMode.preset;
@@ -121,14 +146,24 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
   double _infoCardScrimOpacity = 0.67;
   double _infoCardCornerRadius = 12;
 
-  // Shared pipeline controls.
+  // Photo pipeline controls.
   int? _maxDimension;
   ExifPolicy _exifPolicy = ExifPolicy.preserve;
   WatermarkOutputFormat _outputFormat = WatermarkOutputFormat.jpeg;
   double _quality = 90;
 
+  // Video pipeline controls.
+  VideoOutputCodec _videoCodec = VideoOutputCodec.h264;
+  VideoQualityPreset _videoQuality = VideoQualityPreset.high;
+  int? _videoMaxDimension;
+  bool _includeAudio = true;
+
   @override
   void dispose() {
+    unawaited(_videoProgressSub?.cancel());
+    unawaited(_activeVideoTask?.cancel());
+    unawaited(_originalVideoController?.dispose());
+    unawaited(_watermarkedVideoController?.dispose());
     _textController.dispose();
     _kycTextController.dispose();
     _infoCardController.dispose();
@@ -142,6 +177,52 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
       final String? path = file.path;
       if (path == null) rethrow;
       return File(path).readAsBytes();
+    }
+  }
+
+  Future<VideoPlayerController?> _createInitializedVideoController(
+    String path,
+  ) async {
+    final VideoPlayerController controller = VideoPlayerController.file(
+      File(path),
+    );
+    try {
+      await controller.initialize();
+      return controller;
+    } catch (error) {
+      await controller.dispose();
+      _showError('Unable to initialize video preview: $error');
+      return null;
+    }
+  }
+
+  Future<void> _setOriginalVideo(String path, String fileName) async {
+    final VideoPlayerController? previousOriginal = _originalVideoController;
+    final VideoPlayerController? previousWatermarked =
+        _watermarkedVideoController;
+
+    setState(() {
+      _originalVideoPath = path;
+      _selectedVideoFileName = fileName;
+      _watermarkedVideoPath = null;
+      _watermarkedVideoResult = null;
+      _originalVideoController = null;
+      _watermarkedVideoController = null;
+    });
+
+    await previousOriginal?.dispose();
+    await previousWatermarked?.dispose();
+
+    final VideoPlayerController? controller =
+        await _createInitializedVideoController(path);
+    if (!mounted) {
+      await controller?.dispose();
+      return;
+    }
+    if (controller != null) {
+      setState(() {
+        _originalVideoController = controller;
+      });
     }
   }
 
@@ -188,6 +269,45 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
     }
   }
 
+  Future<void> _pickVideoFromCamera() async {
+    setState(() => _errorMessage = null);
+    try {
+      final XFile? video = await _imagePicker.pickVideo(
+        source: ImageSource.camera,
+      );
+      if (video == null) return;
+      await _setOriginalVideo(video.path, video.name);
+    } catch (error) {
+      _showError('Camera video error: $error');
+    }
+  }
+
+  Future<void> _pickVideoFromFilePicker() async {
+    setState(() => _errorMessage = null);
+    try {
+      final List<PlatformFile> files = await FilePicker.pickFiles(
+        type: FileType.video,
+      );
+      if (files.isEmpty) return;
+
+      final PlatformFile file = files.first;
+      String? path = file.path;
+      if (path == null) {
+        final Uint8List bytes = await _readPlatformFileBytes(file);
+        final File tempFile = File(
+          '${Directory.systemTemp.path}/picked_${DateTime.now().millisecondsSinceEpoch}_${file.name}',
+        );
+        await tempFile.writeAsBytes(bytes);
+        path = tempFile.path;
+      }
+
+      if (!mounted) return;
+      await _setOriginalVideo(path, file.name);
+    } catch (error) {
+      _showError('Video picker error: $error');
+    }
+  }
+
   Future<void> _pickWatermarkImage() async {
     setState(() => _errorMessage = null);
     try {
@@ -217,23 +337,94 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
     }
   }
 
-  Future<void> _applyWatermark() async {
-    final Uint8List? sourceBytes = _originalBytes;
-    if (sourceBytes == null) {
-      _showError('Please capture or pick an image first.');
-      return;
-    }
+  WatermarkCustomPosition? _buildCustomPosition() {
+    return _positionMode == _PositionMode.custom
+        ? WatermarkCustomPosition.normalized(x: _customX, y: _customY)
+        : null;
+  }
 
+  List<WatermarkLayer> _buildCurrentWatermarkLayers() {
+    final WatermarkCustomPosition? customPosition = _buildCustomPosition();
+    return switch (_watermarkMode) {
+      _WatermarkMode.text => <WatermarkLayer>[
+        TextWatermarkOptions(
+          fontSize: _fontSize,
+          color: _selectedColor,
+          position: _position,
+          customPosition: customPosition,
+          marginX: _marginX,
+          marginY: _marginY,
+          bold: _bold,
+          textAlign: _textAlign,
+          rotationDegrees: _textRotationDegrees,
+          background: _useScrimPill ? const WatermarkBackgroundStyle() : null,
+          shadow: _useDropShadow ? const WatermarkShadow() : null,
+        ).toLayer(_textController.text),
+      ],
+      _WatermarkMode.image => <WatermarkLayer>[
+        ImageWatermarkOptions(
+          position: _position,
+          customPosition: customPosition,
+          marginX: _marginX,
+          marginY: _marginY,
+          opacity: _opacity,
+          widthFraction: _widthFraction,
+          rotationDegrees: _imageRotationDegrees,
+        ).toLayer(_watermarkImageBytes!),
+      ],
+      _WatermarkMode.kycTiled => WatermarkPresets.kycTiled(
+        text: _kycTextController.text,
+        color: Colors.white.withValues(alpha: _kycOpacity),
+        angleDegrees: _kycAngleDegrees,
+        horizontalSpacing: _kycSpacing,
+        verticalSpacing: _kycSpacing,
+        stagger: _kycStagger,
+      ),
+      _WatermarkMode.infoCard => WatermarkPresets.infoCard(
+        lines: _infoCardController.text.split('\n'),
+        logoBytes: _infoCardIncludeLogo ? _watermarkImageBytes : null,
+        position: _position,
+        marginX: _marginX,
+        marginY: _marginY,
+        backgroundColor: Colors.black.withValues(alpha: _infoCardScrimOpacity),
+        borderRadius: _infoCardCornerRadius,
+      ),
+    };
+  }
+
+  bool _validateOverlayAssets() {
     if (_watermarkMode == _WatermarkMode.image &&
         _watermarkImageBytes == null) {
       _showError('Please pick a PNG or WebP watermark image first.');
-      return;
+      return false;
     }
 
     if (_watermarkMode == _WatermarkMode.infoCard &&
         _infoCardIncludeLogo &&
         _watermarkImageBytes == null) {
       _showError('Please pick a PNG or WebP logo or turn off logo overlay.');
+      return false;
+    }
+
+    return true;
+  }
+
+  Future<void> _applyWatermark() async {
+    if (_mediaMode == _MediaMode.video) {
+      await _applyVideoWatermark();
+      return;
+    }
+    await _applyPhotoWatermark();
+  }
+
+  Future<void> _applyPhotoWatermark() async {
+    final Uint8List? sourceBytes = _originalBytes;
+    if (sourceBytes == null) {
+      _showError('Please capture or pick an image first.');
+      return;
+    }
+
+    if (!_validateOverlayAssets()) {
       return;
     }
 
@@ -245,10 +436,7 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
     final Stopwatch stopwatch = Stopwatch()..start();
 
     try {
-      final WatermarkCustomPosition? customPosition =
-          _positionMode == _PositionMode.custom
-          ? WatermarkCustomPosition.normalized(x: _customX, y: _customY)
-          : null;
+      final WatermarkCustomPosition? customPosition = _buildCustomPosition();
 
       final WatermarkComposeOptions composeOptions = WatermarkComposeOptions(
         outputFormat: _outputFormat,
@@ -298,29 +486,12 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
         ),
         _WatermarkMode.kycTiled => await _watermarker.compose(
           imageBytes: sourceBytes,
-          layers: WatermarkPresets.kycTiled(
-            text: _kycTextController.text,
-            color: Colors.white.withValues(alpha: _kycOpacity),
-            angleDegrees: _kycAngleDegrees,
-            horizontalSpacing: _kycSpacing,
-            verticalSpacing: _kycSpacing,
-            stagger: _kycStagger,
-          ),
+          layers: _buildCurrentWatermarkLayers(),
           options: composeOptions,
         ),
         _WatermarkMode.infoCard => await _watermarker.compose(
           imageBytes: sourceBytes,
-          layers: WatermarkPresets.infoCard(
-            lines: _infoCardController.text.split('\n'),
-            logoBytes: _infoCardIncludeLogo ? _watermarkImageBytes : null,
-            position: _position,
-            marginX: _marginX,
-            marginY: _marginY,
-            backgroundColor: Colors.black.withValues(
-              alpha: _infoCardScrimOpacity,
-            ),
-            borderRadius: _infoCardCornerRadius,
-          ),
+          layers: _buildCurrentWatermarkLayers(),
           options: composeOptions,
         ),
       };
@@ -349,6 +520,101 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
         });
       }
     }
+  }
+
+  Future<void> _applyVideoWatermark() async {
+    final String? inputPath = _originalVideoPath;
+    if (inputPath == null) {
+      _showError('Please record or pick a video first.');
+      return;
+    }
+
+    if (!_validateOverlayAssets()) {
+      return;
+    }
+
+    final VideoPlayerController? previousWatermarked =
+        _watermarkedVideoController;
+
+    setState(() {
+      _isProcessing = true;
+      _errorMessage = null;
+      _videoProgress = null;
+      _watermarkedVideoPath = null;
+      _watermarkedVideoResult = null;
+      _watermarkedVideoController = null;
+    });
+
+    await previousWatermarked?.dispose();
+
+    try {
+      final List<WatermarkLayer> layers = _buildCurrentWatermarkLayers();
+      final String outputPath =
+          '${Directory.systemTemp.path}/fast_watermark_${DateTime.now().millisecondsSinceEpoch}.mp4';
+
+      final VideoWatermarkTask task = _watermarker.startComposeVideo(
+        inputPath: inputPath,
+        outputPath: outputPath,
+        layers: layers,
+        options: VideoWatermarkOptions(
+          codec: _videoCodec,
+          qualityPreset: _videoQuality,
+          maxDimension: _videoMaxDimension,
+          includeAudio: _includeAudio,
+        ),
+      );
+
+      _activeVideoTask = task;
+      _videoProgressSub = task.progress.listen((
+        VideoWatermarkProgress progress,
+      ) {
+        if (!mounted) return;
+        setState(() {
+          _videoProgress = progress;
+        });
+      });
+
+      final VideoWatermarkResult result = await task.result;
+      if (!mounted) return;
+
+      final VideoPlayerController? controller =
+          await _createInitializedVideoController(result.outputFile.path);
+      if (!mounted) {
+        await controller?.dispose();
+        return;
+      }
+
+      setState(() {
+        _watermarkedVideoPath = result.outputFile.path;
+        _watermarkedVideoResult = result;
+        _watermarkedVideoController = controller;
+      });
+    } on VideoWatermarkCancelledException catch (error) {
+      _showError(error.message);
+    } on UnsupportedError catch (error) {
+      _showError(
+        error.message ?? 'Watermarking is only supported on Android and iOS.',
+      );
+    } on WatermarkerException catch (error) {
+      _showError(error.message);
+    } on ArgumentError catch (error) {
+      _showError(error.message?.toString() ?? error.toString());
+    } catch (error) {
+      _showError('Failed to watermark video: $error');
+    } finally {
+      await _videoProgressSub?.cancel();
+      _videoProgressSub = null;
+      _activeVideoTask = null;
+      if (mounted) {
+        setState(() {
+          _isProcessing = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _cancelVideoWatermark() async {
+    await _activeVideoTask?.cancel();
   }
 
   void _showError(String message) {
@@ -390,6 +656,13 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
     }
     final double mb = kb / 1024;
     return '${mb.toStringAsFixed(2)} MB ($byteLength B)';
+  }
+
+  String _formatDuration(Duration duration) {
+    final int totalSeconds = duration.inSeconds;
+    final int minutes = totalSeconds ~/ 60;
+    final int seconds = totalSeconds % 60;
+    return '$minutes:${seconds.toString().padLeft(2, '0')}';
   }
 
   Widget _buildSliderHeader(String title, String valueLabel) {
@@ -855,9 +1128,225 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
     );
   }
 
+  Widget _buildPhotoPipelineControls() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        DropdownButtonFormField<int?>(
+          initialValue: _maxDimension,
+          decoration: const InputDecoration(
+            labelText: 'Max Dimension',
+            border: OutlineInputBorder(),
+          ),
+          items: _maxDimensionOptions
+              .map(
+                (option) => DropdownMenuItem<int?>(
+                  value: option.value,
+                  child: Text(option.label),
+                ),
+              )
+              .toList(),
+          onChanged: _isProcessing
+              ? null
+              : (value) => setState(() => _maxDimension = value),
+        ),
+        const SizedBox(height: 16),
+        Text('EXIF Policy', style: Theme.of(context).textTheme.titleSmall),
+        const SizedBox(height: 8),
+        SegmentedButton<ExifPolicy>(
+          segments: const [
+            ButtonSegment<ExifPolicy>(
+              value: ExifPolicy.preserve,
+              label: Text('Preserve'),
+            ),
+            ButtonSegment<ExifPolicy>(
+              value: ExifPolicy.strip,
+              label: Text('Strip'),
+            ),
+          ],
+          selected: {_exifPolicy},
+          onSelectionChanged: _isProcessing
+              ? null
+              : (selection) {
+                  setState(() => _exifPolicy = selection.first);
+                },
+        ),
+        const SizedBox(height: 16),
+        Text('Output format', style: Theme.of(context).textTheme.titleSmall),
+        const SizedBox(height: 8),
+        SegmentedButton<WatermarkOutputFormat>(
+          segments: const [
+            ButtonSegment<WatermarkOutputFormat>(
+              value: WatermarkOutputFormat.jpeg,
+              label: Text('JPEG'),
+            ),
+            ButtonSegment<WatermarkOutputFormat>(
+              value: WatermarkOutputFormat.png,
+              label: Text('PNG'),
+            ),
+          ],
+          selected: {_outputFormat},
+          onSelectionChanged: _isProcessing
+              ? null
+              : (selection) {
+                  setState(() => _outputFormat = selection.first);
+                },
+        ),
+        if (_outputFormat == WatermarkOutputFormat.jpeg) ...[
+          const SizedBox(height: 16),
+          _buildSliderHeader('JPEG quality', '${_quality.round()}%'),
+          Slider(
+            value: _quality,
+            min: 10,
+            max: 100,
+            divisions: 90,
+            label: '${_quality.round()}',
+            onChanged: _isProcessing
+                ? null
+                : (value) => setState(() => _quality = value),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildVideoPipelineControls() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text('Video Pipeline', style: Theme.of(context).textTheme.titleSmall),
+        const SizedBox(height: 12),
+        Text('Codec', style: Theme.of(context).textTheme.bodyMedium),
+        const SizedBox(height: 8),
+        SegmentedButton<VideoOutputCodec>(
+          segments: const [
+            ButtonSegment<VideoOutputCodec>(
+              value: VideoOutputCodec.h264,
+              label: Text('H.264'),
+            ),
+            ButtonSegment<VideoOutputCodec>(
+              value: VideoOutputCodec.hevc,
+              label: Text('HEVC'),
+            ),
+          ],
+          selected: {_videoCodec},
+          onSelectionChanged: _isProcessing
+              ? null
+              : (selection) {
+                  setState(() => _videoCodec = selection.first);
+                },
+        ),
+        const SizedBox(height: 16),
+        Text('Quality', style: Theme.of(context).textTheme.bodyMedium),
+        const SizedBox(height: 8),
+        SegmentedButton<VideoQualityPreset>(
+          segments: const [
+            ButtonSegment<VideoQualityPreset>(
+              value: VideoQualityPreset.high,
+              label: Text('High'),
+            ),
+            ButtonSegment<VideoQualityPreset>(
+              value: VideoQualityPreset.medium,
+              label: Text('Medium'),
+            ),
+            ButtonSegment<VideoQualityPreset>(
+              value: VideoQualityPreset.low,
+              label: Text('Low'),
+            ),
+          ],
+          selected: {_videoQuality},
+          onSelectionChanged: _isProcessing
+              ? null
+              : (selection) {
+                  setState(() => _videoQuality = selection.first);
+                },
+        ),
+        const SizedBox(height: 16),
+        Text('Max Dimension', style: Theme.of(context).textTheme.bodyMedium),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: _videoMaxDimensionOptions.map((option) {
+            return ChoiceChip(
+              label: Text(option.label),
+              selected: _videoMaxDimension == option.value,
+              onSelected: _isProcessing
+                  ? null
+                  : (selected) {
+                      if (selected) {
+                        setState(() => _videoMaxDimension = option.value);
+                      }
+                    },
+            );
+          }).toList(),
+        ),
+        const SizedBox(height: 8),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Keep Audio'),
+          value: _includeAudio,
+          onChanged: _isProcessing
+              ? null
+              : (value) => setState(() => _includeAudio = value),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildExportProgressCard() {
+    final VideoWatermarkProgress? progress = _videoProgress;
+    final double? progressValue = (progress == null || progress.isIndeterminate)
+        ? null
+        : progress.progress.clamp(0.0, 1.0);
+    final String percentageText = progressValue == null
+        ? 'Preparing...'
+        : '${progress!.percentage}%';
+    final int elapsedMs = progress?.elapsed.inMilliseconds ?? 0;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Export Progress',
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                TextButton(
+                  onPressed: _cancelVideoWatermark,
+                  child: const Text('Cancel'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            LinearProgressIndicator(value: progressValue),
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(percentageText),
+                Text(
+                  '${(elapsedMs / 1000).toStringAsFixed(1)}s ($elapsedMs ms)',
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
+    final String? activeFileName = _mediaMode == _MediaMode.photo
+        ? _selectedFileName
+        : _selectedVideoFileName;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Watermarker Example')),
@@ -867,26 +1356,69 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Text('Media', style: Theme.of(context).textTheme.titleSmall),
+              const SizedBox(height: 8),
+              SegmentedButton<_MediaMode>(
+                segments: const [
+                  ButtonSegment<_MediaMode>(
+                    value: _MediaMode.photo,
+                    label: Text('Photo'),
+                    icon: Icon(Icons.photo_outlined),
+                  ),
+                  ButtonSegment<_MediaMode>(
+                    value: _MediaMode.video,
+                    label: Text('Video'),
+                    icon: Icon(Icons.videocam_outlined),
+                  ),
+                ],
+                selected: {_mediaMode},
+                onSelectionChanged: _isProcessing
+                    ? null
+                    : (selection) {
+                        setState(() {
+                          _mediaMode = selection.first;
+                          _errorMessage = null;
+                        });
+                      },
+              ),
+              const SizedBox(height: 16),
               Wrap(
                 spacing: 12,
                 runSpacing: 12,
-                children: [
-                  FilledButton.tonalIcon(
-                    onPressed: _isProcessing ? null : _pickFromCamera,
-                    icon: const Icon(Icons.camera_alt_outlined),
-                    label: const Text('Camera'),
-                  ),
-                  FilledButton.tonalIcon(
-                    onPressed: _isProcessing ? null : _pickFromFilePicker,
-                    icon: const Icon(Icons.folder_open_outlined),
-                    label: const Text('File Picker'),
-                  ),
-                ],
+                children: _mediaMode == _MediaMode.photo
+                    ? [
+                        FilledButton.tonalIcon(
+                          onPressed: _isProcessing ? null : _pickFromCamera,
+                          icon: const Icon(Icons.camera_alt_outlined),
+                          label: const Text('Camera'),
+                        ),
+                        FilledButton.tonalIcon(
+                          onPressed: _isProcessing ? null : _pickFromFilePicker,
+                          icon: const Icon(Icons.folder_open_outlined),
+                          label: const Text('File Picker'),
+                        ),
+                      ]
+                    : [
+                        FilledButton.tonalIcon(
+                          onPressed: _isProcessing
+                              ? null
+                              : _pickVideoFromCamera,
+                          icon: const Icon(Icons.videocam_outlined),
+                          label: const Text('Record Video'),
+                        ),
+                        FilledButton.tonalIcon(
+                          onPressed: _isProcessing
+                              ? null
+                              : _pickVideoFromFilePicker,
+                          icon: const Icon(Icons.video_library_outlined),
+                          label: const Text('Pick Video'),
+                        ),
+                      ],
               ),
-              if (_selectedFileName != null) ...[
+              if (activeFileName != null) ...[
                 const SizedBox(height: 8),
                 Text(
-                  'Selected: $_selectedFileName',
+                  'Selected: $activeFileName',
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ],
@@ -955,86 +1487,10 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
               },
               _buildPositionControls(),
               const SizedBox(height: 12),
-              DropdownButtonFormField<int?>(
-                initialValue: _maxDimension,
-                decoration: const InputDecoration(
-                  labelText: 'Max Dimension',
-                  border: OutlineInputBorder(),
-                ),
-                items: _maxDimensionOptions
-                    .map(
-                      (option) => DropdownMenuItem<int?>(
-                        value: option.value,
-                        child: Text(option.label),
-                      ),
-                    )
-                    .toList(),
-                onChanged: _isProcessing
-                    ? null
-                    : (value) => setState(() => _maxDimension = value),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'EXIF Policy',
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-              const SizedBox(height: 8),
-              SegmentedButton<ExifPolicy>(
-                segments: const [
-                  ButtonSegment<ExifPolicy>(
-                    value: ExifPolicy.preserve,
-                    label: Text('Preserve'),
-                  ),
-                  ButtonSegment<ExifPolicy>(
-                    value: ExifPolicy.strip,
-                    label: Text('Strip'),
-                  ),
-                ],
-                selected: {_exifPolicy},
-                onSelectionChanged: _isProcessing
-                    ? null
-                    : (selection) {
-                        setState(() => _exifPolicy = selection.first);
-                      },
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Output format',
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-              const SizedBox(height: 8),
-              SegmentedButton<WatermarkOutputFormat>(
-                segments: const [
-                  ButtonSegment<WatermarkOutputFormat>(
-                    value: WatermarkOutputFormat.jpeg,
-                    label: Text('JPEG'),
-                  ),
-                  ButtonSegment<WatermarkOutputFormat>(
-                    value: WatermarkOutputFormat.png,
-                    label: Text('PNG'),
-                  ),
-                ],
-                selected: {_outputFormat},
-                onSelectionChanged: _isProcessing
-                    ? null
-                    : (selection) {
-                        setState(() => _outputFormat = selection.first);
-                      },
-              ),
-              if (_outputFormat == WatermarkOutputFormat.jpeg) ...[
-                const SizedBox(height: 16),
-                _buildSliderHeader('JPEG quality', '${_quality.round()}%'),
-                Slider(
-                  value: _quality,
-                  min: 10,
-                  max: 100,
-                  divisions: 90,
-                  label: '${_quality.round()}',
-                  onChanged: _isProcessing
-                      ? null
-                      : (value) => setState(() => _quality = value),
-                ),
-              ],
+              if (_mediaMode == _MediaMode.photo)
+                _buildPhotoPipelineControls()
+              else
+                _buildVideoPipelineControls(),
               const SizedBox(height: 16),
               FilledButton.icon(
                 onPressed: _isProcessing ? null : _applyWatermark,
@@ -1049,22 +1505,46 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
                   _isProcessing ? 'Watermarking...' : 'Add Watermark',
                 ),
               ),
+              if (_mediaMode == _MediaMode.video && _isProcessing) ...[
+                const SizedBox(height: 16),
+                _buildExportProgressCard(),
+              ],
               const SizedBox(height: 24),
-              _ImagePreviewCard(
-                title: 'Original Image',
-                bytes: _originalBytes,
-                byteFormatter: _formatBytes,
-                emptyMessage: 'Capture or pick an image to preview it here.',
-              ),
-              const SizedBox(height: 16),
-              _ImagePreviewCard(
-                title: 'Watermarked Image',
-                bytes: _watermarkedBytes,
-                byteFormatter: _formatBytes,
-                elapsedMs: _lastElapsedMs,
-                emptyMessage:
-                    'Tap "Add Watermark" to render the watermarked image.',
-              ),
+              if (_mediaMode == _MediaMode.photo) ...[
+                _ImagePreviewCard(
+                  title: 'Original Image',
+                  bytes: _originalBytes,
+                  byteFormatter: _formatBytes,
+                  emptyMessage: 'Capture or pick an image to preview it here.',
+                ),
+                const SizedBox(height: 16),
+                _ImagePreviewCard(
+                  title: 'Watermarked Image',
+                  bytes: _watermarkedBytes,
+                  byteFormatter: _formatBytes,
+                  elapsedMs: _lastElapsedMs,
+                  emptyMessage:
+                      'Tap "Add Watermark" to render the watermarked image.',
+                ),
+              ] else ...[
+                _VideoPreviewCard(
+                  title: 'Original Video',
+                  videoPath: _originalVideoPath,
+                  controller: _originalVideoController,
+                  durationFormatter: _formatDuration,
+                  emptyMessage: 'Record or pick a video to preview it here.',
+                ),
+                const SizedBox(height: 16),
+                _VideoPreviewCard(
+                  title: 'Watermarked Video',
+                  videoPath: _watermarkedVideoPath,
+                  controller: _watermarkedVideoController,
+                  durationFormatter: _formatDuration,
+                  result: _watermarkedVideoResult,
+                  emptyMessage:
+                      'Tap "Add Watermark" to export the watermarked video.',
+                ),
+              ],
             ],
           ),
         ),
@@ -1126,6 +1606,166 @@ class _ImagePreviewCard extends StatelessWidget {
               ConstrainedBox(
                 constraints: const BoxConstraints(maxHeight: 320),
                 child: Center(child: Image.memory(bytes!, fit: BoxFit.contain)),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _VideoPreviewCard extends StatelessWidget {
+  const _VideoPreviewCard({
+    required this.title,
+    required this.videoPath,
+    required this.controller,
+    required this.durationFormatter,
+    required this.emptyMessage,
+    this.result,
+  });
+
+  final String title;
+  final String? videoPath;
+  final VideoPlayerController? controller;
+  final String Function(Duration) durationFormatter;
+  final String emptyMessage;
+  final VideoWatermarkResult? result;
+
+  String _buildHudText(VideoPlayerValue? value) {
+    final List<String> parts = <String>[];
+    final int? width =
+        result?.width ??
+        (value != null && value.size.width > 0
+            ? value.size.width.round()
+            : null);
+    final int? height =
+        result?.height ??
+        (value != null && value.size.height > 0
+            ? value.size.height.round()
+            : null);
+    if (width != null && height != null) {
+      parts.add('${width}x$height');
+    }
+    final Duration? duration = result?.duration ?? value?.duration;
+    if (duration != null && duration > Duration.zero) {
+      parts.add(durationFormatter(duration));
+    }
+    if (result != null) {
+      parts.add('${result!.elapsed.inMilliseconds} ms');
+    }
+    return parts.join(' • ');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final VideoPlayerController? activeController = controller;
+    final ColorScheme colorScheme = Theme.of(context).colorScheme;
+
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(title, style: Theme.of(context).textTheme.titleMedium),
+                if (activeController != null)
+                  ValueListenableBuilder<VideoPlayerValue>(
+                    valueListenable: activeController,
+                    builder: (context, value, _) {
+                      return IconButton(
+                        tooltip: value.isPlaying ? 'Pause' : 'Play',
+                        onPressed: value.isInitialized
+                            ? () {
+                                if (value.isPlaying) {
+                                  unawaited(activeController.pause());
+                                } else {
+                                  unawaited(activeController.play());
+                                }
+                              }
+                            : null,
+                        icon: Icon(
+                          value.isPlaying
+                              ? Icons.pause_circle_outline
+                              : Icons.play_circle_outline,
+                        ),
+                      );
+                    },
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (videoPath == null)
+              Text(
+                emptyMessage,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              )
+            else if (activeController == null)
+              const Center(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 24),
+                  child: CircularProgressIndicator(),
+                ),
+              )
+            else
+              ValueListenableBuilder<VideoPlayerValue>(
+                valueListenable: activeController,
+                builder: (context, value, _) {
+                  if (!value.isInitialized) {
+                    return const Center(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: 24),
+                        child: CircularProgressIndicator(),
+                      ),
+                    );
+                  }
+                  final double aspectRatio = value.aspectRatio > 0
+                      ? value.aspectRatio
+                      : 16 / 9;
+                  final String hudText = _buildHudText(value);
+                  return ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 320),
+                    child: Center(
+                      child: Stack(
+                        alignment: Alignment.bottomLeft,
+                        children: [
+                          AspectRatio(
+                            aspectRatio: aspectRatio,
+                            child: VideoPlayer(activeController),
+                          ),
+                          if (hudText.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.all(8),
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: Colors.black.withValues(alpha: 0.72),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 4,
+                                  ),
+                                  child: Text(
+                                    hudText,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelSmall
+                                        ?.copyWith(color: Colors.white),
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
               ),
           ],
         ),

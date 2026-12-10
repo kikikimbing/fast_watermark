@@ -13,3 +13,6 @@ example/build/
 example/ios/Pods/
 example/ios/.symlinks/
 example/android/.gradle/
+android/.gradle/
+android/build/
+android/local.properties

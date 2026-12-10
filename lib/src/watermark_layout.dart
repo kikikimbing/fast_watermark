@@ -309,3 +309,229 @@ List<WatermarkPoint> computeTiledGridOrigins({
   }
   return origins;
 }
+
+/// Even integer dimensions for hardware-encoded video output.
+@immutable
+class VideoDimensions {
+  /// Creates video dimensions with even [width] and [height] in pixels.
+  const VideoDimensions({required this.width, required this.height});
+
+  /// Output video width in pixels.
+  final int width;
+
+  /// Output video height in pixels.
+  final int height;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is VideoDimensions &&
+        other.width == width &&
+        other.height == height;
+  }
+
+  @override
+  int get hashCode => Object.hash(width, height);
+
+  @override
+  String toString() => 'VideoDimensions(width: $width, height: $height)';
+}
+
+int _roundDownEvenAtLeastTwo(num value) =>
+    math.max(2, (value.round() ~/ 2) * 2);
+
+/// Computes even target dimensions (`>= 2`) for a video whose oriented display
+/// size is ([orientedWidth], [orientedHeight]), optionally constraining the
+/// longer edge to [maxDimension] without upscaling smaller videos.
+VideoDimensions computeVideoTargetDimensions({
+  required int orientedWidth,
+  required int orientedHeight,
+  int? maxDimension,
+}) {
+  if (orientedWidth <= 0) {
+    throw ArgumentError.value(
+      orientedWidth,
+      'orientedWidth',
+      'Must be positive.',
+    );
+  }
+  if (orientedHeight <= 0) {
+    throw ArgumentError.value(
+      orientedHeight,
+      'orientedHeight',
+      'Must be positive.',
+    );
+  }
+  if (maxDimension != null && maxDimension < 2) {
+    throw ArgumentError.value(
+      maxDimension,
+      'maxDimension',
+      'Must be at least 2 when provided.',
+    );
+  }
+
+  final longest = math.max(orientedWidth, orientedHeight);
+  if (maxDimension == null || longest <= maxDimension) {
+    return VideoDimensions(
+      width: _roundDownEvenAtLeastTwo(orientedWidth),
+      height: _roundDownEvenAtLeastTwo(orientedHeight),
+    );
+  }
+
+  final maxEven = _roundDownEvenAtLeastTwo(maxDimension);
+  final scale = maxDimension / longest;
+  var width = _roundDownEvenAtLeastTwo(orientedWidth * scale);
+  var height = _roundDownEvenAtLeastTwo(orientedHeight * scale);
+  if (width > maxEven) {
+    width = maxEven;
+  }
+  if (height > maxEven) {
+    height = maxEven;
+  }
+
+  return VideoDimensions(width: width, height: height);
+}
+
+/// Target canvas size and CoreGraphics affine transform for rendering a video
+/// track upright at the desired output dimensions.
+@immutable
+class OrientedVideoTransform {
+  /// Creates an oriented video transform with target [width], [height], and
+  /// CoreGraphics affine components ([a], [b], [c], [d], [tx], [ty]).
+  const OrientedVideoTransform({
+    required this.width,
+    required this.height,
+    required this.a,
+    required this.b,
+    required this.c,
+    required this.d,
+    required this.tx,
+    required this.ty,
+  });
+
+  /// Target render width in pixels (always even and `>= 2`).
+  final int width;
+
+  /// Target render height in pixels (always even and `>= 2`).
+  final int height;
+
+  /// Affine matrix element `a` (row 1, col 1 in CoreGraphics row-vector form).
+  final double a;
+
+  /// Affine matrix element `b` (row 1, col 2 in CoreGraphics row-vector form).
+  final double b;
+
+  /// Affine matrix element `c` (row 2, col 1 in CoreGraphics row-vector form).
+  final double c;
+
+  /// Affine matrix element `d` (row 2, col 2 in CoreGraphics row-vector form).
+  final double d;
+
+  /// Affine matrix translation along X.
+  final double tx;
+
+  /// Affine matrix translation along Y.
+  final double ty;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is OrientedVideoTransform &&
+        other.width == width &&
+        other.height == height &&
+        other.a == a &&
+        other.b == b &&
+        other.c == c &&
+        other.d == d &&
+        other.tx == tx &&
+        other.ty == ty;
+  }
+
+  @override
+  int get hashCode => Object.hash(width, height, a, b, c, d, tx, ty);
+
+  @override
+  String toString() {
+    return 'OrientedVideoTransform('
+        'width: $width, height: $height, '
+        'a: $a, b: $b, c: $c, d: $d, tx: $tx, ty: $ty'
+        ')';
+  }
+}
+
+/// Computes the upright [OrientedVideoTransform] for a source track with
+/// [naturalWidth], [naturalHeight], and CoreGraphics `preferredTransform`
+/// components ([a], [b], [c], [d], [tx], [ty]), optionally constrained to
+/// [maxDimension].
+OrientedVideoTransform computeOrientedVideoTransform({
+  required double naturalWidth,
+  required double naturalHeight,
+  required double a,
+  required double b,
+  required double c,
+  required double d,
+  required double tx,
+  required double ty,
+  int? maxDimension,
+}) {
+  if (!naturalWidth.isFinite || naturalWidth <= 0) {
+    throw ArgumentError.value(
+      naturalWidth,
+      'naturalWidth',
+      'Must be a finite positive number.',
+    );
+  }
+  if (!naturalHeight.isFinite || naturalHeight <= 0) {
+    throw ArgumentError.value(
+      naturalHeight,
+      'naturalHeight',
+      'Must be a finite positive number.',
+    );
+  }
+
+  final corners = <(double, double)>[
+    (0.0, 0.0),
+    (naturalWidth, 0.0),
+    (0.0, naturalHeight),
+    (naturalWidth, naturalHeight),
+  ];
+
+  var minX = double.infinity;
+  var maxX = double.negativeInfinity;
+  var minY = double.infinity;
+  var maxY = double.negativeInfinity;
+
+  for (final (x, y) in corners) {
+    final xp = a * x + c * y + tx;
+    final yp = b * x + d * y + ty;
+    if (xp < minX) minX = xp;
+    if (xp > maxX) maxX = xp;
+    if (yp < minY) minY = yp;
+    if (yp > maxY) maxY = yp;
+  }
+
+  final extentX = maxX - minX;
+  final extentY = maxY - minY;
+  final orientedW = math.max(1, extentX.round());
+  final orientedH = math.max(1, extentY.round());
+
+  final target = computeVideoTargetDimensions(
+    orientedWidth: orientedW,
+    orientedHeight: orientedH,
+    maxDimension: maxDimension,
+  );
+
+  final scaleX = extentX > 0 ? target.width / extentX : 1.0;
+  final scaleY = extentY > 0 ? target.height / extentY : 1.0;
+
+  return OrientedVideoTransform(
+    width: target.width,
+    height: target.height,
+    a: a * scaleX,
+    b: b * scaleY,
+    c: c * scaleX,
+    d: d * scaleY,
+    tx: (tx - minX) * scaleX,
+    ty: (ty - minY) * scaleY,
+  );
+}

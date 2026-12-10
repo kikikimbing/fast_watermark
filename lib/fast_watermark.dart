@@ -6,9 +6,11 @@ library;
 
 export 'dart:ui' show Color;
 
+export 'src/models/video_watermark_options.dart';
 export 'src/models/watermark_compose.dart';
 export 'src/models/watermark_options.dart';
 export 'src/models/watermark_presets.dart';
+export 'src/video_watermarker_engine.dart';
 export 'src/watermark_image_format.dart';
 export 'src/watermark_layout.dart';
 export 'src/watermarker.dart';

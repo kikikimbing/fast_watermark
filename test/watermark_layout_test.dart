@@ -656,4 +656,398 @@ void main() {
       expect(flatRows[0].first, equals(flatRows[1].first));
     });
   });
+
+  group('VideoDimensions and computeVideoTargetDimensions', () {
+    test('VideoDimensions supports value equality, hashCode, and toString', () {
+      const a = VideoDimensions(width: 1280, height: 720);
+      const b = VideoDimensions(width: 1280, height: 720);
+      const c = VideoDimensions(width: 1920, height: 1080);
+
+      expect(a, equals(b));
+      expect(a.hashCode, equals(b.hashCode));
+      expect(a, isNot(equals(c)));
+      expect(a.toString(), 'VideoDimensions(width: 1280, height: 720)');
+    });
+
+    test(
+      'does not upscale when maxDimension is null or >= max(w, h) while rounding odd dimensions down to even >= 2',
+      () {
+        expect(
+          computeVideoTargetDimensions(
+            orientedWidth: 1920,
+            orientedHeight: 1080,
+          ),
+          equals(const VideoDimensions(width: 1920, height: 1080)),
+        );
+        expect(
+          computeVideoTargetDimensions(
+            orientedWidth: 1081,
+            orientedHeight: 1921,
+          ),
+          equals(const VideoDimensions(width: 1080, height: 1920)),
+        );
+        expect(
+          computeVideoTargetDimensions(
+            orientedWidth: 1081,
+            orientedHeight: 1921,
+            maxDimension: 2560,
+          ),
+          equals(const VideoDimensions(width: 1080, height: 1920)),
+        );
+        expect(
+          computeVideoTargetDimensions(
+            orientedWidth: 1280,
+            orientedHeight: 720,
+            maxDimension: 1280,
+          ),
+          equals(const VideoDimensions(width: 1280, height: 720)),
+        );
+        expect(
+          computeVideoTargetDimensions(orientedWidth: 3, orientedHeight: 3),
+          equals(const VideoDimensions(width: 2, height: 2)),
+        );
+      },
+    );
+
+    test('downscales landscape and portrait videos proportionally', () {
+      expect(
+        computeVideoTargetDimensions(
+          orientedWidth: 1920,
+          orientedHeight: 1080,
+          maxDimension: 1280,
+        ),
+        equals(const VideoDimensions(width: 1280, height: 720)),
+      );
+      expect(
+        computeVideoTargetDimensions(
+          orientedWidth: 1080,
+          orientedHeight: 1920,
+          maxDimension: 1280,
+        ),
+        equals(const VideoDimensions(width: 720, height: 1280)),
+      );
+    });
+
+    test(
+      'clamps odd maxDimension so output long edge never exceeds (maxDimension ~/ 2) * 2',
+      () {
+        final dims = computeVideoTargetDimensions(
+          orientedWidth: 1920,
+          orientedHeight: 1080,
+          maxDimension: 721,
+        );
+
+        expect(dims.width, lessThanOrEqualTo((721 ~/ 2) * 2));
+        expect(dims.width, equals(720));
+        expect(dims.height, equals(406));
+        expect(dims.width.isEven, isTrue);
+        expect(dims.height.isEven, isTrue);
+
+        final square = computeVideoTargetDimensions(
+          orientedWidth: 1000,
+          orientedHeight: 1000,
+          maxDimension: 721,
+        );
+        expect(square, equals(const VideoDimensions(width: 720, height: 720)));
+      },
+    );
+
+    test('enforces minimum dimension of 2x2 and throws on invalid inputs', () {
+      expect(
+        computeVideoTargetDimensions(orientedWidth: 1, orientedHeight: 1),
+        equals(const VideoDimensions(width: 2, height: 2)),
+      );
+      expect(
+        computeVideoTargetDimensions(
+          orientedWidth: 10000,
+          orientedHeight: 10,
+          maxDimension: 100,
+        ),
+        equals(const VideoDimensions(width: 100, height: 2)),
+      );
+
+      expect(
+        () => computeVideoTargetDimensions(
+          orientedWidth: 0,
+          orientedHeight: 1080,
+        ),
+        throwsArgumentError,
+      );
+      expect(
+        () => computeVideoTargetDimensions(
+          orientedWidth: -1920,
+          orientedHeight: 1080,
+        ),
+        throwsArgumentError,
+      );
+      expect(
+        () => computeVideoTargetDimensions(
+          orientedWidth: 1920,
+          orientedHeight: 0,
+        ),
+        throwsArgumentError,
+      );
+      expect(
+        () => computeVideoTargetDimensions(
+          orientedWidth: 1920,
+          orientedHeight: -1080,
+        ),
+        throwsArgumentError,
+      );
+      expect(
+        () => computeVideoTargetDimensions(
+          orientedWidth: 1920,
+          orientedHeight: 1080,
+          maxDimension: 1,
+        ),
+        throwsArgumentError,
+      );
+      expect(
+        () => computeVideoTargetDimensions(
+          orientedWidth: 1920,
+          orientedHeight: 1080,
+          maxDimension: 0,
+        ),
+        throwsArgumentError,
+      );
+    });
+  });
+
+  group('OrientedVideoTransform and computeOrientedVideoTransform', () {
+    test('supports value equality, hashCode, and toString', () {
+      const a = OrientedVideoTransform(
+        width: 1080,
+        height: 1920,
+        a: 0,
+        b: 1,
+        c: -1,
+        d: 0,
+        tx: 1080,
+        ty: 0,
+      );
+      const b = OrientedVideoTransform(
+        width: 1080,
+        height: 1920,
+        a: 0,
+        b: 1,
+        c: -1,
+        d: 0,
+        tx: 1080,
+        ty: 0,
+      );
+      const c = OrientedVideoTransform(
+        width: 1920,
+        height: 1080,
+        a: 1,
+        b: 0,
+        c: 0,
+        d: 1,
+        tx: 0,
+        ty: 0,
+      );
+
+      expect(a, equals(b));
+      expect(a.hashCode, equals(b.hashCode));
+      expect(a, isNot(equals(c)));
+      expect(a.toString(), contains('OrientedVideoTransform(width: 1080'));
+    });
+
+    test('handles identity landscape transform', () {
+      final transform = computeOrientedVideoTransform(
+        naturalWidth: 1920,
+        naturalHeight: 1080,
+        a: 1,
+        b: 0,
+        c: 0,
+        d: 1,
+        tx: 0,
+        ty: 0,
+      );
+
+      expect(
+        transform,
+        equals(
+          const OrientedVideoTransform(
+            width: 1920,
+            height: 1080,
+            a: 1,
+            b: 0,
+            c: 0,
+            d: 1,
+            tx: 0,
+            ty: 0,
+          ),
+        ),
+      );
+    });
+
+    test('handles 90 deg CW portrait iPhone video', () {
+      final transform = computeOrientedVideoTransform(
+        naturalWidth: 1920,
+        naturalHeight: 1080,
+        a: 0,
+        b: 1,
+        c: -1,
+        d: 0,
+        tx: 1080,
+        ty: 0,
+      );
+
+      expect(transform.width, 1080);
+      expect(transform.height, 1920);
+      expect(transform.a, closeTo(0.0, 1e-6));
+      expect(transform.b, closeTo(1.0, 1e-6));
+      expect(transform.c, closeTo(-1.0, 1e-6));
+      expect(transform.d, closeTo(0.0, 1e-6));
+      expect(transform.tx, closeTo(1080.0, 1e-6));
+      expect(transform.ty, closeTo(0.0, 1e-6));
+    });
+
+    test('translates 90 deg CW with tx=0 into positive viewport', () {
+      final transform = computeOrientedVideoTransform(
+        naturalWidth: 1920,
+        naturalHeight: 1080,
+        a: 0,
+        b: 1,
+        c: -1,
+        d: 0,
+        tx: 0,
+        ty: 0,
+      );
+
+      expect(transform.width, 1080);
+      expect(transform.height, 1920);
+      expect(transform.a, closeTo(0.0, 1e-6));
+      expect(transform.b, closeTo(1.0, 1e-6));
+      expect(transform.c, closeTo(-1.0, 1e-6));
+      expect(transform.d, closeTo(0.0, 1e-6));
+      expect(transform.tx, closeTo(1080.0, 1e-6));
+      expect(transform.ty, closeTo(0.0, 1e-6));
+    });
+
+    test('handles 90 deg CCW portrait video', () {
+      final transform = computeOrientedVideoTransform(
+        naturalWidth: 1920,
+        naturalHeight: 1080,
+        a: 0,
+        b: -1,
+        c: 1,
+        d: 0,
+        tx: 0,
+        ty: 1920,
+      );
+
+      expect(transform.width, 1080);
+      expect(transform.height, 1920);
+      expect(transform.a, closeTo(0.0, 1e-6));
+      expect(transform.b, closeTo(-1.0, 1e-6));
+      expect(transform.c, closeTo(1.0, 1e-6));
+      expect(transform.d, closeTo(0.0, 1e-6));
+      expect(transform.tx, closeTo(0.0, 1e-6));
+      expect(transform.ty, closeTo(1920.0, 1e-6));
+    });
+
+    test('handles 180 deg rotation', () {
+      final transform = computeOrientedVideoTransform(
+        naturalWidth: 1920,
+        naturalHeight: 1080,
+        a: -1,
+        b: 0,
+        c: 0,
+        d: -1,
+        tx: 1920,
+        ty: 1080,
+      );
+
+      expect(transform.width, 1920);
+      expect(transform.height, 1080);
+      expect(transform.a, closeTo(-1.0, 1e-6));
+      expect(transform.b, closeTo(0.0, 1e-6));
+      expect(transform.c, closeTo(0.0, 1e-6));
+      expect(transform.d, closeTo(-1.0, 1e-6));
+      expect(transform.tx, closeTo(1920.0, 1e-6));
+      expect(transform.ty, closeTo(1080.0, 1e-6));
+    });
+
+    test(
+      'scales matrix and translations cleanly with rotation and maxDimension',
+      () {
+        final transform = computeOrientedVideoTransform(
+          naturalWidth: 1920,
+          naturalHeight: 1080,
+          a: 0,
+          b: 1,
+          c: -1,
+          d: 0,
+          tx: 1080,
+          ty: 0,
+          maxDimension: 960,
+        );
+
+        expect(transform.width, 540);
+        expect(transform.height, 960);
+        expect(transform.a, closeTo(0.0, 1e-6));
+        expect(transform.b, closeTo(0.5, 1e-6));
+        expect(transform.c, closeTo(-0.5, 1e-6));
+        expect(transform.d, closeTo(0.0, 1e-6));
+        expect(transform.tx, closeTo(540.0, 1e-6));
+        expect(transform.ty, closeTo(0.0, 1e-6));
+      },
+    );
+
+    test('throws ArgumentError on invalid natural dimensions', () {
+      expect(
+        () => computeOrientedVideoTransform(
+          naturalWidth: 0,
+          naturalHeight: 1080,
+          a: 1,
+          b: 0,
+          c: 0,
+          d: 1,
+          tx: 0,
+          ty: 0,
+        ),
+        throwsArgumentError,
+      );
+      expect(
+        () => computeOrientedVideoTransform(
+          naturalWidth: double.nan,
+          naturalHeight: 1080,
+          a: 1,
+          b: 0,
+          c: 0,
+          d: 1,
+          tx: 0,
+          ty: 0,
+        ),
+        throwsArgumentError,
+      );
+      expect(
+        () => computeOrientedVideoTransform(
+          naturalWidth: 1920,
+          naturalHeight: -10,
+          a: 1,
+          b: 0,
+          c: 0,
+          d: 1,
+          tx: 0,
+          ty: 0,
+        ),
+        throwsArgumentError,
+      );
+      expect(
+        () => computeOrientedVideoTransform(
+          naturalWidth: 1920,
+          naturalHeight: double.infinity,
+          a: 1,
+          b: 0,
+          c: 0,
+          d: 1,
+          tx: 0,
+          ty: 0,
+        ),
+        throwsArgumentError,
+      );
+    });
+  });
 }
