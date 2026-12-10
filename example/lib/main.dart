@@ -506,11 +506,18 @@ class _WatermarkerHomePageState extends State<WatermarkerHomePage> {
       _showError(
         error.message ?? 'Watermarking is only supported on Android and iOS.',
       );
-    } on WatermarkerException catch (error) {
-      _showError(error.message);
-    } on ArgumentError catch (error) {
+    } on WatermarkerException catch (error, stackTrace) {
+      debugPrint('Photo watermarking failed: $error\n$stackTrace');
+      _showError(
+        error.cause == null
+            ? error.message
+            : '${error.message} (${error.cause})',
+      );
+    } on ArgumentError catch (error, stackTrace) {
+      debugPrint('Photo watermarking argument error: $error\n$stackTrace');
       _showError(error.message?.toString() ?? error.toString());
-    } catch (error) {
+    } catch (error, stackTrace) {
+      debugPrint('Unexpected photo watermarking error: $error\n$stackTrace');
       _showError('Failed to apply watermark: $error');
     } finally {
       stopwatch.stop();

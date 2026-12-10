@@ -6,6 +6,7 @@ import android.media.MediaMetadataRetriever;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import androidx.annotation.OptIn;
 import androidx.media3.common.Effect;
 import androidx.media3.common.MediaItem;
@@ -36,6 +37,7 @@ import java.util.concurrent.atomic.AtomicReference;
 @OptIn(markerClass = UnstableApi.class)
 @SuppressWarnings("UnsafeOptInUsageError")
 public final class FastWatermarkVideoHelper {
+  private static final String TAG = "FastWatermarkVideo";
   public static final int STATUS_RUNNING = 0;
   public static final int STATUS_COMPLETED = 1;
   public static final int STATUS_FAILED = 2;
@@ -242,6 +244,7 @@ public final class FastWatermarkVideoHelper {
                             if (message == null || message.isEmpty()) {
                               message = exportException.toString();
                             }
+                            Log.e(TAG, "Media3 Transformer export failed: " + message, exportException);
                             errorMessage.compareAndSet(null, message);
                             status.compareAndSet(STATUS_RUNNING, STATUS_FAILED);
                             stopProgressPolling();
@@ -284,6 +287,7 @@ public final class FastWatermarkVideoHelper {
             if (message == null || message.isEmpty()) {
               message = t.toString();
             }
+            Log.e(TAG, "Failed to start Media3 Transformer session: " + message, t);
             errorMessage.compareAndSet(null, message);
             status.compareAndSet(STATUS_RUNNING, STATUS_FAILED);
             stopProgressPolling();

@@ -215,59 +215,16 @@ class AndroidVideoWatermarkerEngine implements VideoWatermarkerEngine {
           return;
         }
 
-        final setup = await Isolate.run(() {
-          return using<
-            ({int sessionId, int width, int height, int durationMs})
-          >((arena) {
-            final probe = AndroidVideoJni.probeVideo(inputPath);
-            final swapDimensions = probe.rotationDegrees % 180 != 0;
-            final orientedWidth = swapDimensions
-                ? probe.rawHeight
-                : probe.rawWidth;
-            final orientedHeight = swapDimensions
-                ? probe.rawWidth
-                : probe.rawHeight;
-
-            final target = computeVideoTargetDimensions(
-              orientedWidth: orientedWidth,
-              orientedHeight: orientedHeight,
-              maxDimension: options.maxDimension,
-            );
-
-            final overlayBitmap = renderSendableWatermarkOverlayBitmap(
-              width: target.width,
-              height: target.height,
-              layers: sendableLayers,
-              arena: arena,
-            );
-
-            final applyPresentationScale =
-                target.width != orientedWidth ||
-                target.height != orientedHeight;
-
-            final appContext = androidApplicationContext..releasedBy(arena);
-            final id = AndroidVideoJni.startSession(
-              context: appContext,
-              inputPath: inputPath,
-              outputPath: tempOutputPath,
-              overlayBitmap: overlayBitmap,
-              videoMimeType: mimeType,
-              targetWidth: target.width,
-              targetHeight: target.height,
-              applyPresentationScale: applyPresentationScale,
-              bitrateBps: bitrateBps,
-              includeAudio: options.includeAudio,
-              pollIntervalMs: pollIntervalMs,
-            );
-
-            return (
-              sessionId: id,
-              width: target.width,
-              height: target.height,
-              durationMs: probe.durationMs,
-            );
-          });
-        });
+        final setup = await _startAndroidVideoSession(
+          inputPath: inputPath,
+          tempOutputPath: tempOutputPath,
+          sendableLayers: sendableLayers,
+          mimeType: mimeType,
+          maxDimension: options.maxDimension,
+          bitrateBps: bitrateBps,
+          includeAudio: options.includeAudio,
+          pollIntervalMs: pollIntervalMs,
+        );
 
         sessionId = setup.sessionId;
         if (cancelRequested) {
@@ -349,4 +306,72 @@ class AndroidVideoWatermarkerEngine implements VideoWatermarkerEngine {
       onCancel: cancelExport,
     );
   }
+}
+
+typedef _AndroidVideoSessionSetup = ({
+  int sessionId,
+  int width,
+  int height,
+  int durationMs,
+});
+
+/// Runs video probing, overlay bitmap rendering, and Media3 session startup in
+/// a background isolate without capturing any non-sendable state such as
+/// `StreamController`, `Completer`, or `Timer`.
+Future<_AndroidVideoSessionSetup> _startAndroidVideoSession({
+  required String inputPath,
+  required String tempOutputPath,
+  required SendableWatermarkLayers sendableLayers,
+  required String mimeType,
+  required int? maxDimension,
+  required int bitrateBps,
+  required bool includeAudio,
+  required int pollIntervalMs,
+}) {
+  return Isolate.run(() {
+    return using<_AndroidVideoSessionSetup>((arena) {
+      final probe = AndroidVideoJni.probeVideo(inputPath);
+      final swapDimensions = probe.rotationDegrees % 180 != 0;
+      final orientedWidth = swapDimensions ? probe.rawHeight : probe.rawWidth;
+      final orientedHeight = swapDimensions ? probe.rawWidth : probe.rawHeight;
+
+      final target = computeVideoTargetDimensions(
+        orientedWidth: orientedWidth,
+        orientedHeight: orientedHeight,
+        maxDimension: maxDimension,
+      );
+
+      final overlayBitmap = renderSendableWatermarkOverlayBitmap(
+        width: target.width,
+        height: target.height,
+        layers: sendableLayers,
+        arena: arena,
+      );
+
+      final applyPresentationScale =
+          target.width != orientedWidth || target.height != orientedHeight;
+
+      final appContext = androidApplicationContext..releasedBy(arena);
+      final id = AndroidVideoJni.startSession(
+        context: appContext,
+        inputPath: inputPath,
+        outputPath: tempOutputPath,
+        overlayBitmap: overlayBitmap,
+        videoMimeType: mimeType,
+        targetWidth: target.width,
+        targetHeight: target.height,
+        applyPresentationScale: applyPresentationScale,
+        bitrateBps: bitrateBps,
+        includeAudio: includeAudio,
+        pollIntervalMs: pollIntervalMs,
+      );
+
+      return (
+        sessionId: id,
+        width: target.width,
+        height: target.height,
+        durationMs: probe.durationMs,
+      );
+    });
+  });
 }
